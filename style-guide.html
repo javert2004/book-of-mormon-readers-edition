@@ -590,13 +590,61 @@ body.sg { background:#f6f1e7; }
 .sg-foot { font-family:var(--sans); font-size:13px; color:#5c564c; margin-top:3rem; padding-top:1rem; border-top:1px solid #e2d9c8; }
 .sg-wrap code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; white-space:nowrap; }
 @media print { .topbar { display:none !important; } body.sg { background:#fff; } }
+
+/* ===== site navigation: Works menu ===== */
+.works { position:relative; font-family:var(--sans); }
+.works > summary { list-style:none; cursor:pointer; font:inherit; color:inherit; background:#fff; border:1px solid var(--rule); border-radius:4px; padding:.3rem .6rem; white-space:nowrap; }
+.works > summary::-webkit-details-marker { display:none; }
+.works > summary::after { content:" ▾"; font-size:.75em; }
+.works[open] > summary { background:var(--warm); border-color:#c9b89a; }
+.works-panel { position:absolute; z-index:70; top:calc(100% + 4px); left:0; width:min(22rem, calc(100vw - 16px)); max-height:min(70vh, 32rem); overflow:auto; background:#fffef9; border:1px solid #c9b89a; border-radius:6px; box-shadow:0 8px 24px rgba(40,30,10,.16); padding:.55rem .7rem .7rem; font-size:13.5px; line-height:1.35; }
+.works-panel ul { list-style:none; margin:0 0 .35rem; padding:0; }
+.works-panel li { margin:.1rem 0; }
+.works-panel a { color:#3d2a16; text-decoration:none; display:block; padding:.22rem .3rem; border-radius:4px; }
+.works-panel a:hover, .works-panel a:focus { background:var(--warm); }
+.works-panel a[aria-current="page"] { font-weight:650; }
+.works-h { margin:.45rem 0 .15rem; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:#6b655b; font-weight:650; }
+.works-soon { display:block; padding:.22rem .3rem; color:#6b655b; }
+.soon-tag { font-size:11px; letter-spacing:.03em; text-transform:uppercase; color:#8a8174; border:1px solid #e0d6c4; border-radius:3px; padding:0 .28rem; margin-left:.2rem; white-space:nowrap; }
+.works-guide { margin:.4rem 0 0; border-top:1px solid #e2d9c8; padding-top:.35rem; }
+
+@media (max-width:700px) {
+  .works { position:static; }
+  .works-panel { left:8px; right:8px; width:auto; }
+}
+
 </style>
 </head>
 <body class="opt-B sg">
 <header class="topbar">
-  <a class="brand" href="index.html">Book of Mormon · Reader’s Edition</a>
+  <details class="works">
+    <summary>Works</summary>
+    <div class="works-panel" role="navigation" aria-label="Works">
+      <p class="works-h">Book of Mormon</p>
+      <ul>
+      <li><a href="book-of-mormon/index.html">Combined reader</a></li>
+      <li><a href="book-of-mormon/index.html#front-top">Title page &amp; witnesses</a></li>
+      <li><span class="works-soon">Small plates of Nephi <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Words of Mormon <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Mormon’s abridgment <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Ether <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Moroni’s additions <span class="soon-tag">coming soon</span></span></li>
+      </ul>
+      <p class="works-h">Other works</p>
+      <ul>
+      <li><span class="works-soon">Pearl of Great Price <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Doctrine and Covenants <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">New Testament <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Old Testament <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Other ancient texts <span class="soon-tag">coming soon</span></span></li>
+      </ul>
+      <p class="works-guide"><a href="style-guide.html" aria-current="page">Style guide</a></p>
+    </div>
+  </details>
+  <a class="brand" href="index.html">Reader’s Edition</a>
   <nav class="sg-nav" aria-label="Site">
-    <a href="index.html">Reader</a>
+    <a href="index.html">Home</a>
+    <a href="book-of-mormon/index.html">Book of Mormon</a>
     <a href="style-guide.html" aria-current="page">Style guide</a>
   </nav>
 </header>
@@ -781,6 +829,10 @@ body.sg { background:#f6f1e7; }
 <p>A later author who quotes, cites by name, or echoes an earlier passage is marked on both ends: <span class="xr-ic">↪</span> on the earlier verse (referred to later) and <span class="xr-ic" style="color:#6a5530;background:#f7f1e4;border-color:#d8c9a6">↩</span> on the later passage (refers back). Types are quoted, cited, and echo. Echoes are tentative. Order follows narrative chronology. The Later references toggle hides the markers.</p>
 <h2 id="nav">16. Internal links, the back chip, and Go to</h2>
 <p>Book of Mormon references in editorial notes are links to stable verse anchors (for example <code>#alma-32-21</code>). A “↩ Back to …” chip returns you to the previous place. Go to jumps by book, chapter, and verse, or by a typed reference such as Alma 32:21.</p>
+<h3 id="site-nav">Site navigation, the landing page, and older links</h3>
+<p>The site root is a landing page that lists the works and source pages. A page that is not published yet is shown as plain text with a small “coming soon” tag and is not a link.</p>
+<p>Every page has a <strong>Works</strong> menu in the toolbar. It lists the Book of Mormon combined reader and its source divisions, the other Standard Works, “Other ancient texts” (not part of the canon), and the style guide. On a narrow screen the menu panel stays inside the viewport.</p>
+<p>The combined Book of Mormon reader is at <code>book-of-mormon/index.html</code>. If the site root is opened with a verse, unit, book, or legacy hash (for example <code>#alma-32-21</code> or <code>#n1-3-7</code>), a script sends the browser to that same hash on the combined reader. Go to on the landing page opens the combined reader at the chosen verse. This navigation is editorial chrome and is hidden with the toolbar when printing.</p>
 <h2 id="print">17. Print-friendly view and printing</h2>
 <p>The Print-friendly toggle and the browser’s Print command use a clean layout: white background, black text, light borders, compact notes, and no toolbar or interactive markers.</p>
 <h2 id="feedback">18. Format feedback</h2>
@@ -788,7 +840,7 @@ body.sg { background:#f6f1e7; }
 <h2 id="planned">19. Planned elements</h2>
 <p>These will be specified in full in the same task that first ships them:</p>
 <ul><li><strong>Possible-source pages</strong> (apocrypha and other verified ancient texts), clearly labeled as not part of the canon, with a distinct look and two-way links. See PLAN-standard-works.md.</li><li><strong>Language notes</strong> (source-language and older English), as small editorial markers with a popover, using verified public-domain references only. Claims about Hebrew or Egyptian behind Book of Mormon English are marked tentative. See PLAN-standard-works.md.</li></ul>
-<p class="sg-foot ed">Reader’s Edition style guide. The scripture text in the examples is from the official Book of Mormon wording used by this edition. Editorial labels are this edition’s. <a href="index.html">Return to the reader</a>.</p>
+<p class="sg-foot ed">Reader’s Edition style guide. The scripture text in the examples is from the official Book of Mormon wording used by this edition. Editorial labels are this edition’s. <a href="book-of-mormon/index.html">Return to the Book of Mormon reader</a>.</p>
 </article>
 </body>
 </html>
