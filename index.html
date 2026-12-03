@@ -428,12 +428,56 @@ body.hide-xr .xr { display:none !important; }
   .tb-more { display:inline-block; }
   .goto, .toggles { display:none; width:100%; margin-left:0; }
   .topbar.show-go .goto, .topbar.show-view .toggles { display:flex; }
+  .topbar { overflow:visible; }
+  .topbar.show-view { align-items:flex-start; }
+  .topbar.show-view .toggles { flex:1 1 100%; }
   .goto #go-book { flex:1 1 8rem; max-width:none; } .goto #go-ref { flex:1 1 8rem; width:auto; }
   .topbar .brand { flex:1 1 auto; font-size:.8rem; }
   .topbar input[type=search] { max-width:none; }
 }
 .pf-bar { display:none; }
 .qtip::highlight(xr-target), .qtip *::highlight(xr-target), .xr-ic::highlight(xr-target) { background-color:transparent; }
+
+/* ===== format feedback ===== */
+#btn-feedback, #btn-print { white-space:nowrap; }
+.fb-chip { position:fixed; z-index:65; font:600 12px/1.2 var(--sans); color:#3a2a16; background:#fff8e8; border:1px solid #c9b48a; border-radius:4px; padding:.28rem .5rem; box-shadow:0 2px 8px rgba(0,0,0,.12); cursor:pointer; white-space:nowrap; }
+.fb-chip[hidden] { display:none; }
+.fb-overlay { position:fixed; inset:0; z-index:80; background:rgba(30,24,16,.4); display:flex; align-items:center; justify-content:center; padding:12px; }
+.fb-overlay[hidden] { display:none; }
+.fb-dlg { width:min(28rem, calc(100vw - 24px)); max-height:min(90vh, 36rem); overflow:auto; background:#fffdf8; color:#2a241c; border:1px solid #c9b48a; border-radius:8px; padding:1rem 1.05rem 1.05rem; box-shadow:0 10px 32px rgba(0,0,0,.22); font:14px/1.4 var(--sans); }
+.fb-dlg h2 { font:600 1.05rem/1.3 var(--sans); margin:0 0 .7rem; color:#4a2f14; }
+.fb-dlg .fb-row { margin:.55rem 0; }
+.fb-dlg label, .fb-dlg .fb-lab { display:block; font-weight:600; font-size:12.5px; margin:0 0 .2rem; color:#4a453c; }
+.fb-dlg .fb-types { display:flex; flex-direction:column; gap:.25rem; }
+.fb-dlg .fb-types label { font-weight:500; font-size:14px; }
+.fb-dlg input[type=text], .fb-dlg textarea { width:100%; box-sizing:border-box; font:inherit; color:inherit; background:#fff; border:1px solid #cfc6b6; border-radius:4px; padding:.4rem .5rem; }
+.fb-dlg textarea { min-height:7rem; resize:vertical; }
+.fb-dlg .fb-note { font-size:12.5px; color:#5c564c; margin:.4rem 0 .7rem; }
+.fb-dlg .fb-err { color:#b3261e; font-size:13px; min-height:1em; margin:.2rem 0; }
+.fb-dlg .fb-err:empty { display:none; }
+.fb-dlg .fb-actions { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:flex-end; }
+.fb-dlg .fb-actions button { font:inherit; border-radius:4px; padding:.4rem .85rem; cursor:pointer; }
+.fb-dlg .fb-cancel { border:1px solid #cfc6b6; background:#fff; }
+.fb-dlg .fb-submit { border:1px solid #3d5a4c; background:#3d5a4c; color:#fff; }
+.fb-quote { margin:.15rem 0 .4rem; padding:.5rem .65rem; background:#fff; border-left:3px solid #c9b48a; max-height:9rem; overflow:auto; white-space:pre-wrap; font:15px/1.45 var(--serif, Georgia, serif); color:#1f1a14; }
+.fb-loc { margin:.15rem 0; font-size:12.5px; color:#5c564c; }
+.fb-bar { position:fixed; left:8px; right:8px; bottom:8px; z-index:65; display:flex; align-items:center; gap:.6rem; background:#fff8e8; border:1px solid #c9b48a; border-radius:10px; padding:.45rem .55rem .45rem .75rem; box-shadow:0 4px 16px rgba(0,0,0,.16); font:13px/1.3 var(--sans); color:#3a2a16; }
+.fb-bar[hidden] { display:none !important; }
+.fb-bar-snip { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fb-bar button { flex:0 0 auto; font:600 13px/1.2 var(--sans); color:#fff; background:#3d5a4c; border:1px solid #3d5a4c; border-radius:6px; padding:.4rem .7rem; cursor:pointer; }
+body:has(#fb-bar:not([hidden])) .backchip { bottom:62px; }
+@media (min-width:701px) {
+  .fb-bar { display:none !important; }
+}
+@media (max-width:700px) {
+  .fb-chip { display:none !important; }
+}
+body.pf #btn-feedback, body.pf .fb-chip, body.pf .fb-bar, body.pf .fb-overlay { display:none !important; }
+@media (max-width:700px) {
+  .fb-dlg { padding:.9rem .85rem 1rem; }
+  .fb-overlay { align-items:flex-end; padding:8px; }
+  .fb-dlg { width:calc(100vw - 16px); max-height:min(88vh, 40rem); border-radius:10px 10px 8px 8px; }
+}
 
 /* ===== print-friendly view (screen) ===== */
 body.pf { --gut:150px; --rgut:158px; --lw:128px; --rw:140px; --gap:10px; --lab:12px; }
@@ -459,7 +503,7 @@ body.pf .qa { padding-left:8px; }
 body.pf .lit-chi[data-id="al36"] { --chi-step:3px; }
 body.pf .lit-chi[data-id="al36"] .chi-body > .blk { margin-left:36px; }
 /* shared by body.pf (screen) and @media print; body.pf  is the prefix */
-body.pf .topbar, body.pf .outline-panel, body.pf .backdrop, body.pf .legend, body.pf .qtip, body.pf .backchip, body.pf .xr-ic, body.pf .tb-more { display:none !important; }
+body.pf .topbar, body.pf .outline-panel, body.pf .backdrop, body.pf .legend, body.pf .qtip, body.pf .backchip, body.pf .xr-ic, body.pf .tb-more, body.pf #btn-feedback, body.pf .fb-chip, body.pf .fb-bar, body.pf .fb-overlay { display:none !important; }
 body.pf #text, body.pf #text p, body.pf #text li, body.pf #text td, body.pf #text .chi-text, body.pf #text .verse, body.pf #text .speech, body.pf #text .blk { color:#000 !important; }
 body.pf #text .ed, body.pf #text .ed * { color:#3a3a3a !important; }
 body.pf #text *:not(mark) { background-color:transparent !important; background-image:none !important; box-shadow:none !important; text-shadow:none !important; }
@@ -494,7 +538,7 @@ body.pf .pf-bar button { font:inherit; border:1px solid #bbb; background:#fff; b
  .pf-bar, .backchip { display:none !important; } .wrap { max-width:none; padding:0; margin:0; box-shadow:none; }
  .xr-index { font-size:9.5pt; } .xr-pr { font-size:8pt !important; }
 /* shared by body.pf (screen) and @media print;  is the prefix */
-.topbar, .outline-panel, .backdrop, .legend, .qtip, .backchip, .xr-ic, .tb-more { display:none !important; }
+.topbar, .outline-panel, .backdrop, .legend, .qtip, .backchip, .xr-ic, .tb-more, #btn-feedback, .fb-chip, .fb-bar, .fb-overlay { display:none !important; }
 #text, #text p, #text li, #text td, #text .chi-text, #text .verse, #text .speech, #text .blk { color:#000 !important; }
 #text .ed, #text .ed * { color:#3a3a3a !important; }
 #text *:not(mark) { background-color:transparent !important; background-image:none !important; box-shadow:none !important; text-shadow:none !important; }
@@ -546,6 +590,7 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
     <button type="button" class="tog" data-flag="xr">Later references</button>
     <button type="button" class="tog" data-flag="pf">Print-friendly</button>
     <button type="button" id="btn-print" title="Print (uses the print-friendly layout)">Print</button>
+    <button type="button" id="btn-feedback" title="Report a formatting problem or suggest a new format element">Suggest a format</button>
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
@@ -688,7 +733,7 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 <div class="wrap">
 <aside class="legend ed">
 <p><b>How to read this edition.</b> The books run in canonical order, 1 Nephi to Moroni, after the title page and the witnesses. Mosiah through Mormon 7 is Mormon’s abridgment, so book divisions inside it are drawn lightly; a small gray band marks where the narrator changes. An abridger speaking in his own voice is set off by a dotted rule; a letter or proclamation sits in a double-ruled box under its name. A gray dashed margin note marks a parallel (the same words spoken again, as in 3 Nephi 12–14), not a quotation. The modern introduction and other later front matter are not part of this source text and are left out. The words are the Church’s text, unchanged; only the layout is new. A Roman numeral in the left margin is an original 1830 chapter, the main structure. A small <span class="cn">bold number</span> is a modern chapter, shown inline. Small gray numbers are verses. Lighter, indented text is speech; a small name above it says who is speaking (a “?” means uncertain).</p>
-<p>Tinted panels and highlighted phrases are scripture quoted or echoed; the right margin names the source. <span class="swatch acc-1">Warm</span> means the author could have had the source (the brass plates or earlier Nephite records). <span class="swatch acc-2">Cool blue</span> means the closest known parallel is a text he could not have reached, so both are taken to draw on a shared earlier source. Questions and answers share a rule; lists run one item per line; verse is set line by line; chiasms step in to a marked center and back out; cause → effect is two linked halves. When one structure sits inside another (a list that answers a question, say), it is set inside the outer frame and stepped in, with a small label naming the chain, such as “Answer › List”. Tap or hover a citation or device label for details and a Church link. Underlined references jump to the passage (your browser’s Back, or the “Back to” button, returns you). A small <span class="xr-ic">↪</span> after a verse number lists later passages that quote, name, or echo that verse; <span class="xr-ic">↩</span> marks a passage that looks back (index at the end). Use “Go to” to jump to any book, chapter and verse, or type a reference such as “Alma 32:21”. “Print-friendly” shows the clean layout that printing uses. Use the buttons above to hide verse numbers, chapter markers, headings, source labels, or devices. Everything in this box and in the margins is editorial.</p>
+<p>Tinted panels and highlighted phrases are scripture quoted or echoed; the right margin names the source. <span class="swatch acc-1">Warm</span> means the author could have had the source (the brass plates or earlier Nephite records). <span class="swatch acc-2">Cool blue</span> means the closest known parallel is a text he could not have reached, so both are taken to draw on a shared earlier source. Questions and answers share a rule; lists run one item per line; verse is set line by line; chiasms step in to a marked center and back out; cause → effect is two linked halves. When one structure sits inside another (a list that answers a question, say), it is set inside the outer frame and stepped in, with a small label naming the chain, such as “Answer › List”. Tap or hover a citation or device label for details and a Church link. Underlined references jump to the passage (your browser’s Back, or the “Back to” button, returns you). A small <span class="xr-ic">↪</span> after a verse number lists later passages that quote, name, or echo that verse; <span class="xr-ic">↩</span> marks a passage that looks back (index at the end). Use “Go to” to jump to any book, chapter and verse, or type a reference such as “Alma 32:21”. “Print-friendly” shows the clean layout that printing uses. Highlight any span of text and use “Report format,” or use “Suggest a format” in the toolbar, to send a short note so typography can be corrected. Use the buttons above to hide verse numbers, chapter markers, headings, source labels, or devices. Everything in this box and in the margins is editorial.</p>
 </aside>
 <article id="text">
 <!--book:front--><div class="book front" id="book-front">
@@ -8204,6 +8249,8 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 })();
 
 window.BOM_NAV=[{"n":"1 Nephi","s":"1ne","a":"1 Ne","c":[20,24,31,38,22,6,22,38,6,22,36,23,42,30,36,39,55,25,24,22,26,31]},{"n":"2 Nephi","s":"2ne","a":"2 Ne","c":[32,30,25,35,34,18,11,25,54,25,8,22,26,6,30,13,25,22,21,34,16,6,22,32,30,33,35,32,14,18,21,9,15]},{"n":"Jacob","s":"jacob","a":"Jacob","c":[19,35,14,18,77,13,27]},{"n":"Enos","s":"enos","a":"Enos","c":[27]},{"n":"Jarom","s":"jarom","a":"Jarom","c":[15]},{"n":"Omni","s":"omni","a":"Omni","c":[30]},{"n":"Words of Mormon","s":"wofm","a":"W of M","c":[18]},{"n":"Mosiah","s":"mosiah","a":"Mosiah","c":[18,41,27,30,15,7,33,21,19,22,29,37,35,12,31,15,20,35,29,26,36,16,39,25,24,39,37,20,47]},{"n":"Alma","s":"alma","a":"Alma","c":[33,38,27,20,62,8,27,32,34,32,46,37,31,29,19,21,39,43,36,30,23,35,18,30,17,37,30,14,17,60,38,43,23,41,16,30,47,15,19,26,15,31,54,24,24,41,36,25,30,40,37,40,23,24,35,57,36,41,13,36,21,52,17]},{"n":"Helaman","s":"hel","a":"Hel","c":[34,14,37,26,52,41,29,28,41,19,38,26,39,31,17,25]},{"n":"3 Nephi","s":"3ne","a":"3 Ne","c":[30,19,26,33,26,30,26,25,22,19,41,48,34,27,24,20,25,39,36,46,29,17,14,18,6,21,33,40,9,2]},{"n":"4 Nephi","s":"4ne","a":"4 Ne","c":[49]},{"n":"Mormon","s":"morm","a":"Morm","c":[19,29,22,23,24,22,10,41,37]},{"n":"Ether","s":"ether","a":"Ether","c":[43,25,28,19,6,30,27,26,35,34,23,41,31,31,34]},{"n":"Moroni","s":"moro","a":"Moro","c":[4,3,4,3,2,9,48,30,26,34]}];
+window.BOM_BUILD='v10-20261203-1506';
+window.BOM_PAGE='https://javert2004.github.io/book-of-mormon-readers-edition/';
 /* Book of Mormon reader v10: in-page reference links, target highlight + back chip, later-reference popovers,
    Go-to navigator (book/chapter/verse + typed reference), print-friendly view. Data: window.BOM_NAV. */
 (function () {
@@ -8397,6 +8444,11 @@ window.BOM_NAV=[{"n":"1 Nephi","s":"1ne","a":"1 Ne","c":[20,24,31,38,22,6,22,38,
   $$('.pf-print').forEach(function (b) { b.addEventListener('click', function () { window.print(); }); });
   $$('.pf-exit').forEach(function (b) { b.addEventListener('click', function () { var t = $('.tog[data-flag=pf]'); if (t) t.click(); }); });
   new MutationObserver(setTB).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  window.BOM_label = label;
+  window.BOM_parseId = parseId;
+  window.BOM_VS = VS;
+  window.BOM_VI = VI;
+  window.BOM_currentVerse = function () { return current; };
 })();
 
 // keep later-reference popovers inside the window on desktop (the phone layout uses a fixed bottom sheet)
@@ -8416,6 +8468,383 @@ window.BOM_NAV=[{"n":"1 Nephi","s":"1ne","a":"1 Ne","c":[20,24,31,38,22,6,22,38,
     });
   }
   ['mouseover', 'focusin', 'click'].forEach(function (t) { document.addEventListener(t, fit, true); });
+})();
+
+// format feedback: highlight any span -> floating "Report format" (phone: bottom bar) -> dialog -> GitHub issue
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var REPO = 'https://github.com/javert2004/book-of-mormon-readers-edition';
+  var PAGE = window.BOM_PAGE || 'https://javert2004.github.io/book-of-mormon-readers-edition/';
+  var VS = window.BOM_VS || [];
+  var VI = window.BOM_VI || {};
+  var label = window.BOM_label || function (id) { return id; };
+  var parseId = window.BOM_parseId || function () { return null; };
+  var SKIP = '.ed, .xr, .cite, .lit-note, .chi-lab, .sp, .qtip, .mh, .nest-lab, header.super, .fb-chip, .fb-bar, .backchip';
+
+  function firstWords(t, n) {
+    return (t || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).slice(0, n || 8).join(' ');
+  }
+  function lastWords(t, n) {
+    var w = (t || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    return w.slice(Math.max(0, w.length - (n || 8))).join(' ');
+  }
+  function rangeLabel(a, b) {
+    if (!a) return '';
+    b = b || a;
+    var pa = parseId(a), pb = parseId(b);
+    if (!pa) return a;
+    if (!pb || a === b) return label(a);
+    if (pa.s === pb.s && pa.c === pb.c) return label(a) + '–' + pb.v;
+    if (pa.s === pb.s) return label(a) + '–' + pb.c + ':' + pb.v;
+    return label(a) + '–' + label(b);
+  }
+  function verseAtPoint(node, offset) {
+    if (!node) return null;
+    var probe = node;
+    if (node.nodeType === 1) {
+      var kids = node.childNodes;
+      if (typeof offset === 'number' && offset > 0 && kids[offset - 1]) probe = kids[offset - 1];
+      else if (typeof offset === 'number' && offset < kids.length && kids[offset]) probe = kids[offset];
+    }
+    var el = probe.nodeType === 1 ? probe : probe.parentElement;
+    if (!el) return null;
+    var hit = el.closest && el.closest('#text .vn[id], #text .cn[id]');
+    if (hit) return hit.id;
+    var best = null, i, target = probe;
+    for (i = 0; i < VS.length; i++) {
+      if (VS[i] === target || VS[i].contains(target)) { best = VS[i].id; continue; }
+      var pos = VS[i].compareDocumentPosition(target);
+      if (pos & Node.DOCUMENT_POSITION_FOLLOWING) best = VS[i].id;
+      if ((pos & Node.DOCUMENT_POSITION_PRECEDING) && !VS[i].contains(target)) break;
+    }
+    return best;
+  }
+  function scriptureInRange(range) {
+    var frag = range.cloneContents();
+    var kill = frag.querySelectorAll(SKIP);
+    for (var i = 0; i < kill.length; i++) { if (kill[i].parentNode) kill[i].parentNode.removeChild(kill[i]); }
+    return (frag.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function headingText(el) {
+    if (!el) return '';
+    var t = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    return t;
+  }
+  function nearestHeading(node) {
+    var el = node && (node.nodeType === 1 ? node : node.parentElement);
+    if (!el) return '';
+    var n = el;
+    while (n && n.id !== 'text') {
+      var s = n.previousElementSibling;
+      while (s) {
+        var match = [];
+        if (s.matches && s.matches('.mh, header.super')) match.push(s);
+        if (s.querySelectorAll) match = match.concat(Array.prototype.slice.call(s.querySelectorAll('.mh, header.super')));
+        if (match.length) return headingText(match[match.length - 1]);
+        s = s.previousElementSibling;
+      }
+      if (n.matches && n.matches('.mh, header.super')) return headingText(n);
+      n = n.parentElement;
+    }
+    return '';
+  }
+  function locatorLine(start, end, text) {
+    var open = firstWords(text, 8), close = lastWords(text, 8);
+    if (!start) return open ? '“' + open + (close && close !== open ? ' … ' + close : '') + '”' : '';
+    if (!end || end === start) return 'in ' + label(start) + (open ? ' “' + open + (text.split(' ').length > 8 && close !== open ? ' … ' + close : '') + '”' : '');
+    return 'from ' + label(start) + (open ? ' “' + open + '”' : '') + ' to ' + label(end) + (close ? ' “' + close + '”' : '');
+  }
+  function isMobile() {
+    return window.matchMedia('(max-width:700px), (pointer: coarse)').matches;
+  }
+
+  function readSelection() {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    var r = sel.getRangeAt(0), root = $('#text');
+    if (!root || !root.contains(r.commonAncestorContainer)) return null;
+    if (r.endContainer && r.endContainer.closest && r.endContainer.closest('.fb-dlg, .fb-bar, .fb-chip, .topbar')) return null;
+    var text = scriptureInRange(r);
+    var a = verseAtPoint(r.startContainer, r.startOffset), b = verseAtPoint(r.endContainer, r.endOffset);
+    if (a && b && VI[a] != null && VI[b] != null && VI[b] < VI[a]) { var t = a; a = b; b = t; }
+    a = a || b || ''; b = b || a || '';
+    var rects = [];
+    try { rects = Array.prototype.slice.call(r.getClientRects()).filter(function (x) { return x.width > 1 && x.height > 1; }); } catch (e) {}
+    return {
+      text: text,
+      start: a,
+      end: b,
+      startPhrase: firstWords(text, 8),
+      endPhrase: lastWords(text, 8),
+      locator: locatorLine(a, b, text),
+      heading: nearestHeading(r.startContainer),
+      rects: rects
+    };
+  }
+
+  var snap = null;
+  window.BOM_feedbackSnap = function () { return snap; };
+
+  function buildIssue(f) {
+    var typ = f.type || 'Format is wrong';
+    var desc = (f.desc || '').trim();
+    var text = (f.text || '').trim();
+    var start = f.start || '', end = f.end || '';
+    var heading = f.heading || '';
+    var locator = f.locator || locatorLine(start, end, text);
+    var words = firstWords(text || desc, 8);
+    var ref = rangeLabel(start, end);
+    var title = '[format] ' + (ref || typ) + (words ? ' - ' + words : '');
+    if (title.length > 250) title = title.slice(0, 247) + '…';
+    var page = PAGE + (start ? '#' + start : '');
+    var lines = [];
+    lines.push('## Selected text', '');
+    if (text) {
+      lines.push('«««', text, '»»»', '');
+      lines.push('Characters: ' + text.length + '. Words: ' + text.split(/\s+/).filter(Boolean).length + '.', '');
+    } else {
+      lines.push('(no text selected)', '');
+    }
+    lines.push('## Locators (hints only — find the span by the quoted text, not by verse boundaries)', '');
+    lines.push('- Locator: ' + (locator || '(none)'));
+    lines.push('- From: ' + (start ? label(start) + (f.startPhrase ? ' “' + f.startPhrase + '”' : '') : '(none)'));
+    lines.push('- To: ' + (end && end !== start ? label(end) + (f.endPhrase ? ' “' + f.endPhrase + '”' : '') : (start ? 'same as From' : '(none)')));
+    lines.push('- Anchors: ' + (start ? (end && end !== start ? start + ' – ' + end : start) : '(none)'));
+    lines.push('- Section: ' + (heading || '(none)'));
+    lines.push('- Page: ' + page);
+    lines.push('- Build: ' + (window.BOM_BUILD || 'unknown'));
+    lines.push('- Type: ' + typ);
+    lines.push('', '## Description', '', desc || '(no description)');
+    var body = lines.join('\n');
+    var url = REPO + '/issues/new?title=' + encodeURIComponent(title)
+      + '&body=' + encodeURIComponent(body)
+      + '&labels=' + encodeURIComponent('format-feedback')
+      + '&assignees=' + encodeURIComponent('javert2004');
+    var truncated = false;
+    if (url.length > 7200 && text) {
+      var keepHead = 1600, keepTail = 400;
+      var omitted = text.length - keepHead - keepTail;
+      var short = text.slice(0, keepHead) + ' …[truncated, ' + omitted + ' characters omitted of ' + text.length + ']… ' + text.slice(-keepTail);
+      f = Object.assign({}, f, { text: short, _fullLength: text.length });
+      lines = [];
+      lines.push('## Selected text', '');
+      lines.push('«««', short, '»»»', '');
+      lines.push('The full selection was ' + text.length + ' characters and could not fit in the issue URL. Locate by the start and end of this quote and the locators below.', '');
+      lines.push('## Locators (hints only — find the span by the quoted text, not by verse boundaries)', '');
+      lines.push('- Locator: ' + (locator || '(none)'));
+      lines.push('- From: ' + (start ? label(start) + (f.startPhrase ? ' “' + f.startPhrase + '”' : '') : '(none)'));
+      lines.push('- To: ' + (end && end !== start ? label(end) + (f.endPhrase ? ' “' + f.endPhrase + '”' : '') : (start ? 'same as From' : '(none)')));
+      lines.push('- Anchors: ' + (start ? (end && end !== start ? start + ' – ' + end : start) : '(none)'));
+      lines.push('- Section: ' + (heading || '(none)'));
+      lines.push('- Page: ' + page);
+      lines.push('- Build: ' + (window.BOM_BUILD || 'unknown'));
+      lines.push('- Type: ' + typ);
+      lines.push('- Full character count: ' + text.length);
+      lines.push('', '## Description', '', desc || '(no description)');
+      body = lines.join('\n');
+      url = REPO + '/issues/new?title=' + encodeURIComponent(title)
+        + '&body=' + encodeURIComponent(body)
+        + '&labels=' + encodeURIComponent('format-feedback')
+        + '&assignees=' + encodeURIComponent('javert2004');
+      truncated = true;
+    }
+    return { title: title, body: body, url: url, truncated: truncated, fullText: text };
+  }
+  window.BOM_feedbackIssue = buildIssue;
+
+  // --- chrome: desktop chip near the selection; phone bottom bar ---
+  var chip = document.createElement('button');
+  chip.type = 'button'; chip.className = 'fb-chip'; chip.id = 'fb-chip'; chip.hidden = true;
+  chip.textContent = 'Report format'; chip.setAttribute('aria-label', 'Report format for the selected text');
+  document.body.appendChild(chip);
+  var bar = document.createElement('div');
+  bar.className = 'fb-bar'; bar.id = 'fb-bar'; bar.hidden = true;
+  bar.innerHTML = '<span class="fb-bar-snip" id="fb-bar-snip"></span><button type="button" id="fb-bar-btn">Report format</button>';
+  document.body.appendChild(bar);
+  var barBtn = $('#fb-bar-btn');
+
+  function hideChrome() { chip.hidden = true; bar.hidden = true; }
+  function placeChip(rects) {
+    if (!rects || !rects.length) { chip.hidden = true; return; }
+    var r = rects[rects.length - 1], w = chip.offsetWidth, h = chip.offsetHeight;
+    var barEl = $('.topbar'), tbh = 8;
+    if (barEl && getComputedStyle(barEl).display !== 'none') tbh = barEl.getBoundingClientRect().bottom + 4;
+    var left = r.right - w / 2, top = r.bottom + 6;
+    if (top + h > innerHeight - 8) top = r.top - h - 6;
+    if (top < tbh) top = Math.min(r.bottom + 6, innerHeight - h - 8);
+    if (left < 8) left = 8;
+    if (left + w > innerWidth - 8) left = innerWidth - 8 - w;
+    chip.style.left = Math.round(left) + 'px'; chip.style.top = Math.round(top) + 'px';
+    chip.hidden = false;
+  }
+  function showForSnap(s) {
+    if (document.body.classList.contains('pf') || !s || !s.text) { hideChrome(); return; }
+    snap = s;
+    if (isMobile()) {
+      chip.hidden = true;
+      $('#fb-bar-snip').textContent = firstWords(s.text, 10) + (s.text.split(' ').length > 10 ? '…' : '');
+      bar.hidden = false;
+    } else {
+      bar.hidden = true;
+      chip.hidden = false;
+      placeChip(s.rects);
+    }
+  }
+  function refresh() {
+    if (document.body.classList.contains('pf') || !ov.hidden) { hideChrome(); return; }
+    var s = readSelection();
+    if (s && s.text) showForSnap(s);
+    else hideChrome();
+  }
+  var selTimer = null;
+  document.addEventListener('selectionchange', function () {
+    clearTimeout(selTimer);
+    selTimer = setTimeout(refresh, 80);
+  });
+  document.addEventListener('mouseup', function () { setTimeout(refresh, 0); });
+  document.addEventListener('touchend', function () { setTimeout(refresh, 30); }, { passive: true });
+  document.addEventListener('scroll', function () {
+    if (chip.hidden && bar.hidden) return;
+    var s = readSelection();
+    if (s && s.text) showForSnap(s);
+    else if (snap && !isMobile()) hideChrome();
+  }, true);
+
+  function openFromSnap(ev) {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    var s = snap || readSelection();
+    if (s && s.text) snap = s;
+    openDlg(fieldsFromSnap(s));
+    hideChrome();
+  }
+  // keep the selection until we have snapshotted it
+  ['mousedown', 'pointerdown', 'touchstart'].forEach(function (t) {
+    chip.addEventListener(t, function (ev) { ev.preventDefault(); ev.stopPropagation(); });
+    bar.addEventListener(t, function (ev) { if (ev.target.closest('button')) { ev.preventDefault(); ev.stopPropagation(); } });
+  });
+  chip.addEventListener('click', openFromSnap);
+  barBtn.addEventListener('click', openFromSnap);
+
+  // --- dialog ---
+  var html = ''
+    + '<div class="fb-overlay" id="fb-overlay" hidden>'
+    + '<div class="fb-dlg" id="fb-dlg" role="dialog" aria-modal="true" aria-labelledby="fb-title" tabindex="-1">'
+    + '<h2 id="fb-title">Format feedback</h2>'
+    + '<div class="fb-row"><span class="fb-lab" id="fb-type-lab">Type</span>'
+    + '<div class="fb-types" role="radiogroup" aria-labelledby="fb-type-lab">'
+    + '<label><input type="radio" name="fb-type" id="fb-type-wrong" value="Format is wrong" checked> Format is wrong</label>'
+    + '<label><input type="radio" name="fb-type" id="fb-type-suggest" value="Suggest new format element"> Suggest new format element</label>'
+    + '</div></div>'
+    + '<div class="fb-row" id="fb-quote-row">'
+    + '<span class="fb-lab">Selected text</span>'
+    + '<blockquote class="fb-quote" id="fb-quote"></blockquote>'
+    + '<p class="fb-loc" id="fb-loc"></p>'
+    + '<p class="fb-loc" id="fb-head"></p>'
+    + '</div>'
+    + '<p class="fb-note" id="fb-empty-note" hidden>No text is selected. Highlight a passage on the page for a pinpoint fix, or describe a general idea below.</p>'
+    + '<input type="hidden" id="fb-start"><input type="hidden" id="fb-end">'
+    + '<input type="hidden" id="fb-start-ph"><input type="hidden" id="fb-end-ph">'
+    + '<input type="hidden" id="fb-text"><input type="hidden" id="fb-heading"><input type="hidden" id="fb-locator">'
+    + '<div class="fb-row"><label for="fb-desc">Description</label>'
+    + '<textarea id="fb-desc" placeholder="What should change about this passage? Be as specific as you can." required></textarea></div>'
+    + '<p class="fb-note">Opens GitHub in a new tab with a pre-filled issue assigned to you. Review it there and submit. Sign in as the repository owner so the issue can be applied automatically.</p>'
+    + '<div class="fb-err" id="fb-err" role="status" aria-live="polite"></div>'
+    + '<div class="fb-actions">'
+    + '<button type="button" class="fb-cancel" id="fb-cancel">Cancel</button>'
+    + '<button type="button" class="fb-submit" id="fb-submit">Open issue on GitHub</button>'
+    + '</div></div></div>';
+  document.body.insertAdjacentHTML('beforeend', html);
+  var ov = $('#fb-overlay'), dlg = $('#fb-dlg'), lastFocus = null;
+
+  function fieldsFromSnap(s) {
+    s = s || snap || readSelection();
+    if (!s || !s.text) return { type: 'Suggest new format element', text: '', start: '', end: '', startPhrase: '', endPhrase: '', locator: '', heading: '', desc: '' };
+    return { type: 'Format is wrong', text: s.text, start: s.start, end: s.end, startPhrase: s.startPhrase, endPhrase: s.endPhrase, locator: s.locator, heading: s.heading, desc: '' };
+  }
+  function setType(v) {
+    var w = $('#fb-type-wrong'), sug = $('#fb-type-suggest');
+    if (w) w.checked = (v !== 'Suggest new format element');
+    if (sug) sug.checked = (v === 'Suggest new format element');
+  }
+  function fill(f) {
+    setType(f.type);
+    $('#fb-text').value = f.text || '';
+    $('#fb-start').value = f.start || '';
+    $('#fb-end').value = f.end || '';
+    $('#fb-start-ph').value = f.startPhrase || '';
+    $('#fb-end-ph').value = f.endPhrase || '';
+    $('#fb-locator').value = f.locator || '';
+    $('#fb-heading').value = f.heading || '';
+    $('#fb-desc').value = f.desc || '';
+    $('#fb-err').textContent = '';
+    var has = !!(f.text && f.text.trim());
+    $('#fb-quote-row').hidden = !has;
+    $('#fb-empty-note').hidden = has;
+    if (has) {
+      $('#fb-quote').textContent = f.text;
+      $('#fb-loc').textContent = f.locator || '';
+      $('#fb-head').textContent = f.heading ? 'Section: ' + f.heading : '';
+    }
+  }
+  function read() {
+    return {
+      type: ($('input[name="fb-type"]:checked') || {}).value || 'Format is wrong',
+      text: $('#fb-text').value,
+      start: $('#fb-start').value,
+      end: $('#fb-end').value,
+      startPhrase: $('#fb-start-ph').value,
+      endPhrase: $('#fb-end-ph').value,
+      locator: $('#fb-locator').value,
+      heading: $('#fb-heading').value,
+      desc: $('#fb-desc').value
+    };
+  }
+  function openDlg(f) {
+    if (document.body.classList.contains('pf')) return;
+    lastFocus = document.activeElement;
+    fill(f || fieldsFromSnap());
+    ov.hidden = false;
+    hideChrome();
+    dlg.focus();
+    setTimeout(function () { $('#fb-desc').focus(); }, 0);
+  }
+  function closeDlg() {
+    ov.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  window.BOM_openFeedback = openDlg;
+
+  $('#btn-feedback') && $('#btn-feedback').addEventListener('click', function () {
+    var s = readSelection();
+    if (s && s.text) snap = s;
+    openDlg(fieldsFromSnap(s));
+  });
+  $('#fb-cancel').addEventListener('click', closeDlg);
+  ov.addEventListener('click', function (ev) { if (ev.target === ov) closeDlg(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ov.hidden) return;
+    if (ev.key === 'Escape') { ev.preventDefault(); closeDlg(); }
+    if (ev.key === 'Tab') {
+      var f = Array.prototype.slice.call(dlg.querySelectorAll('input, textarea, button')).filter(function (e) { return !e.disabled && e.type !== 'hidden' && e.offsetParent; });
+      if (!f.length) return;
+      var i = f.indexOf(document.activeElement);
+      if (ev.shiftKey) { if (i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); } }
+      else if (i === f.length - 1 || i < 0) { ev.preventDefault(); f[0].focus(); }
+    }
+  });
+  $('#fb-submit').addEventListener('click', function () {
+    var f = read();
+    if (!f.desc.trim()) { $('#fb-err').textContent = 'Please describe the change.'; $('#fb-desc').focus(); return; }
+    var issue = buildIssue(f);
+    if (issue.truncated && navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(issue.fullText); } catch (e) {}
+    }
+    window.open(issue.url, '_blank', 'noopener');
+    closeDlg();
+  });
+  new MutationObserver(function () {
+    if (document.body.classList.contains('pf')) { closeDlg(); hideChrome(); snap = null; }
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
 
 </script>
