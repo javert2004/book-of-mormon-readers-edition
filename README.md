@@ -1,15 +1,11 @@
-# Book of Mormon · Reader's Edition
+# Reader’s Edition
 
-A web edition of the Book of Mormon laid out for continuous reading: 1830 chapters as the primary structure, faded verse numbers, speaker labels, quotations in tinted panels, and literary devices such as chiasms and lists marked in place. The scripture text is verbatim; editorial notes are visually distinct.
+A web edition of the scriptures laid out for continuous reading. The scripture text is verbatim; editorial notes are visually distinct.
 
-Open the reader: **https://javert2004.github.io/book-of-mormon-readers-edition/**
+- Home: **https://javert2004.github.io/book-of-mormon-readers-edition/**
+- Book of Mormon reader: **https://javert2004.github.io/book-of-mormon-readers-edition/book-of-mormon/index.html**
+- Style guide: **https://javert2004.github.io/book-of-mormon-readers-edition/style-guide.html**
 
-Features:
+Older links to the site root that include a verse hash, such as `#alma-32-21`, are sent on to the Book of Mormon reader.
 
-- In-page links between Book of Mormon references, with a back-to-where-you-were chip
-- Later-reference markers showing where a later author quotes, cites, or echoes a verse
-- A Go-to navigator (book, chapter, verse, or a typed reference such as `Alma 32:21`)
-- A print-friendly view and a Print button
-- Search and a table-of-contents outline
-
-This is a single self-contained `index.html`. To republish after a new build, from the project root run `./publish_site.sh`.
+To republish after a new build, from the project root run `python3 build_web_bom.py && python3 build_site.py && ./publish_site.sh`.
