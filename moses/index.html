@@ -101,6 +101,9 @@ aside.key b { color:var(--ink); }
 .swatch.acc-2 { background:var(--cool); border:1px solid var(--cool-bd); border-left:3px solid var(--cool-edge); }
 
 /* ---------- units (1830 chapters) ---------- */
+
+/* Books with no 1830 chapter division: same text column and margin gutters, no 1830 unit bar. */
+section.unit.plain { border-left-color: transparent; }
 section.unit { position:relative; margin:20pt var(--rgut) 0 var(--gut); padding:0 0 2pt var(--pad); border-left:var(--barw) solid var(--bar); }
 section.u1 { --bar:#8a3b2a; } section.u2 { --bar:#3d5a4c; } section.u3 { --bar:#3f4a6a; }
 section.u4 { --bar:#6a4a2a; } section.u5 { --bar:#5a3d52; }
@@ -639,6 +642,7 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
       <li><a href="../moses/index.html">Moses</a> <span class="soon-tag">Pearl of Great Price</span></li>
       <li><a href="../abraham/index.html">Abraham</a> <span class="soon-tag">Pearl of Great Price</span></li>
       <li><a href="../joseph-smith-matthew/index.html">Joseph Smith—Matthew</a> <span class="soon-tag">Pearl of Great Price</span></li>
+      <li><a href="../joseph-smith-history/index.html">Joseph Smith—History</a> <span class="soon-tag">Pearl of Great Price</span></li>
       <li><span class="works-soon">Pearl of Great Price <span class="soon-tag">coming soon</span></span></li>
       <li><span class="works-soon">Doctrine and Covenants <span class="soon-tag">coming soon</span></span></li>
       <li><span class="works-soon">New Testament <span class="soon-tag">coming soon</span></span></li>
@@ -696,6 +700,7 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 <article id="text">
 <p class="source-banner ed"><strong>Selections from the Book of Moses.</strong> The Book of Moses in the Pearl of Great Price. This page uses the official 2013 text. The book has no 1830 chapter division, so the modern chapters are the reading divisions, shown as the small bold chapter numbers. Official study introductions and chapter summaries are not part of the scripture text used here and are left out.</p>
 <!--book:moses--><div class="book" id="book-moses">
+<section class="unit plain">
 <header class="super book-seam" id="moses-top"><p class="stitle">Selections from the Book of Moses</p></header>
 <p class="narr"><span class="cn ed" id="moses-1-1">1</span>The words of <span class="nobr">God,</span> which he spake unto Moses at a time when Moses was caught up into an exceedingly high <span class="nobr">mountain,</span> <sup class="vn ed" id="moses-1-2">2</sup>And he saw God face to <span class="nobr">face,</span> and he talked with <span class="nobr">him,</span> and the glory of God was upon <span class="nobr">Moses;</span> therefore Moses could endure his <span class="nobr">presence.</span> <sup class="vn ed" id="moses-1-3">3</sup>And God spake unto <span class="nobr">Moses,</span> <span class="nobr">saying:</span></p>
 <div class="blk rev">
@@ -1362,6 +1367,7 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 <p class="sp ed">God</p>
 <p>The end of all flesh is come before <span class="nobr">me,</span> for the earth is filled with <span class="nobr">violence,</span> and behold I will destroy all flesh from off the <span class="nobr">earth.</span></p>
 </div>
+</section>
 </div><!--/book:moses-->
 
 </article>

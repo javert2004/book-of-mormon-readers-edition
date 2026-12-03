@@ -101,6 +101,9 @@ aside.key b { color:var(--ink); }
 .swatch.acc-2 { background:var(--cool); border:1px solid var(--cool-bd); border-left:3px solid var(--cool-edge); }
 
 /* ---------- units (1830 chapters) ---------- */
+
+/* Books with no 1830 chapter division: same text column and margin gutters, no 1830 unit bar. */
+section.unit.plain { border-left-color: transparent; }
 section.unit { position:relative; margin:20pt var(--rgut) 0 var(--gut); padding:0 0 2pt var(--pad); border-left:var(--barw) solid var(--bar); }
 section.u1 { --bar:#8a3b2a; } section.u2 { --bar:#3d5a4c; } section.u3 { --bar:#3f4a6a; }
 section.u4 { --bar:#6a4a2a; } section.u5 { --bar:#5a3d52; }
@@ -639,6 +642,7 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
       <li><a href="../moses/index.html">Moses</a> <span class="soon-tag">Pearl of Great Price</span></li>
       <li><a href="../abraham/index.html">Abraham</a> <span class="soon-tag">Pearl of Great Price</span></li>
       <li><a href="../joseph-smith-matthew/index.html">Joseph Smith—Matthew</a> <span class="soon-tag">Pearl of Great Price</span></li>
+      <li><a href="../joseph-smith-history/index.html">Joseph Smith—History</a> <span class="soon-tag">Pearl of Great Price</span></li>
       <li><span class="works-soon">Pearl of Great Price <span class="soon-tag">coming soon</span></span></li>
       <li><span class="works-soon">Doctrine and Covenants <span class="soon-tag">coming soon</span></span></li>
       <li><span class="works-soon">New Testament <span class="soon-tag">coming soon</span></span></li>
@@ -689,6 +693,7 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 <article id="text">
 <p class="source-banner ed"><strong>Joseph Smith—Matthew.</strong> Joseph Smith—Matthew in the Pearl of Great Price, an extract from the translation of the Bible. This page uses the official 2013 text. There is no 1830 chapter division, so the modern chapter is the reading division. Official study introductions and chapter summaries are left out.</p>
 <!--book:jsm--><div class="book" id="book-jsm">
+<section class="unit plain">
 <header class="super book-seam" id="jsm-top"><p class="stitle">Joseph Smith—Matthew</p></header>
 <p class="narr"><span class="cn ed" id="jsm-1-1">1</span>For I say unto <span class="nobr">you,</span> that ye shall not see me henceforth and know that I am he of whom it is written by the <span class="nobr">prophets,</span> until ye shall <span class="nobr">say:</span></p>
 <div class="blk speech">
@@ -747,6 +752,7 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 <p>but the end of the earth is not <span class="nobr">yet,</span> but <span class="ln" tabindex="0">by and by<sup class="ln-mark ed" aria-hidden="true">◦</sup><span class="qtip ed ln-tip" role="tooltip"><span class="ln-kind">Older English</span><span class="ln-word">by and by</span><span class="ln-sense">soon; presently; in a short time</span><span class="ln-src">Webster, American Dictionary of the English Language (1828), s.v. “by”: “By and by is a phrase denoting nearness in time; in a short time after; presently; soon.”</span></span></span>.</p>
 </div>
 </div>
+</section>
 </div><!--/book:jsm-->
 
 
