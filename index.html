@@ -504,6 +504,20 @@ body.pf #btn-feedback, body.pf .fb-chip, body.pf .fb-bar, body.pf .fb-overlay { 
 body.pf #btn-guide { display:none !important; }
 @media (max-width:700px) { #btn-guide { display:inline-block; } }
 
+/* language notes (piece 8): editorial marker after a word; popover; hidden in print */
+.ln { position:relative; border-bottom:1px dotted #8a7a62; cursor:help; }
+.ln-mark { font-family:var(--sans); font-size:.78em; line-height:0; color:#6a5530; margin-left:.05em; vertical-align:super; font-weight:600; }
+.ln .qtip.ln-tip { width:min(22rem,86vw); }
+.ln:hover .qtip, .ln:focus-within .qtip, .ln.open .qtip { display:block; }
+.ln-kind { display:block; font-weight:700; color:#6a5530; margin-bottom:.15em; }
+.ln-tent { font-weight:600; font-style:italic; color:#8a3b2a; }
+.ln-word { display:block; font-style:italic; margin-bottom:.15em; }
+.ln-sense { display:block; margin-bottom:.25em; }
+.ln-src { display:block; color:#5c564c; font-size:12.5px; }
+@media (max-width:860px) {
+  .ln .qtip { position:fixed; left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:55vh; overflow:auto; z-index:70; }
+}
+
 /* ===== print-friendly view (screen) ===== */
 body.pf { --gut:150px; --rgut:158px; --lw:128px; --rw:140px; --gap:10px; --lab:12px; }
 body.pf { --gut:0px; --rgut:0px; --lw:auto; --rw:auto; --gap:0px; --rpad:0px; --chi-step:9px; --lab:12.5px; --ind:12px; }
@@ -550,6 +564,8 @@ body.pf p { orphans:2; widows:2; }
 body.pf .book, body.pf .book.front { break-before:auto; }
 body.pf header.super { break-inside:avoid; page-break-inside:avoid; }
 body.pf header.super p.stitle { break-after:avoid; page-break-after:avoid; }
+body.pf .ln-mark, body.pf .ln .qtip { display:none !important; }
+body.pf .ln { border-bottom:none !important; cursor:auto; }
 
 html:has(body.pf), body.pf { background:#fff; }
 body.pf .wrap { max-width:7.6in; background:#fff; padding:.45in .55in 1in; margin:.6rem auto 2rem; box-shadow:0 0 0 1px #e2e2e2, 0 6px 24px rgba(0,0,0,.06); }
@@ -585,6 +601,8 @@ p { orphans:2; widows:2; }
 .book, .book.front { break-before:auto; }
 header.super { break-inside:avoid; page-break-inside:avoid; }
 header.super p.stitle { break-after:avoid; page-break-after:avoid; }
+.ln-mark, .ln .qtip { display:none !important; }
+.ln { border-bottom:none !important; cursor:auto; }
 
 }
 
@@ -704,7 +722,7 @@ a.lp-name:hover { text-decoration:underline; }
 </main>
 <script>
 window.BOM_NAV=[{"n":"1 Nephi","s":"1ne","a":"1 Ne","c":[20,24,31,38,22,6,22,38,6,22,36,23,42,30,36,39,55,25,24,22,26,31]},{"n":"2 Nephi","s":"2ne","a":"2 Ne","c":[32,30,25,35,34,18,11,25,54,25,8,22,26,6,30,13,25,22,21,34,16,6,22,32,30,33,35,32,14,18,21,9,15]},{"n":"Jacob","s":"jacob","a":"Jacob","c":[19,35,14,18,77,13,27]},{"n":"Enos","s":"enos","a":"Enos","c":[27]},{"n":"Jarom","s":"jarom","a":"Jarom","c":[15]},{"n":"Omni","s":"omni","a":"Omni","c":[30]},{"n":"Words of Mormon","s":"wofm","a":"W of M","c":[18]},{"n":"Mosiah","s":"mosiah","a":"Mosiah","c":[18,41,27,30,15,7,33,21,19,22,29,37,35,12,31,15,20,35,29,26,36,16,39,25,24,39,37,20,47]},{"n":"Alma","s":"alma","a":"Alma","c":[33,38,27,20,62,8,27,32,34,32,46,37,31,29,19,21,39,43,36,30,23,35,18,30,17,37,30,14,17,60,38,43,23,41,16,30,47,15,19,26,15,31,54,24,24,41,36,25,30,40,37,40,23,24,35,57,36,41,13,36,21,52,17]},{"n":"Helaman","s":"hel","a":"Hel","c":[34,14,37,26,52,41,29,28,41,19,38,26,39,31,17,25]},{"n":"3 Nephi","s":"3ne","a":"3 Ne","c":[30,19,26,33,26,30,26,25,22,19,41,48,34,27,24,20,25,39,36,46,29,17,14,18,6,21,33,40,9,2]},{"n":"4 Nephi","s":"4ne","a":"4 Ne","c":[49]},{"n":"Mormon","s":"morm","a":"Morm","c":[19,29,22,23,24,22,10,41,37]},{"n":"Ether","s":"ether","a":"Ether","c":[43,25,28,19,6,30,27,26,35,34,23,41,31,31,34]},{"n":"Moroni","s":"moro","a":"Moro","c":[4,3,4,3,2,9,48,30,26,34]}];
-window.BOM_BUILD='v10-20261203-1553';
+window.BOM_BUILD='v10-20261203-1607';
 window.BOM_PAGE='https://javert2004.github.io/book-of-mormon-readers-edition/';
 </script>
 <script>

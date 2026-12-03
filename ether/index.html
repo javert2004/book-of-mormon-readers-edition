@@ -486,6 +486,20 @@ body.pf #btn-feedback, body.pf .fb-chip, body.pf .fb-bar, body.pf .fb-overlay { 
 body.pf #btn-guide { display:none !important; }
 @media (max-width:700px) { #btn-guide { display:inline-block; } }
 
+/* language notes (piece 8): editorial marker after a word; popover; hidden in print */
+.ln { position:relative; border-bottom:1px dotted #8a7a62; cursor:help; }
+.ln-mark { font-family:var(--sans); font-size:.78em; line-height:0; color:#6a5530; margin-left:.05em; vertical-align:super; font-weight:600; }
+.ln .qtip.ln-tip { width:min(22rem,86vw); }
+.ln:hover .qtip, .ln:focus-within .qtip, .ln.open .qtip { display:block; }
+.ln-kind { display:block; font-weight:700; color:#6a5530; margin-bottom:.15em; }
+.ln-tent { font-weight:600; font-style:italic; color:#8a3b2a; }
+.ln-word { display:block; font-style:italic; margin-bottom:.15em; }
+.ln-sense { display:block; margin-bottom:.25em; }
+.ln-src { display:block; color:#5c564c; font-size:12.5px; }
+@media (max-width:860px) {
+  .ln .qtip { position:fixed; left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:55vh; overflow:auto; z-index:70; }
+}
+
 /* ===== print-friendly view (screen) ===== */
 body.pf { --gut:150px; --rgut:158px; --lw:128px; --rw:140px; --gap:10px; --lab:12px; }
 body.pf { --gut:0px; --rgut:0px; --lw:auto; --rw:auto; --gap:0px; --rpad:0px; --chi-step:9px; --lab:12.5px; --ind:12px; }
@@ -532,6 +546,8 @@ body.pf p { orphans:2; widows:2; }
 body.pf .book, body.pf .book.front { break-before:auto; }
 body.pf header.super { break-inside:avoid; page-break-inside:avoid; }
 body.pf header.super p.stitle { break-after:avoid; page-break-after:avoid; }
+body.pf .ln-mark, body.pf .ln .qtip { display:none !important; }
+body.pf .ln { border-bottom:none !important; cursor:auto; }
 
 html:has(body.pf), body.pf { background:#fff; }
 body.pf .wrap { max-width:7.6in; background:#fff; padding:.45in .55in 1in; margin:.6rem auto 2rem; box-shadow:0 0 0 1px #e2e2e2, 0 6px 24px rgba(0,0,0,.06); }
@@ -567,6 +583,8 @@ p { orphans:2; widows:2; }
 .book, .book.front { break-before:auto; }
 header.super { break-inside:avoid; page-break-inside:avoid; }
 header.super p.stitle { break-after:avoid; page-break-after:avoid; }
+.ln-mark, .ln .qtip { display:none !important; }
+.ln { border-bottom:none !important; cursor:auto; }
 
 }
 
@@ -668,7 +686,7 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 <div class="wrap">
 <aside class="legend ed">
 <p><b>How to read this edition.</b> The books run in canonical order, 1 Nephi to Moroni, after the title page and the witnesses. Mosiah through Mormon 7 is Mormon’s abridgment, so book divisions inside it are drawn lightly; a small gray band marks where the narrator changes. An abridger speaking in his own voice is set off by a dotted rule; a letter or proclamation sits in a double-ruled box under its name. A gray dashed margin note marks a parallel (the same words spoken again, as in 3 Nephi 12–14), not a quotation. The modern introduction and other later front matter are not part of this source text and are left out. The words are the Church’s text, unchanged; only the layout is new. A Roman numeral in the left margin is an original 1830 chapter, the main structure. A small <span class="cn">bold number</span> is a modern chapter, shown inline. Small gray numbers are verses. Lighter, indented text is speech; a small name above it says who is speaking (a “?” means uncertain).</p>
-<p>Tinted panels and highlighted phrases are scripture quoted or echoed; the right margin names the source. <span class="swatch acc-1">Warm</span> means the author could have had the source (the brass plates or earlier Nephite records). <span class="swatch acc-2">Cool blue</span> means the closest known parallel is a text he could not have reached, so both are taken to draw on a shared earlier source. Questions and answers share a rule; lists run one item per line; verse is set line by line; chiasms step in to a marked center and back out; cause → effect is two linked halves. When one structure sits inside another (a list that answers a question, say), it is set inside the outer frame and stepped in, with a small label naming the chain, such as “Answer › List”. Tap or hover a citation or device label for details and a Church link. Underlined references jump to the passage (your browser’s Back, or the “Back to” button, returns you). A small <span class="xr-ic">↪</span> after a verse number lists later passages that quote, name, or echo that verse; <span class="xr-ic">↩</span> marks a passage that looks back (index at the end). Use “Go to” to jump to any book, chapter and verse, or type a reference such as “Alma 32:21”. “Print-friendly” shows the clean layout that printing uses. Highlight any span of text and use “Report format,” or use “Suggest a format” in the toolbar, to send a short note so typography can be corrected. The “Style guide” explains each typographic element. Use the buttons above to hide verse numbers, chapter markers, headings, source labels, or devices. Everything in this box and in the margins is editorial.</p>
+<p>Tinted panels and highlighted phrases are scripture quoted or echoed; the right margin names the source. <span class="swatch acc-1">Warm</span> means the author could have had the source (the brass plates or earlier Nephite records). <span class="swatch acc-2">Cool blue</span> means the closest known parallel is a text he could not have reached, so both are taken to draw on a shared earlier source. Questions and answers share a rule; lists run one item per line; verse is set line by line; chiasms step in to a marked center and back out; cause → effect is two linked halves. When one structure sits inside another (a list that answers a question, say), it is set inside the outer frame and stepped in, with a small label naming the chain, such as “Answer › List”. Tap or hover a citation or device label for details and a Church link. Underlined references jump to the passage (your browser’s Back, or the “Back to” button, returns you). A small <span class="xr-ic">↪</span> after a verse number lists later passages that quote, name, or echo that verse; <span class="xr-ic">↩</span> marks a passage that looks back (index at the end). Use “Go to” to jump to any book, chapter and verse, or type a reference such as “Alma 32:21”. “Print-friendly” shows the clean layout that printing uses. Highlight any span of text and use “Report format,” or use “Suggest a format” in the toolbar, to send a short note so typography can be corrected. The “Style guide” explains each typographic element. A small ◦ after a word with a dotted underline is a language note: tap or hover it for an older English sense. Use the buttons above to hide verse numbers, chapter markers, headings, source labels, or devices. Everything in this box and in the margins is editorial.</p>
 </aside>
 <article id="text">
 <p class="source-banner ed"><strong>Ether.</strong> Moroni’s abridgment of the Jaredite record, a separate source from the Nephite abridgment. <a href="../book-of-mormon/index.html">Combined Book of Mormon reader</a>.</p>
@@ -1120,13 +1138,13 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 
   // ----- tap to pin a quotation tip (phones have no hover) -----
   function closeTips(except) {
-    $$('.q.open, table.blk.scrip.open, .cite.open, .lit-note.open, .lit.open, .xr.open').forEach(function (el) {
+    $$('.q.open, table.blk.scrip.open, .cite.open, .lit-note.open, .lit.open, .xr.open, .ln.open').forEach(function (el) {
       if (el !== except) el.classList.remove('open');
     });
   }
   document.addEventListener('click', function (ev) {
     if (ev.target.closest('a[href]')) { closeTips(); return; }
-    var host = ev.target.closest('.xr, .q, table.blk.scrip, .cite, .lit-note, .lit');
+    var host = ev.target.closest('.ln, .xr, .q, table.blk.scrip, .cite, .lit-note, .lit');
     if (host && host.querySelector('.qtip')) {
       var was = host.classList.contains('open');
       closeTips();
@@ -1222,7 +1240,7 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 
 window.BOM_ELSEWHERE='../book-of-mormon/index.html';
 window.BOM_NAV=[{"n":"1 Nephi","s":"1ne","a":"1 Ne","c":[20,24,31,38,22,6,22,38,6,22,36,23,42,30,36,39,55,25,24,22,26,31]},{"n":"2 Nephi","s":"2ne","a":"2 Ne","c":[32,30,25,35,34,18,11,25,54,25,8,22,26,6,30,13,25,22,21,34,16,6,22,32,30,33,35,32,14,18,21,9,15]},{"n":"Jacob","s":"jacob","a":"Jacob","c":[19,35,14,18,77,13,27]},{"n":"Enos","s":"enos","a":"Enos","c":[27]},{"n":"Jarom","s":"jarom","a":"Jarom","c":[15]},{"n":"Omni","s":"omni","a":"Omni","c":[30]},{"n":"Words of Mormon","s":"wofm","a":"W of M","c":[18]},{"n":"Mosiah","s":"mosiah","a":"Mosiah","c":[18,41,27,30,15,7,33,21,19,22,29,37,35,12,31,15,20,35,29,26,36,16,39,25,24,39,37,20,47]},{"n":"Alma","s":"alma","a":"Alma","c":[33,38,27,20,62,8,27,32,34,32,46,37,31,29,19,21,39,43,36,30,23,35,18,30,17,37,30,14,17,60,38,43,23,41,16,30,47,15,19,26,15,31,54,24,24,41,36,25,30,40,37,40,23,24,35,57,36,41,13,36,21,52,17]},{"n":"Helaman","s":"hel","a":"Hel","c":[34,14,37,26,52,41,29,28,41,19,38,26,39,31,17,25]},{"n":"3 Nephi","s":"3ne","a":"3 Ne","c":[30,19,26,33,26,30,26,25,22,19,41,48,34,27,24,20,25,39,36,46,29,17,14,18,6,21,33,40,9,2]},{"n":"4 Nephi","s":"4ne","a":"4 Ne","c":[49]},{"n":"Mormon","s":"morm","a":"Morm","c":[19,29,22,23,24,22,10,41,37]},{"n":"Ether","s":"ether","a":"Ether","c":[43,25,28,19,6,30,27,26,35,34,23,41,31,31,34]},{"n":"Moroni","s":"moro","a":"Moro","c":[4,3,4,3,2,9,48,30,26,34]}];
-window.BOM_BUILD='v10-20261203-1553';
+window.BOM_BUILD='v10-20261203-1607';
 window.BOM_PAGE='https://javert2004.github.io/book-of-mormon-readers-edition/ether/index.html';
 /* Book of Mormon reader v10: in-page reference links, target highlight + back chip, later-reference popovers,
    Go-to navigator (book/chapter/verse + typed reference), print-friendly view. Data: window.BOM_NAV. */
@@ -1431,7 +1449,7 @@ window.BOM_PAGE='https://javert2004.github.io/book-of-mormon-readers-edition/eth
 // keep later-reference popovers inside the window on desktop (the phone layout uses a fixed bottom sheet)
 (function () {
   function fit(ev) {
-    var x = ev.target.closest && ev.target.closest('.xr'); if (!x || ev.target.closest('.qtip')) return;
+    var x = ev.target.closest && ev.target.closest('.xr, .ln'); if (!x || ev.target.closest('.qtip')) return;
     if (ev.type === 'mouseover' && ev.relatedTarget && x.contains(ev.relatedTarget)) return;
     var q = x.querySelector('.qtip'); if (!q) return;
     q.style.marginLeft = '';

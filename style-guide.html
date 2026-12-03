@@ -485,6 +485,20 @@ body.pf #btn-feedback, body.pf .fb-chip, body.pf .fb-bar, body.pf .fb-overlay { 
 body.pf #btn-guide { display:none !important; }
 @media (max-width:700px) { #btn-guide { display:inline-block; } }
 
+/* language notes (piece 8): editorial marker after a word; popover; hidden in print */
+.ln { position:relative; border-bottom:1px dotted #8a7a62; cursor:help; }
+.ln-mark { font-family:var(--sans); font-size:.78em; line-height:0; color:#6a5530; margin-left:.05em; vertical-align:super; font-weight:600; }
+.ln .qtip.ln-tip { width:min(22rem,86vw); }
+.ln:hover .qtip, .ln:focus-within .qtip, .ln.open .qtip { display:block; }
+.ln-kind { display:block; font-weight:700; color:#6a5530; margin-bottom:.15em; }
+.ln-tent { font-weight:600; font-style:italic; color:#8a3b2a; }
+.ln-word { display:block; font-style:italic; margin-bottom:.15em; }
+.ln-sense { display:block; margin-bottom:.25em; }
+.ln-src { display:block; color:#5c564c; font-size:12.5px; }
+@media (max-width:860px) {
+  .ln .qtip { position:fixed; left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:55vh; overflow:auto; z-index:70; }
+}
+
 /* ===== print-friendly view (screen) ===== */
 body.pf { --gut:150px; --rgut:158px; --lw:128px; --rw:140px; --gap:10px; --lab:12px; }
 body.pf { --gut:0px; --rgut:0px; --lw:auto; --rw:auto; --gap:0px; --rpad:0px; --chi-step:9px; --lab:12.5px; --ind:12px; }
@@ -531,6 +545,8 @@ body.pf p { orphans:2; widows:2; }
 body.pf .book, body.pf .book.front { break-before:auto; }
 body.pf header.super { break-inside:avoid; page-break-inside:avoid; }
 body.pf header.super p.stitle { break-after:avoid; page-break-after:avoid; }
+body.pf .ln-mark, body.pf .ln .qtip { display:none !important; }
+body.pf .ln { border-bottom:none !important; cursor:auto; }
 
 html:has(body.pf), body.pf { background:#fff; }
 body.pf .wrap { max-width:7.6in; background:#fff; padding:.45in .55in 1in; margin:.6rem auto 2rem; box-shadow:0 0 0 1px #e2e2e2, 0 6px 24px rgba(0,0,0,.06); }
@@ -566,6 +582,8 @@ p { orphans:2; widows:2; }
 .book, .book.front { break-before:auto; }
 header.super { break-inside:avoid; page-break-inside:avoid; }
 header.super p.stitle { break-after:avoid; page-break-after:avoid; }
+.ln-mark, .ln .qtip { display:none !important; }
+.ln { border-bottom:none !important; cursor:auto; }
 
 }
 
@@ -670,6 +688,7 @@ body.sg { background:#f6f1e7; }
 <li><a href="#nav">Links, the back chip, and Go to</a></li>
 <li><a href="#print">Print-friendly view</a></li>
 <li><a href="#feedback">Format feedback</a></li>
+<li><a href="#language">Language notes</a></li>
 <li><a href="#planned">Planned elements</a></li>
 </ol>
 <h2 id="verbatim">1. Verbatim principle</h2>
@@ -839,9 +858,12 @@ body.sg { background:#f6f1e7; }
 <p>The Print-friendly toggle and the browser’s Print command use a clean layout: white background, black text, light borders, compact notes, and no toolbar or interactive markers.</p>
 <h2 id="feedback">18. Format feedback</h2>
 <p>Highlight any span of text (it may cross verses or chapters). A “Report format” control appears near the selection (on a phone, a bottom bar). “Suggest a format” in the toolbar works with or without a selection. The form quotes your selection exactly; verse anchors are locators only. Submitting opens a GitHub issue so typography can be corrected without changing the wording. The controls are hidden when printing.</p>
-<h2 id="planned">19. Planned elements</h2>
-<p>These will be specified in full in the same task that first ships them:</p>
-<ul><li><strong>Possible-source pages</strong> (apocrypha and other verified ancient texts), clearly labeled as not part of the canon, with a distinct look and two-way links. See PLAN-standard-works.md.</li><li><strong>Language notes</strong> (source-language and older English), as small editorial markers with a popover, using verified public-domain references only. Claims about Hebrew or Egyptian behind Book of Mormon English are marked tentative. See PLAN-standard-works.md.</li></ul>
+<h2 id="language">19. Language notes</h2>
+<p>A language note explains a word or short phrase whose ordinary sense has shifted, or whose source-language sense matters for reading. It never changes the scripture wording.</p>
+<p class="sg-ex"><span class="ln" tabindex="0">meet<sup class="ln-mark ed" aria-hidden="true">◦</sup><span class="qtip ed ln-tip" role="tooltip"><span class="ln-kind">Older English</span><span class="ln-word">meet</span><span class="ln-sense">fitting; suitable; proper</span><span class="ln-src">Webster, American Dictionary of the English Language (1828), s.v. “meet,” adjective.</span></span></span></p>
+<ul><li><strong>Placement.</strong> The noted word or phrase gets a light dotted underline and a small superscript ◦ immediately after it. The marker and the popover are editorial (<code>.ed</code>).</li><li><strong>Popover.</strong> Tap, hover, or keyboard-focus the word. The note states the kind (<strong>Older English</strong> or <strong>Source language</strong>), the word or phrase as it stands in the text, the sense a modern reader may miss, and the dictionary or lexicon. An uncertain call, including a possible Hebrew or Egyptian pattern behind Book of Mormon English, is marked <strong>tentative</strong>.</li><li><strong>Sources.</strong> Verified public-domain references only: Webster’s <em>American Dictionary of the English Language</em> (1828) for older English; Brown–Driver–Briggs, Strong’s, Thayer, and Liddell–Scott–Jones for source languages.</li><li><strong>Print.</strong> In print-friendly view and when printing, the marker, the dotted underline, and the popover are hidden. The words stay.</li></ul>
+<h2 id="planned">20. Planned elements</h2>
+<ul><li><strong>Possible-source pages</strong> (apocrypha and other verified ancient texts), clearly labeled as not part of the canon, with a distinct look and two-way links. See PLAN-standard-works.md.</li></ul>
 <p class="sg-foot ed">Reader’s Edition style guide. The scripture text in the examples is from the official Book of Mormon wording used by this edition. Editorial labels are this edition’s. <a href="book-of-mormon/index.html">Return to the Book of Mormon reader</a>.</p>
 </article>
 </body>
