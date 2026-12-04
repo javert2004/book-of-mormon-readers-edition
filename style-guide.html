@@ -643,6 +643,11 @@ body.sg { background:#f6f1e7; }
 .works-panel ul.works-nest { margin:0 0 .2rem 1.1rem; padding-left:.45rem; border-left:2px solid #eadfca; }
 .works-panel ul.works-flat { margin:0 0 .2rem .6rem; }
 
+
+/* ===== feedback #3: parenthetical thought ===== */
+.lit.lit-paren { margin:4pt 0 4pt 1.2em; padding:1pt 0 1pt 10pt; border-left:2px dashed #9a8a70; }
+.lit.lit-paren > p { margin:0; }
+body.hide-lit .lit.lit-paren { margin-left:0; padding-left:0; border-left:none; }
 </style>
 </head>
 <body class="opt-B sg">
@@ -984,6 +989,18 @@ body.sg { background:#f6f1e7; }
 <h3>Bible books (King James Version)</h3>
 <p>Each Bible book is its own page (New Testament under <code>new-testament/</code>, Old Testament later under <code>old-testament/</code>), reached from a hub page for the work and from the Works menu. Verse anchors use the book’s short slug (<code>#matt-5-3</code>). The Go-to navigator lists each published Bible book, and a typed reference such as “Matt. 5:3” on any page opens that book’s page.</p>
 <ul><li><strong>Text.</strong> The King James Version (1769) as printed on the Church site, checked word for word. It is also cross-checked against a public-domain 1769 KJV; spelling-only differences between the two (Judæa/Judea, inquired/enquired, cloak/cloke, and the like) are listed, and the displayed spelling is the Church-site KJV’s. The book’s full printed title (for Matthew, “The Gospel According to St Matthew”) is the page heading.</li><li><strong>Chapters.</strong> Bible books have no 1830 chapter division, so the chapters are the reading divisions: small bold inline chapter markers, listed in the outline as chapters.</li><li><strong>Paragraphs.</strong> Paragraphs follow the pilcrows (¶) printed in the King James text.</li><li><strong>Quoted speech.</strong> The KJV prints no quotation marks. A speech starts right after its introduction (“saying,” “said unto him,”) and runs to where the narration resumes, even across verses. A speech introduced at the end of a verse begins at the next verse. Long discourses (the Sermon on the Mount, the charge to the twelve, the woes, the Olivet discourse) are one speaker block. Words spoken inside a speech (a parable character, a crowd’s reported words, a prayer Jesus taught) are nested speaker blocks. Clear question-and-answer exchanges are framed as Q&amp;A.</li><li><strong>Old Testament quotations.</strong> Quotations introduced by a formula (“that it might be fulfilled which was spoken by the prophet,” “it is written,” “have ye never read”) are marked Option B: a tinted panel when the quotation is a verse or more on its own, an inline highlight when it is short or sits inside a speech. The source tag says “Quoted from” when the wording closely matches the KJV Old Testament and “Adapted from” when it differs. The Old Testament was available to the New Testament authors, so these are warm (direct access). When Matthew names a prophet whose wording is closest to another book (Matt. 27:9, “Jeremy the prophet”), the tag names the closest text and notes Matthew’s attribution.</li><li><strong>Language notes.</strong> Older-English notes (Webster 1828) and Greek source-language notes (Strong’s Greek Dictionary) where the English hides a distinction, such as “hell” for Gehenna or Hades and “devil”/“devils” for diabolos or daimonion.</li><li><strong>Not copied.</strong> Official LDS Bible chapter headings, footnotes, and study notes.</li></ul>
+<h2 id="paren">22. Parenthetical thought</h2>
+<p>A parenthetical thought is a thought set off from the surrounding sentence, usually by the text’s own dashes. It is stepped in slightly and marked by a <strong>dashed</strong> left rule, with a right-margin device label “Parenthetical thought”. The dashes stay as printed; no brackets or parentheses are added. Use it only where the text itself sets the thought off. The Devices toggle hides its rule and label, as for other devices.</p>
+<div class="sg-ex"><div class="sg-ex-lab ed">Parenthetical thought</div>
+<p>and they shall be born of me, even of water and of the Spirit—</p>
+<div class="lit lit-paren" data-id="sg-paren">
+<span class="lit-note ed" tabindex="0"><span class="lit-kind">Parenthetical thought</span><span class="lit-range">5:17</span></span>
+<p><sup class="vn ed">17</sup>And you must wait yet a little while, for ye are not yet ordained—</p>
+</div>
+<p><sup class="vn ed">18</sup>And their testimony shall also go forth unto the condemnation of this generation if they harden their hearts against them;</p>
+</div>
+<p class="sg-note ed">D&amp;C 5:16–18. Added at the reader’s request (feedback issue #3).</p>
+
 <h2 id="planned">20. Planned elements</h2>
 <ul><li><strong>Possible-source pages</strong> (apocrypha and other verified ancient texts), clearly labeled as not part of the canon, with a distinct look and two-way links. See PLAN-standard-works.md.</li></ul>
 <p class="sg-foot ed">Reader’s Edition style guide. The scripture text in the examples is from the official Book of Mormon wording used by this edition. Editorial labels are this edition’s. <a href="book-of-mormon/index.html">Return to the Book of Mormon reader</a>.</p>
