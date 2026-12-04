@@ -652,6 +652,24 @@ a.lp-name:hover { text-decoration:underline; }
 }
 .landing .topbar .goto { margin-left:0; }
 
+/* ===== 34a site organization ===== */
+.works-panel .works-top { margin:.55rem 0 .2rem; padding-bottom:.15rem; border-bottom:1px solid #e2d9c8; font-size:12.5px; letter-spacing:.08em; color:#3d2a16; }
+.works-panel .works-four { margin:.25rem 0 .1rem .2rem; font-size:12px; font-style:italic; color:#6b655b; }
+.works-panel .works-work { margin:.4rem 0 .05rem .6rem; font-size:12.5px; letter-spacing:.02em; text-transform:none; color:#3d2a16; }
+.works-panel .works-work a { display:inline; padding:0; color:inherit; font-weight:650; }
+.works-panel ul.works-nest { margin:0 0 .2rem 1.1rem; padding-left:.45rem; border-left:2px solid #eadfca; }
+.works-panel ul.works-flat { margin:0 0 .2rem .6rem; }
+
+/* ===== 34a site organization ===== */
+.lp-group { margin:2rem 0 0; padding-top:.7rem; border-top:2px solid #d9ccb4; }
+.lp-group > h2 { font-family:var(--sans); font-size:1.45rem; margin:.2rem 0 .2rem; color:#3d2a16; }
+.lp-four { font-family:var(--sans); font-size:13px; font-style:italic; color:#6b655b; margin:.1rem 0 .2rem; }
+.lp-work { margin:1.1rem 0 0 0; }
+.lp-work > h3 { font-family:var(--sans); font-size:1.08rem; margin:.3rem 0 .3rem; color:#3d2a16; }
+.lp-work > h3 a { color:inherit; text-decoration:none; }
+.lp-work > h3 a:hover { text-decoration:underline; }
+.lp-work .lp-list { margin-left:.9rem; padding-left:.7rem; border-left:2px solid #eadfca; }
+
 </style>
 </head>
 <body class="opt-B landing">
@@ -659,8 +677,15 @@ a.lp-name:hover { text-decoration:underline; }
   <details class="works">
     <summary>Works</summary>
     <div class="works-panel" role="navigation" aria-label="Works">
-      <p class="works-h">Book of Mormon</p>
-      <ul>
+      <p class="works-h works-top">Standard Works</p>
+      <p class="works-four">The 4 standard works</p>
+      <p class="works-h works-work">Bible</p>
+      <ul class="works-nest">
+      <li><span class="works-soon">Old Testament <span class="soon-tag">coming soon</span></span></li>
+      <li><a href="new-testament/index.html">New Testament</a></li>
+      </ul>
+      <p class="works-h works-work">Book of Mormon</p>
+      <ul class="works-nest">
       <li><a href="book-of-mormon/index.html">Combined reader</a></li>
       <li><a href="book-of-mormon/index.html#front-top">Title page &amp; witnesses</a></li>
       <li><a href="small-plates/index.html">Small plates of Nephi</a></li>
@@ -669,17 +694,27 @@ a.lp-name:hover { text-decoration:underline; }
       <li><a href="ether/index.html">Ether</a></li>
       <li><a href="moroni-additions/index.html">Moroni’s additions</a></li>
       </ul>
-      <p class="works-h">Other works</p>
-      <ul>
-      <li><a href="moses/index.html">Moses</a> <span class="soon-tag">Pearl of Great Price</span></li>
-      <li><a href="abraham/index.html">Abraham</a> <span class="soon-tag">Pearl of Great Price</span></li>
-      <li><a href="joseph-smith-matthew/index.html">Joseph Smith—Matthew</a> <span class="soon-tag">Pearl of Great Price</span></li>
-      <li><a href="joseph-smith-history/index.html">Joseph Smith—History</a> <span class="soon-tag">Pearl of Great Price</span></li>
-      <li><a href="articles-of-faith/index.html">Articles of Faith</a> <span class="soon-tag">Pearl of Great Price</span></li>
-            <li><a href="doctrine-and-covenants/index.html">Doctrine and Covenants</a></li>
-      <li><a href="new-testament/index.html">New Testament</a></li>
-      <li><span class="works-soon">Old Testament <span class="soon-tag">coming soon</span></span></li>
-      <li><span class="works-soon">Other ancient texts <span class="soon-tag">coming soon</span></span></li>
+      <p class="works-h works-work"><a href="doctrine-and-covenants/index.html">Doctrine and Covenants</a></p>
+      <p class="works-h works-work">Pearl of Great Price</p>
+      <ul class="works-nest">
+      <li><a href="moses/index.html">Moses</a></li>
+      <li><a href="abraham/index.html">Abraham</a></li>
+      <li><a href="joseph-smith-matthew/index.html">Joseph Smith—Matthew</a></li>
+      <li><a href="joseph-smith-history/index.html">Joseph Smith—History</a></li>
+      <li><a href="articles-of-faith/index.html">Articles of Faith</a></li>
+      </ul>
+      <p class="works-h works-top">Other Texts</p>
+      <ul class="works-flat">
+      <li><span class="works-soon">1 Esdras and 2 Esdras <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Tobit and Judith <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Additions to Esther <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Wisdom of Solomon <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Ecclesiasticus (Sirach) <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Baruch and the Letter of Jeremiah <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Additions to Daniel <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Prayer of Manasseh <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">1 and 2 Maccabees <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">1 Enoch <span class="soon-tag">coming soon</span></span></li>
       </ul>
       <p class="works-guide"><a href="style-guide.html">Style guide</a></p>
     </div>
@@ -697,10 +732,19 @@ a.lp-name:hover { text-decoration:underline; }
 </header>
 <main class="lp-wrap">
   <h1>Reader’s Edition</h1>
-  <p class="lp-intro">A typographic edition of the scriptures, laid out for continuous reading. The wording is unchanged. Editorial labels, headings, and notes are distinct from the text. Choose a source below, or use Go to to open a Book of Mormon passage.</p>
-  <section class="lp-block" id="bom">
-  <h2>Book of Mormon</h2>
-  <p class="lp-lead">The combined reader is the whole book in one page. Separate source pages — the small plates, Words of Mormon, Mormon’s abridgment, Ether, and Moroni’s additions — will be added one at a time.</p>
+  <p class="lp-intro">A typographic edition of the scriptures, laid out for continuous reading. The wording is unchanged. Editorial labels, headings, and notes are distinct from the text. Choose a work below, or use Go to to open a Book of Mormon passage.</p>
+  <section class="lp-group" id="standard-works">
+  <h2>Standard Works</h2>
+  <p class="lp-four">The 4 standard works</p>
+  <div class="lp-work" id="bible">
+  <h3>Bible</h3>
+  <ul class="lp-list">
+<li class="lp-soon"><span class="lp-name">Old Testament</span><span class="soon-tag">coming soon</span><span class="lp-note">King James text</span></li>
+<li><a class="lp-name" href="new-testament/index.html">New Testament</a><span class="lp-note">King James text</span></li>
+</ul>
+  </div>
+  <div class="lp-work" id="bom">
+  <h3>Book of Mormon</h3>
   <ul class="lp-list">
 <li><a class="lp-name" href="book-of-mormon/index.html">Combined reader</a><span class="lp-note">Title page and witnesses through Moroni, in one page</span></li>
 <li><a class="lp-name" href="book-of-mormon/index.html#front-top">Title page &amp; witnesses</a><span class="lp-note">At the head of the combined reader</span></li>
@@ -709,22 +753,38 @@ a.lp-name:hover { text-decoration:underline; }
 <li><a class="lp-name" href="mormons-abridgment/index.html">Mormon’s abridgment</a><span class="lp-note">Mosiah through Mormon 7</span></li>
 <li><a class="lp-name" href="ether/index.html">Ether</a><span class="lp-note">Moroni’s abridgment of the Jaredite record</span></li>
 <li><a class="lp-name" href="moroni-additions/index.html">Moroni’s additions</a><span class="lp-note">Mormon 8–9 and the Book of Moroni</span></li>
-  </ul>
-</section>
-<section class="lp-block" id="other-works">
-  <h2>Other Standard Works and ancient texts</h2>
-  <p class="lp-lead">Each source will have its own page. Items marked coming soon are not linked yet.</p>
+</ul>
+  </div>
+  <div class="lp-work" id="dc">
+  <h3><a href="doctrine-and-covenants/index.html">Doctrine and Covenants</a></h3>
+  </div>
+  <div class="lp-work" id="pgp">
+  <h3>Pearl of Great Price</h3>
   <ul class="lp-list">
-<li><a class="lp-name" href="moses/index.html">Moses</a><span class="lp-note">Pearl of Great Price</span></li>
-<li><a class="lp-name" href="abraham/index.html">Abraham</a><span class="lp-note">Pearl of Great Price, with the facsimile explanations</span></li>
-<li><a class="lp-name" href="joseph-smith-matthew/index.html">Joseph Smith—Matthew</a><span class="lp-note">Pearl of Great Price</span></li>
-<li><a class="lp-name" href="joseph-smith-history/index.html">Joseph Smith—History</a><span class="lp-note">Pearl of Great Price</span></li>
-<li><a class="lp-name" href="articles-of-faith/index.html">Articles of Faith</a><span class="lp-note">Pearl of Great Price</span></li>
-<li><a class="lp-name" href="doctrine-and-covenants/index.html">Doctrine and Covenants</a><span class="lp-note">Hub for sections 1–138 and the Official Declarations</span></li>
-<li><a class="lp-name" href="new-testament/index.html">New Testament</a><span class="lp-note">King James text</span></li>
-<li class="lp-soon"><span class="lp-name">Old Testament</span><span class="soon-tag">coming soon</span><span class="lp-note">King James text</span></li>
-<li class="lp-soon"><span class="lp-name">Other ancient texts</span><span class="soon-tag">coming soon</span><span class="lp-note">Possible-source texts, not part of the canon</span></li>
-  </ul>
+<li><a class="lp-name" href="moses/index.html">Moses</a></li>
+<li><a class="lp-name" href="abraham/index.html">Abraham</a><span class="lp-note">With the facsimile explanations</span></li>
+<li><a class="lp-name" href="joseph-smith-matthew/index.html">Joseph Smith—Matthew</a></li>
+<li><a class="lp-name" href="joseph-smith-history/index.html">Joseph Smith—History</a></li>
+<li><a class="lp-name" href="articles-of-faith/index.html">Articles of Faith</a></li>
+</ul>
+  </div>
+</section>
+<section class="lp-group" id="other-texts">
+  <span id="other-works"></span>
+  <h2>Other Texts</h2>
+  <p class="lp-lead">Apocryphal and other possible-source texts, not part of the canon. Each will have its own page. Items marked coming soon are not linked yet.</p>
+  <ul class="lp-list">
+<li class="lp-soon"><span class="lp-name">1 Esdras and 2 Esdras</span><span class="soon-tag">coming soon</span><span class="lp-note">Apocrypha</span></li>
+<li class="lp-soon"><span class="lp-name">Tobit and Judith</span><span class="soon-tag">coming soon</span><span class="lp-note">Apocrypha</span></li>
+<li class="lp-soon"><span class="lp-name">Additions to Esther</span><span class="soon-tag">coming soon</span><span class="lp-note">Apocrypha</span></li>
+<li class="lp-soon"><span class="lp-name">Wisdom of Solomon</span><span class="soon-tag">coming soon</span><span class="lp-note">Apocrypha</span></li>
+<li class="lp-soon"><span class="lp-name">Ecclesiasticus (Sirach)</span><span class="soon-tag">coming soon</span><span class="lp-note">Apocrypha</span></li>
+<li class="lp-soon"><span class="lp-name">Baruch and the Letter of Jeremiah</span><span class="soon-tag">coming soon</span><span class="lp-note">Apocrypha</span></li>
+<li class="lp-soon"><span class="lp-name">Additions to Daniel</span><span class="soon-tag">coming soon</span><span class="lp-note">Song of the Three, Susanna, Bel and the Dragon</span></li>
+<li class="lp-soon"><span class="lp-name">Prayer of Manasseh</span><span class="soon-tag">coming soon</span><span class="lp-note">Apocrypha</span></li>
+<li class="lp-soon"><span class="lp-name">1 and 2 Maccabees</span><span class="soon-tag">coming soon</span><span class="lp-note">Apocrypha</span></li>
+<li class="lp-soon"><span class="lp-name">1 Enoch</span><span class="soon-tag">coming soon</span><span class="lp-note">Charles translation (1912)</span></li>
+</ul>
 </section>
   <p class="lp-note" style="margin-top:1.6rem">Older links to the site root that include a verse, such as <code>#alma-32-21</code>, open that verse in the Book of Mormon reader.</p>
 </main>

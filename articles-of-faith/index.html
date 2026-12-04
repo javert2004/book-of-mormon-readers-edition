@@ -619,6 +619,14 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 .source-banner a { color:#3d5a4c; }
 @media (max-width:860px) { .source-banner { margin-left:0; margin-right:0; } }
 
+/* ===== 34a site organization ===== */
+.works-panel .works-top { margin:.55rem 0 .2rem; padding-bottom:.15rem; border-bottom:1px solid #e2d9c8; font-size:12.5px; letter-spacing:.08em; color:#3d2a16; }
+.works-panel .works-four { margin:.25rem 0 .1rem .2rem; font-size:12px; font-style:italic; color:#6b655b; }
+.works-panel .works-work { margin:.4rem 0 .05rem .6rem; font-size:12.5px; letter-spacing:.02em; text-transform:none; color:#3d2a16; }
+.works-panel .works-work a { display:inline; padding:0; color:inherit; font-weight:650; }
+.works-panel ul.works-nest { margin:0 0 .2rem 1.1rem; padding-left:.45rem; border-left:2px solid #eadfca; }
+.works-panel ul.works-flat { margin:0 0 .2rem .6rem; }
+
 </style>
 </head>
 <body class="opt-B">
@@ -627,27 +635,44 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
   <details class="works">
     <summary>Works</summary>
     <div class="works-panel" role="navigation" aria-label="Works">
-      <p class="works-h">Book of Mormon</p>
-      <ul>
+      <p class="works-h works-top">Standard Works</p>
+      <p class="works-four">The 4 standard works</p>
+      <p class="works-h works-work">Bible</p>
+      <ul class="works-nest">
+      <li><span class="works-soon">Old Testament <span class="soon-tag">coming soon</span></span></li>
+      <li><a href="../new-testament/index.html">New Testament</a></li>
+      </ul>
+      <p class="works-h works-work">Book of Mormon</p>
+      <ul class="works-nest">
       <li><a href="../book-of-mormon/index.html">Combined reader</a></li>
       <li><a href="../book-of-mormon/index.html#front-top">Title page &amp; witnesses</a></li>
-      <li><a href="../small-plates/index.html" aria-current="page">Small plates of Nephi</a></li>
+      <li><a href="../small-plates/index.html">Small plates of Nephi</a></li>
       <li><a href="../words-of-mormon/index.html">Words of Mormon</a></li>
       <li><a href="../mormons-abridgment/index.html">Mormon’s abridgment</a></li>
       <li><a href="../ether/index.html">Ether</a></li>
       <li><a href="../moroni-additions/index.html">Moroni’s additions</a></li>
       </ul>
-      <p class="works-h">Other works</p>
-      <ul>
-      <li><a href="../moses/index.html">Moses</a> <span class="soon-tag">Pearl of Great Price</span></li>
-      <li><a href="../abraham/index.html">Abraham</a> <span class="soon-tag">Pearl of Great Price</span></li>
-      <li><a href="../joseph-smith-matthew/index.html">Joseph Smith—Matthew</a> <span class="soon-tag">Pearl of Great Price</span></li>
-      <li><a href="../joseph-smith-history/index.html">Joseph Smith—History</a> <span class="soon-tag">Pearl of Great Price</span></li>
-      <li><a href="../articles-of-faith/index.html">Articles of Faith</a> <span class="soon-tag">Pearl of Great Price</span></li>
-      <li><a href="../doctrine-and-covenants/index.html">Doctrine and Covenants</a></li>
-      <li><a href="../new-testament/index.html">New Testament</a></li>
-      <li><span class="works-soon">Old Testament <span class="soon-tag">coming soon</span></span></li>
-      <li><span class="works-soon">Other ancient texts <span class="soon-tag">coming soon</span></span></li>
+      <p class="works-h works-work"><a href="../doctrine-and-covenants/index.html">Doctrine and Covenants</a></p>
+      <p class="works-h works-work">Pearl of Great Price</p>
+      <ul class="works-nest">
+      <li><a href="../moses/index.html">Moses</a></li>
+      <li><a href="../abraham/index.html">Abraham</a></li>
+      <li><a href="../joseph-smith-matthew/index.html">Joseph Smith—Matthew</a></li>
+      <li><a href="../joseph-smith-history/index.html">Joseph Smith—History</a></li>
+      <li><a href="../articles-of-faith/index.html">Articles of Faith</a></li>
+      </ul>
+      <p class="works-h works-top">Other Texts</p>
+      <ul class="works-flat">
+      <li><span class="works-soon">1 Esdras and 2 Esdras <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Tobit and Judith <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Additions to Esther <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Wisdom of Solomon <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Ecclesiasticus (Sirach) <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Baruch and the Letter of Jeremiah <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Additions to Daniel <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">Prayer of Manasseh <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">1 and 2 Maccabees <span class="soon-tag">coming soon</span></span></li>
+      <li><span class="works-soon">1 Enoch <span class="soon-tag">coming soon</span></span></li>
       </ul>
       <p class="works-guide"><a href="../style-guide.html">Style guide</a></p>
     </div>
