@@ -699,6 +699,11 @@ body.hide-lit .qa.qa-req::before, body.hide-lit .qa.qa-resp::before { content:no
 body.hide-lit .chi-topic { display:none !important; }
 body.pf .chi-topic { color:#555 !important; font-weight:600; }
 @media print { .chi-topic { color:#555 !important; } }
+/* ===== feedback #15 (3): topic words highlighted in the pair's color (this edition's tentative choice) ===== */
+.chi-kw { background:color-mix(in srgb, var(--pair) 14%, transparent); text-decoration:underline; text-decoration-color:var(--pair); text-decoration-thickness:1.5px; text-underline-offset:3px; text-decoration-skip-ink:none; border-radius:2px; }
+body.hide-lit .chi-kw { background:none; text-decoration:none; }
+body.pf .chi-kw { background:none !important; text-decoration-color:#888 !important; }
+@media print { .chi-kw { background:none !important; text-decoration-color:#888 !important; } }
 </style>
 </head>
 <body class="opt-B sg">
@@ -900,16 +905,17 @@ body.pf .chi-topic { color:#555 !important; font-weight:600; }
 <p>A chiasm is stepped, with a letter on each element and the center emphasized. If the outline is this edition’s own call, the note is marked tentative. Do not invent a chiasm the text does not clearly support.</p>
 <p><strong>Pair colors.</strong> Each level has its own color on its left rule and its letter, and the two halves of a pair share it (A and A′, B and B′, and so on), so matching elements can be found at a glance. The colors are fixed by letter (A through Q) and are the same in every chiasm. The print-friendly view and printing keep the letters but use plain gray rules. Added at the reader’s request (feedback issue #15).</p>
 <p><strong>Topic captions.</strong> Where a published outline names what each level is about, a short caption in the pair’s color sits on the first line of each element (<code>.chi-topic</code>), so the topic shared by A and A′, B and B′, and so on can be read alongside the pattern. On Alma 36 the captions are John W. Welch’s own summaries from his Level 1 outline (1991), worded as he gives them. A chiasm that is this edition’s own tentative call (such as Jacob 5:63) gets colors but no captions. The Devices toggle hides the captions with the letters; print-friendly view and printing show them in gray. Added at the reader’s request (feedback issue #15).</p>
+<p><strong>Topic words.</strong> Inside each captioned element, the words that carry its topic are underlined in the pair’s color with a light tint of it (<code>.chi-kw</code>), so the matching words in A and A′, B and B′, and so on stand out. The choice of words is this edition’s and is <strong>tentative</strong>; the chiasm note says so. The highlight only wraps words already in the text. The Devices toggle removes it; print-friendly view and printing keep a gray underline. Added at the reader’s request (feedback issue #15).</p>
 <div class="sg-ex"><div class="sg-ex-lab ed">Stepped chiasm with an emphasized center (schematic)</div>
 
 <div class="lit lit-chi">
 <span class="lit-note ed" tabindex="0"><span class="lit-kind">Chiasm</span><span class="lit-range">example</span></span>
 <div class="chi-body">
-<div class="chi" data-pair="A" style="--lvl:1"><span class="chi-lab ed">A</span><span class="chi-topic ed">My son give ear to my words</span><span class="chi-text">My son, give ear to my words;</span></div>
-<div class="chi" data-pair="B" style="--lvl:2"><span class="chi-lab ed">B</span><span class="chi-topic ed">Keep the commandments and ye shall prosper in the land</span><span class="chi-text">for I swear unto you, that inasmuch as ye shall keep the commandments of God ye shall prosper in the land.</span></div>
-<div class="chi center" data-pair="Center" style="--lvl:3"><span class="chi-lab ed">Center</span><span class="chi-topic ed">I cried, Jesus, son of God</span><span class="chi-text">O Jesus, thou Son of God, have mercy on me.</span></div>
-<div class="chi" data-pair="B" style="--lvl:2"><span class="chi-lab ed">B′</span><span class="chi-topic ed">Keep the commandments and ye shall prosper in the land</span><span class="chi-text">that inasmuch as ye shall keep the commandments of God ye shall prosper in the land.</span></div>
-<div class="chi" data-pair="A" style="--lvl:1"><span class="chi-lab ed">A′</span><span class="chi-topic ed">This according to his word</span><span class="chi-text">Now this is according to his word.</span></div>
+<div class="chi" data-pair="A" style="--lvl:1"><span class="chi-lab ed">A</span><span class="chi-topic ed">My son give ear to my words</span><span class="chi-text">My son, <span class="chi-kw">give ear to my words</span>;</span></div>
+<div class="chi" data-pair="B" style="--lvl:2"><span class="chi-lab ed">B</span><span class="chi-topic ed">Keep the commandments and ye shall prosper in the land</span><span class="chi-text">for I swear unto you, that inasmuch as ye shall <span class="chi-kw">keep the commandments of God ye shall prosper in the land</span>.</span></div>
+<div class="chi center" data-pair="Center" style="--lvl:3"><span class="chi-lab ed">Center</span><span class="chi-topic ed">I cried, Jesus, son of God</span><span class="chi-text"><span class="chi-kw">O Jesus, thou Son of God</span>, have mercy on me.</span></div>
+<div class="chi" data-pair="B" style="--lvl:2"><span class="chi-lab ed">B′</span><span class="chi-topic ed">Keep the commandments and ye shall prosper in the land</span><span class="chi-text">that inasmuch as ye shall <span class="chi-kw">keep the commandments of God ye shall prosper in the land</span>.</span></div>
+<div class="chi" data-pair="A" style="--lvl:1"><span class="chi-lab ed">A′</span><span class="chi-topic ed">This according to his word</span><span class="chi-text">Now this is <span class="chi-kw">according to his word</span>.</span></div>
 </div>
 </div>
 
