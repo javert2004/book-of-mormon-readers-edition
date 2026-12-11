@@ -655,6 +655,15 @@ body.pf #text table.blk.scrip td .xr { margin-right:6px; }
 .qa.qa-req::before, .qa.qa-resp::before { content:"Request"; display:block; font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#8a7a5c; margin:0 0 1pt; }
 .qa.qa-resp::before { content:"Response"; }
 body.hide-lit .qa.qa-req::before, body.hide-lit .qa.qa-resp::before { content:none; }
+
+/* ===== feedback #15 (1): chiasm pairs color-coded (A/A′ share a color on rule and letter) ===== */
+.chi[data-pair="A"] { --pair:#8a3b2a; } .chi[data-pair="B"] { --pair:#6a4a2a; } .chi[data-pair="C"] { --pair:#3d5a4c; }
+.chi[data-pair="D"] { --pair:#2f5d8a; } .chi[data-pair="E"] { --pair:#7a4f8a; } .chi[data-pair="F"] { --pair:#8a6d1f; }
+.chi[data-pair="G"] { --pair:#2e7a72; } .chi[data-pair="H"] { --pair:#a04a6a; } .chi[data-pair="I"] { --pair:#4f6a2a; }
+.chi[data-pair="J"] { --pair:#5a5aa0; } .chi[data-pair="K"] { --pair:#9a5a2a; } .chi[data-pair="L"] { --pair:#2a6a8a; }
+.chi[data-pair="M"] { --pair:#7a2a4a; } .chi[data-pair="N"] { --pair:#4a7a4a; } .chi[data-pair="O"] { --pair:#8a4a8a; }
+.chi[data-pair="P"] { --pair:#6a6a2a; } .chi[data-pair="Q"] { --pair:#6a4a16; }
+.chi-center .chi-lab { color:var(--pair); }
 </style>
 </head>
 <body class="opt-B">

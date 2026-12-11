@@ -684,6 +684,15 @@ body.pf #text table.blk.scrip td .xr { margin-right:6px; }
 .qa.qa-req::before, .qa.qa-resp::before { content:"Request"; display:block; font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#8a7a5c; margin:0 0 1pt; }
 .qa.qa-resp::before { content:"Response"; }
 body.hide-lit .qa.qa-req::before, body.hide-lit .qa.qa-resp::before { content:none; }
+
+/* ===== feedback #15 (1): chiasm pairs color-coded (A/A′ share a color on rule and letter) ===== */
+.chi[data-pair="A"] { --pair:#8a3b2a; } .chi[data-pair="B"] { --pair:#6a4a2a; } .chi[data-pair="C"] { --pair:#3d5a4c; }
+.chi[data-pair="D"] { --pair:#2f5d8a; } .chi[data-pair="E"] { --pair:#7a4f8a; } .chi[data-pair="F"] { --pair:#8a6d1f; }
+.chi[data-pair="G"] { --pair:#2e7a72; } .chi[data-pair="H"] { --pair:#a04a6a; } .chi[data-pair="I"] { --pair:#4f6a2a; }
+.chi[data-pair="J"] { --pair:#5a5aa0; } .chi[data-pair="K"] { --pair:#9a5a2a; } .chi[data-pair="L"] { --pair:#2a6a8a; }
+.chi[data-pair="M"] { --pair:#7a2a4a; } .chi[data-pair="N"] { --pair:#4a7a4a; } .chi[data-pair="O"] { --pair:#8a4a8a; }
+.chi[data-pair="P"] { --pair:#6a6a2a; } .chi[data-pair="Q"] { --pair:#6a4a16; }
+.chi-center .chi-lab { color:var(--pair); }
 </style>
 </head>
 <body class="opt-B sg">
@@ -883,6 +892,7 @@ body.hide-lit .qa.qa-req::before, body.hide-lit .qa.qa-resp::before { content:no
 <p class="sg-note ed">Alma 34:18–20, to show the list frame.</p>
 <h2 id="chiasm">8. Chiasms</h2>
 <p>A chiasm is stepped, with a letter on each element and the center emphasized. If the outline is this edition’s own call, the note is marked tentative. Do not invent a chiasm the text does not clearly support.</p>
+<p><strong>Pair colors.</strong> Each level has its own color on its left rule and its letter, and the two halves of a pair share it (A and A′, B and B′, and so on), so matching elements can be found at a glance. The colors are fixed by letter (A through Q) and are the same in every chiasm. The print-friendly view and printing keep the letters but use plain gray rules. Added at the reader’s request (feedback issue #15).</p>
 <div class="sg-ex"><div class="sg-ex-lab ed">Stepped chiasm with an emphasized center (schematic)</div>
 
 <div class="lit lit-chi">
@@ -891,8 +901,8 @@ body.hide-lit .qa.qa-req::before, body.hide-lit .qa.qa-resp::before { content:no
 <div class="chi" data-pair="A" style="--lvl:1"><span class="chi-lab ed">A</span><span class="chi-text">My son, give ear to my words;</span></div>
 <div class="chi" data-pair="B" style="--lvl:2"><span class="chi-lab ed">B</span><span class="chi-text">for I swear unto you, that inasmuch as ye shall keep the commandments of God ye shall prosper in the land.</span></div>
 <div class="chi center" data-pair="Center" style="--lvl:3"><span class="chi-lab ed">Center</span><span class="chi-text">O Jesus, thou Son of God, have mercy on me.</span></div>
-<div class="chi" data-pair="B′" style="--lvl:2"><span class="chi-lab ed">B′</span><span class="chi-text">that inasmuch as ye shall keep the commandments of God ye shall prosper in the land.</span></div>
-<div class="chi" data-pair="A′" style="--lvl:1"><span class="chi-lab ed">A′</span><span class="chi-text">Now this is according to his word.</span></div>
+<div class="chi" data-pair="B" style="--lvl:2"><span class="chi-lab ed">B′</span><span class="chi-text">that inasmuch as ye shall keep the commandments of God ye shall prosper in the land.</span></div>
+<div class="chi" data-pair="A" style="--lvl:1"><span class="chi-lab ed">A′</span><span class="chi-text">Now this is according to his word.</span></div>
 </div>
 </div>
 
