@@ -648,6 +648,33 @@ body.sg { background:#f6f1e7; }
 .lit.lit-paren { margin:4pt 0 4pt 1.2em; padding:1pt 0 1pt 10pt; border-left:2px dashed #9a8a70; }
 .lit.lit-paren > p { margin:0; }
 body.hide-lit .lit.lit-paren { margin-left:0; padding-left:0; border-left:none; }
+
+/* ===== feedback #5: later-reference markers set like citations, in the right margin ===== */
+#text .xr { float:right; clear:right; display:block; width:var(--rw); margin:1pt calc(-1 * (var(--rw) + var(--gap) + var(--rin, 0pt))) 3pt 0; padding:0 0 0 5px; border-left:2px solid #9fbcaa; font-family:var(--sans); font-size:var(--lab); font-weight:500; line-height:1.25; color:#2f5a45; text-align:left; text-indent:0; white-space:normal; font-style:normal; font-variant:normal; break-inside:avoid; }
+#text .xr-out { color:#6a5530; border-left-color:#c4a88a; }
+#text .xr::before { content:"Referred to later"; font-weight:700; }
+#text .xr-out::before { content:"Refers back"; }
+#text .xr-ic { margin:0 0 0 4px; vertical-align:0; font-size:11.5px; }
+#text .xr-pr { display:block; font:inherit; color:inherit; margin:0; font-style:normal; }
+#text .xr-pr a.xref { color:inherit; }
+#text table.blk.scrip td .xr { margin-right:calc(-1 * (var(--rw) + var(--gap) + var(--pad) + 1px + var(--rin, 0pt))); }
+#text .xr .qtip { left:auto; right:0; }
+@media (max-width:860px) {
+  #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; }
+  #text .xr::after { content:""; }
+  #text .xr-pr { display:inline; }
+  #text .xr-pr::before { content:" · "; font-weight:400; }
+  #text table.blk.scrip td .xr { margin-right:6px; }
+}
+body.pf #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; font-size:12px; }
+body.pf #text .xr-pr { display:inline; font-size:12px; color:inherit !important; margin:0; font-style:normal; }
+body.pf #text .xr-pr::before { content:" · "; font-weight:400; }
+body.pf #text table.blk.scrip td .xr { margin-right:6px; }
+@media print {
+  #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; }
+  #text .xr-pr { display:inline; color:inherit !important; margin:0; font-style:normal; }
+  #text .xr-pr::before { content:" · "; font-weight:400; }
+}
 </style>
 </head>
 <body class="opt-B sg">
@@ -933,6 +960,9 @@ body.hide-lit .lit.lit-paren { margin-left:0; padding-left:0; border-left:none; 
 <p>This edition’s own identifications, and any structure or source call that is not firmly established, are marked <strong>tentative</strong> in the note or label.</p>
 <h2 id="later">15. Later references</h2>
 <p>A later author who quotes, cites by name, or echoes an earlier passage is marked on both ends: <span class="xr-ic">↪</span> on the earlier verse (referred to later) and <span class="xr-ic" style="color:#6a5530;background:#f7f1e4;border-color:#d8c9a6">↩</span> on the later passage (refers back). Types are quoted, cited, and echo. Echoes are tentative. Order follows narrative chronology. The Later references toggle hides the markers.</p>
+<p><strong>Placement.</strong> Later-reference markers are set like citations: a right-margin note beside the verse, with a bold label (“Refers back” or “Referred to later”, then the ↩ or ↪ mark) and the reference with its type on the next line. Green marks a passage referred to later; warm brown a passage that refers back. Tap or hover for the popover with the quoted words and links. On a narrow screen, in the print-friendly view, and when printing, the note becomes a compact inline chip, as citations do. (Added at the reader’s request, feedback issue #5.)</p>
+<div class="sg-ex"><p class="sg-ex-lab">Example</p><div id="text" style="padding-right:0"><p style="margin-right:0"><span class="xr xr-out ed" style="float:none;display:inline-block;width:auto;margin:0 0 4px 0;padding:1px 6px"><span class="xr-ic" aria-hidden="true">↩</span><span class="xr-pr">cf. <a class="xref" href="book-of-mormon/index.html#1ne-1-8">1 Ne 1:8</a> (quoted)</span></span><br><span class="xr xr-in ed" style="float:none;display:inline-block;width:auto;margin:0;padding:1px 6px"><span class="xr-ic" aria-hidden="true">↪1</span><span class="xr-pr">later: <a class="xref" href="book-of-mormon/index.html#alma-36-22">Alma 36:22</a> (quoted)</span></span></p></div></div>
+<p class="sg-note ed">Alma 36:22 refers back to 1 Nephi 1:8, and 1 Nephi 1:8 is referred to later by Alma 36:22. In the reader these notes sit in the right margin.</p>
 <h2 id="nav">16. Internal links, the back chip, and Go to</h2>
 <p>Book of Mormon references in editorial notes are links to stable verse anchors (for example <code>#alma-32-21</code>). A “↩ Back to …” chip returns you to the previous place. Go to jumps by book, chapter, and verse, or by a typed reference such as Alma 32:21.</p>
 <h3 id="site-nav">Site navigation, the landing page, and older links</h3>

@@ -624,6 +624,33 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 .works-panel ul.works-nest { margin:0 0 .2rem 1.1rem; padding-left:.45rem; border-left:2px solid #eadfca; }
 .works-panel ul.works-flat { margin:0 0 .2rem .6rem; }
 
+
+/* ===== feedback #5: later-reference markers set like citations, in the right margin ===== */
+#text .xr { float:right; clear:right; display:block; width:var(--rw); margin:1pt calc(-1 * (var(--rw) + var(--gap) + var(--rin, 0pt))) 3pt 0; padding:0 0 0 5px; border-left:2px solid #9fbcaa; font-family:var(--sans); font-size:var(--lab); font-weight:500; line-height:1.25; color:#2f5a45; text-align:left; text-indent:0; white-space:normal; font-style:normal; font-variant:normal; break-inside:avoid; }
+#text .xr-out { color:#6a5530; border-left-color:#c4a88a; }
+#text .xr::before { content:"Referred to later"; font-weight:700; }
+#text .xr-out::before { content:"Refers back"; }
+#text .xr-ic { margin:0 0 0 4px; vertical-align:0; font-size:11.5px; }
+#text .xr-pr { display:block; font:inherit; color:inherit; margin:0; font-style:normal; }
+#text .xr-pr a.xref { color:inherit; }
+#text table.blk.scrip td .xr { margin-right:calc(-1 * (var(--rw) + var(--gap) + var(--pad) + 1px + var(--rin, 0pt))); }
+#text .xr .qtip { left:auto; right:0; }
+@media (max-width:860px) {
+  #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; }
+  #text .xr::after { content:""; }
+  #text .xr-pr { display:inline; }
+  #text .xr-pr::before { content:" · "; font-weight:400; }
+  #text table.blk.scrip td .xr { margin-right:6px; }
+}
+body.pf #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; font-size:12px; }
+body.pf #text .xr-pr { display:inline; font-size:12px; color:inherit !important; margin:0; font-style:normal; }
+body.pf #text .xr-pr::before { content:" · "; font-weight:400; }
+body.pf #text table.blk.scrip td .xr { margin-right:6px; }
+@media print {
+  #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; }
+  #text .xr-pr { display:inline; color:inherit !important; margin:0; font-style:normal; }
+  #text .xr-pr::before { content:" · "; font-weight:400; }
+}
 </style>
 </head>
 <body class="opt-B">
