@@ -651,6 +651,15 @@ body.pf #text table.blk.scrip td .xr { margin-right:6px; }
   #text .xr-pr { display:inline; color:inherit !important; margin:0; font-style:normal; }
   #text .xr-pr::before { content:" · "; font-weight:400; }
 }
+
+/* ===== feedback #9: request and response (a Q&A-style pair) ===== */
+.qa.qa-req { margin:5pt 0 0; padding-bottom:1pt; break-after:avoid; }
+.qa.qa-resp { margin:0 0 7pt; padding-top:1pt; }
+.qa.qa-req > p, .qa.qa-req p { font-weight:600; }
+.blk .qa.qa-resp > p, .blk .qa.qa-resp p { font-weight:inherit; }
+.qa.qa-req::before, .qa.qa-resp::before { content:"Request"; display:block; font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#8a7a5c; margin:0 0 1pt; }
+.qa.qa-resp::before { content:"Response"; }
+body.hide-lit .qa.qa-req::before, body.hide-lit .qa.qa-resp::before { content:none; }
 </style>
 </head>
 <body class="opt-B">
@@ -663,7 +672,7 @@ body.pf #text table.blk.scrip td .xr { margin-right:6px; }
       <p class="works-four">The 4 standard works</p>
       <p class="works-h works-work">Bible</p>
       <ul class="works-nest">
-      <li><span class="works-soon">Old Testament <span class="soon-tag">coming soon</span></span></li>
+      <li><a href="../old-testament/index.html">Old Testament</a></li>
       <li><a href="../new-testament/index.html">New Testament</a></li>
       </ul>
       <p class="works-h works-work">Book of Mormon</p>
