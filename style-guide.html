@@ -704,6 +704,22 @@ body.pf .chi-topic { color:#555 !important; font-weight:600; }
 body.hide-lit .chi-kw { background:none; text-decoration:none; }
 body.pf .chi-kw { background:none !important; text-decoration-color:#888 !important; }
 @media print { .chi-kw { background:none !important; text-decoration-color:#888 !important; } }
+
+/* introductory-phrase column (feedback #19) */
+p.ic { --icw:8em; padding-left:var(--icw); display:flow-root; }
+p.ic > .intro > sup.vn, p.ic > .intro > .cn { font-size:calc(var(--fs, 18px) * .7); }
+p.ic > .intro { float:left; clear:left; width:calc(var(--icw) - .7em); margin-left:calc(-1 * var(--icw)); padding-right:.7em;
+  font-size:.86em; line-height:1.38; padding-top:.12em; color:#5a5247; font-weight:500; text-align:left; }
+p.ic > br.ib { clear:left; }
+body.hide-intro p.ic { padding-left:0; }
+body.hide-intro p.ic > .intro { float:none; width:auto; margin:0; padding:0; font-size:inherit; line-height:inherit; color:inherit; font-weight:inherit; }
+body.hide-intro p.ic > br.ib { display:none; }
+@media (max-width:600px) {
+  p.ic { padding-left:0; }
+  p.ic > .intro { float:none; width:auto; margin:0; padding:0; font-size:inherit; line-height:inherit; color:#5a5247; }
+}
+body.pf p.ic > .intro { color:#333; }
+@media print { p.ic > .intro { color:#333; } }
 </style>
 </head>
 <body class="opt-B sg">
@@ -783,6 +799,7 @@ body.pf .chi-kw { background:none !important; text-decoration-color:#888 !import
 <li><a href="#print">Print-friendly view</a></li>
 <li><a href="#feedback">Format feedback</a></li>
 <li><a href="#language">Language notes</a></li>
+<li><a href="#intro">Introductory-phrase column</a></li>
 <li><a href="#planned">Planned elements</a></li>
 </ol>
 <h2 id="verbatim">1. Verbatim principle</h2>
@@ -1089,6 +1106,19 @@ body.pf .chi-kw { background:none !important; text-decoration-color:#888 !import
 <p><sup class="vn ed">18</sup>And their testimony shall also go forth unto the condemnation of this generation if they harden their hearts against them;</p>
 </div>
 <p class="sg-note ed">D&amp;C 5:16–18. Added at the reader’s request (feedback issue #3).</p>
+
+<h2 id="intro">23. Introductory-phrase column</h2>
+<p>An introductory phrase that opens a sentence or clause is set in a narrow column at the left of the text, and the rest of the sentence runs in one aligned column to its right. The words are not changed or moved: the phrase is wrapped where it stands, and an editorial line break before it starts a new row. A phrase counts when it comes at the start of a paragraph or right after a period, question mark, exclamation mark, colon, or <strong>semicolon</strong>. Several phrases in a row (“And now, behold,”, “Wherefore it came to pass that”) share one cell, and a verse number just before the phrase sits in the cell with it. Every prose paragraph of a book that has the column gets the same indent, so the text keeps one left edge.</p>
+<ul>
+<li><strong>Phrases</strong> (this edition’s list): “it came to pass” (with “that” or a comma when present), “behold”, “wherefore”, “therefore”, “yea,”, “nevertheless,”, “now,”, “and now”, “again,”, “and also,”, each with any leading “and”, “for”, “but”, or “now”. Plain “And”, “For”, or “But” alone does not start a row.</li>
+<li><strong>Where:</strong> prose paragraphs, including those inside speech and quotation frames. Poetry, lists, chiasms, and other device lines keep their own layout.</li>
+<li><strong>Toggle:</strong> “Intro column” turns it off and puts the phrases back inline (on by default). Under 600px the column folds: each phrase still starts a new line but runs inline. Print-friendly view and printing keep the column.</li>
+</ul>
+<div class="sg-ex"><div class="sg-ex-lab ed">Introductory-phrase column</div>
+<p class="narr ic"><span class="cn ed">1</span><span class="nobr">I,</span> <span class="nobr">Nephi,</span> having been born of goodly <span class="nobr">parents,</span> therefore I was taught somewhat in all the learning of my <span class="nobr">father;</span> and having seen many afflictions in the course of my <span class="nobr">days,</span> <span class="nobr">nevertheless,</span> having been highly favored of the Lord in all my <span class="nobr">days;</span> <br class="ib ed"><span class="intro"><span class="nobr">yea,</span></span> having had a great knowledge of the goodness and the mysteries of <span class="nobr">God,</span> therefore I make a record of my proceedings in my <span class="nobr">days.</span> <br class="ib ed"><span class="intro"><sup class="vn ed">2</sup><span class="nobr">Yea,</span></span> I make a record in the language of my <span class="nobr">father,</span> which consists of the learning of the Jews and the language of the <span class="nobr">Egyptians.</span></p>
+<p class="narr ic"><span class="intro"><sup class="vn ed">5</sup>Wherefore it came to pass that</span> my <span class="nobr">father,</span> <span class="nobr">Lehi,</span> as he went forth prayed unto the <span class="nobr">Lord,</span> <span class="nobr">yea,</span> even with all his <span class="nobr">heart,</span> in behalf of his <span class="nobr">people.</span> <br class="ib ed"><span class="intro"><sup class="vn ed">6</sup>And it came to pass</span> as he prayed unto the <span class="nobr">Lord,</span> there came a pillar of fire and dwelt upon a rock before <span class="nobr">him;</span> and he saw and heard <span class="nobr">much;</span> and because of the things which he saw and heard he did quake and tremble <span class="nobr">exceedingly.</span></p>
+</div>
+<p class="sg-note ed">1 Nephi 1:1–2 and 1:5–6. The “yea,” in verse 1 starts a row because it follows a semicolon. Added at the reader’s request (feedback issue #19); 1 Nephi first, other books in later steps.</p>
 
 <h2 id="planned">20. Planned elements</h2>
 <ul><li><strong>Possible-source pages</strong> (apocrypha and other verified ancient texts), clearly labeled as not part of the canon, with a distinct look and two-way links. See PLAN-standard-works.md.</li></ul>
