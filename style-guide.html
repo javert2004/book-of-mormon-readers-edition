@@ -720,6 +720,15 @@ body.hide-intro p.ic > br.ib { display:none; }
 }
 body.pf p.ic > .intro { color:#333; }
 @media print { p.ic > .intro { color:#333; } }
+
+/* inline parenthetical thought and what it refers to (feedback #20) */
+.paren { color:#5f533f; background:rgba(154,138,112,.13); border-radius:3px; padding:0 .08em; box-decoration-break:clone; -webkit-box-decoration-break:clone; cursor:help; }
+.paren-ref { border-bottom:1.5px dashed #9a8a70; cursor:help; }
+.paren.pon { background:rgba(154,138,112,.30); }
+.paren-ref.pon { background:rgba(154,138,112,.18); border-bottom-style:solid; }
+body.hide-lit .paren, body.hide-lit .paren-ref { color:inherit; background:none; border:none; padding:0; cursor:auto; }
+body.pf .paren { background:none; color:#333; }
+@media print { .paren { background:none; color:#333; } .paren-ref { border-bottom:1px dashed #777; } }
 </style>
 </head>
 <body class="opt-B sg">
@@ -1107,6 +1116,19 @@ body.pf p.ic > .intro { color:#333; }
 </div>
 <p class="sg-note ed">D&amp;C 5:16–18. Added at the reader’s request (feedback issue #3).</p>
 
+<h3 id="paren-inline">Inline parenthetical and what it refers to</h3>
+<p>When the text itself sets a thought off with <strong>parentheses</strong> inside a sentence, the thought stays inline where it stands. The parenthetical (parentheses included) is set in a muted brown ink on a light tan tint, and the words it refers to, usually just before it, get a <strong>dashed underline</strong> in the same tan. Hover over, tap, or focus either part to light up both; a tooltip names the words referred to.</p>
+<ul>
+<li><strong>Tentative:</strong> which words a parenthetical refers to is this edition’s call. Where no single phrase is the referent (Ether 3:1), only the parenthetical is marked.</li>
+<li><strong>Verbatim:</strong> the parentheses stay as printed and nothing is added; the marks wrap scripture words already in the text.</li>
+<li><strong>Scope:</strong> only parentheses printed in the text count (49 places in the Book of Mormon, including the 1 Nephi book heading). Thoughts set off by dashes keep the block form above.</li>
+<li><strong>Toggle and print:</strong> the Devices toggle turns the tint and underline off. Print-friendly view and printing drop the tint and keep the underline.</li>
+</ul>
+<div class="sg-ex"><div class="sg-ex-lab ed">Inline parenthetical</div>
+<p><sup class="vn ed">8</sup>And it came to pass that he said unto them: Behold, here are <span class="paren-ref" data-pid="sg-p1" title="Words the parenthetical refers to (tentative)">the waters of Mormon</span> <span class="paren" data-pid="sg-p1" title="Parenthetical thought — refers to “the waters of Mormon” (tentative)">(for thus were they called)</span> and now, as ye are desirous to come into the fold of God, and to be called his people, …</p>
+</div>
+<p class="sg-note ed">Mosiah 18:8. Added at the reader’s request (feedback issue #20).</p>
+
 <h2 id="intro">23. Introductory-phrase column</h2>
 <p>An introductory phrase that opens a sentence or clause is set in a narrow column at the left of the text, and the rest of the sentence runs in one aligned column to its right. The words are not changed or moved: the phrase is wrapped where it stands, and an editorial line break before it starts a new row. A phrase counts when it comes at the start of a paragraph or right after a period, question mark, exclamation mark, colon, or <strong>semicolon</strong>. Several phrases in a row (“And now, behold,”, “Wherefore it came to pass that”) share one cell, and a verse number just before the phrase sits in the cell with it. Every prose paragraph of a book that has the column gets the same indent, so the text keeps one left edge.</p>
 <ul>
@@ -1124,5 +1146,12 @@ body.pf p.ic > .intro { color:#333; }
 <ul><li><strong>Possible-source pages</strong> (apocrypha and other verified ancient texts), clearly labeled as not part of the canon, with a distinct look and two-way links. See PLAN-standard-works.md.</li></ul>
 <p class="sg-foot ed">Reader’s Edition style guide. The scripture text in the examples is from the official Book of Mormon wording used by this edition. Editorial labels are this edition’s. <a href="book-of-mormon/index.html">Return to the Book of Mormon reader</a>.</p>
 </article>
+
+<script>/* feedback #20: parenthetical <-> what it refers to */
+(function(){function on(e,v){var t=e.target.closest&&e.target.closest('.paren,.paren-ref');if(!t)return;var id=t.getAttribute('data-pid');
+document.querySelectorAll('[data-pid="'+id+'"]').forEach(function(x){x.classList.toggle('pon',v);});}
+document.addEventListener('mouseover',function(e){on(e,true);});document.addEventListener('mouseout',function(e){on(e,false);});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.paren,.paren-ref');document.querySelectorAll('.pon').forEach(function(x){x.classList.remove('pon');});if(t)on(e,true);});})();
+</script>
 </body>
 </html>
