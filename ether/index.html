@@ -685,6 +685,31 @@ body.pf p.ic > .intro { color:#333; }
 body.hide-lit #text .paren, body.hide-lit #text .paren-ref { color:inherit; background:none; border:none; padding:0; cursor:auto; }
 body.pf #text .paren { background:none; color:#333; }
 @media print { #text .paren { background:none; color:#333; } #text .paren-ref { border-bottom:1px dashed #777; } }
+
+/* left-margin speaker labels, including quote speaker names (feedback #22) */
+.sp {
+  position:absolute; right:calc(100% + var(--gap) + var(--barw)); width:var(--lw);
+  margin:0; padding:0 6px 0 0; border-right:2px solid #c9b991;
+  text-align:right; line-height:1.25; overflow-wrap:break-word; hyphens:auto;
+  font-family:var(--sans); font-size:var(--lab); font-weight:600; color:#5d574d;
+  text-indent:0; font-style:normal; font-variant:normal; white-space:normal;
+  break-after:avoid;
+}
+.sp.sp-q { color:var(--warm-ink); border-right-color:#c4a88a; }
+.sp.sp-q.acc-2 { color:var(--cool-ink); border-right-color:var(--cool-edge); }
+.sp.sp-q.acc-p { color:#6b6b6b; border-right-color:#9a9a9a; }
+table.blk.scrip thead .cite > .cite-who { display:none !important; }
+.cite-mh .cite-who { display:none; }
+body.pf .sp { border-right-color:#9a9a9a !important; }
+@media print { .sp { border-right-color:#9a9a9a !important; } }
+@media (max-width:860px) {
+  .sp {
+    position:static; right:auto !important; width:auto; margin:0 0 2pt !important;
+    padding:0; border-right:none; text-align:left;
+  }
+  .sp.sp-q-inline { display:none; }
+  .cite-mh .cite-who { display:inline; }
+}
 </style>
 </head>
 <body class="opt-B">
@@ -1157,7 +1182,7 @@ body.pf #text .paren { background:none; color:#333; }
 <p class="sp ed">Moroni, as editor</p>
 <p class="ic"><span class="intro"><span class="cn ed" id="ether-13-1">13</span>And now</span> <span class="nobr">I,</span> <span class="nobr">Moroni,</span> proceed to finish my record concerning the destruction of the people of whom I have been <span class="nobr">writing.</span> <br class="ib ed"><span class="intro"><sup class="vn ed" id="ether-13-2">2</sup>For <span class="nobr">behold,</span></span> they rejected all the words of <span class="nobr">Ether;</span> for he truly told them of all <span class="nobr">things,</span> from the beginning of <span class="nobr">man;</span> and that after the waters had receded from off the face of this land it became a choice land above all other <span class="nobr">lands,</span> a chosen land of the <span class="nobr">Lord;</span> <br class="ib ed"><span class="intro">wherefore</span> the Lord would have that all men should serve him who dwell upon the face <span class="nobr">thereof;</span> <sup class="vn ed" id="ether-13-3">3</sup>And that it was the place of the New <span class="nobr">Jerusalem,</span> which should come down out of <span class="nobr">heaven,</span> and the holy sanctuary of the <span class="nobr">Lord.</span> </p>
 <p class="ic"><span class="intro"><sup class="vn ed" id="ether-13-4">4</sup><span class="nobr">Behold,</span></span> Ether saw the days of <span class="nobr">Christ,</span> and he spake concerning a New Jerusalem upon this <span class="nobr">land.</span> <sup class="vn ed" id="ether-13-5">5</sup>And he spake also concerning the house of <span class="nobr">Israel,</span> and the Jerusalem from whence Lehi should come—after it should be destroyed it should be built up <span class="nobr">again,</span> a holy city unto the <span class="nobr">Lord;</span> <br class="ib ed"><span class="intro"><span class="nobr">wherefore,</span></span> it could not be a new Jerusalem for it had been in a time of <span class="nobr">old;</span> but it should be built up <span class="nobr">again,</span> and become a holy city of the <span class="nobr">Lord;</span> and it should be built unto the house of <span class="nobr">Israel—</span> <sup class="vn ed" id="ether-13-6">6</sup>And that a New Jerusalem should be built up upon this <span class="nobr">land,</span> unto the remnant of the seed of <span class="nobr">Joseph,</span> for which things there has been a <span class="nobr">type.</span> <sup class="vn ed" id="ether-13-7">7</sup>For as Joseph brought his father down into the land of <span class="nobr">Egypt,</span> even so he died <span class="nobr">there;</span> <br class="ib ed"><span class="intro"><span class="nobr">wherefore,</span></span> the Lord brought a remnant of the seed of Joseph out of the land of <span class="nobr">Jerusalem,</span> that he might be merciful unto the seed of Joseph that they should perish <span class="nobr">not,</span> even as he was merciful unto the father of Joseph that he should perish <span class="nobr">not.</span> </p>
-<p class="ic"><span class="intro"><sup class="vn ed" id="ether-13-8">8</sup><span class="nobr">Wherefore,</span></span> the remnant of the house of Joseph shall be built upon this <span class="nobr">land;</span> and it shall be a land of their <span class="nobr">inheritance;</span> and they shall build up a holy city unto the <span class="nobr">Lord,</span> like unto the Jerusalem of <span class="nobr">old;</span> and they shall no more be <span class="nobr">confounded,</span> until the end come when the earth shall pass <span class="nobr">away.</span> <sup class="vn ed" id="ether-13-9">9</sup>And there shall be a new heaven and a new <span class="nobr">earth;</span> and they shall be like unto the old save the old have passed <span class="nobr">away,</span> and all things have become <span class="nobr">new.</span> <sup class="vn ed" id="ether-13-10">10</sup>And then cometh the New <span class="nobr">Jerusalem;</span> and blessed are they who dwell <span class="nobr">therein,</span> for it is they whose garments are white through the blood of the <span class="nobr">Lamb;</span> and they are they who are numbered among the remnant of the seed of <span class="nobr">Joseph,</span> who were of the house of <span class="nobr">Israel.</span> <sup class="vn ed" id="ether-13-11">11</sup>And then also cometh the Jerusalem of <span class="nobr">old;</span> and the inhabitants <span class="nobr">thereof,</span> blessed are <span class="nobr">they,</span> for they have been washed in the blood of the <span class="nobr">Lamb;</span> and they are they who were scattered and gathered in from the four quarters of the <span class="nobr">earth,</span> and from the north <span class="nobr">countries,</span> and are partakers of the fulfilling of the covenant which God made with their <span class="nobr">father,</span> <span class="nobr">Abraham.</span> <sup class="vn ed" id="ether-13-12">12</sup>And when these things <span class="nobr">come,</span> bringeth to pass the scripture which <span class="nobr">saith,</span> <span class="cite-mh ed"><span class="cite ed acc-2" data-acc="2" data-tag="cf. Matt. 19:30; Mark 10:31" tabindex="0"><span class="cite-who">the scripture</span><span class="cite-src">cf. Matt. 19:30; Mark 10:31</span><span class="cite-cat">shared source</span><span class="qtip ed" role="tooltip"><span class="qtip-acc acc-2">No direct access — common source (lost)</span><span class="qtip-src">cf. Matt. 19:30; Mark 10:31</span><span class="qtip-links"><a href="https://www.churchofjesuschrist.org/study/scriptures/nt/matt/19?lang=eng&amp;id=p30#p30" target="_blank" rel="noopener">Matt 19:30 ↗</a> · <a href="https://www.churchofjesuschrist.org/study/scriptures/nt/mark/10?lang=eng&amp;id=p31#p31" target="_blank" rel="noopener">Mark 10:31 ↗</a></span></span></span></span><span class="q q-b acc-2" data-acc="2" data-tag="cf. Matt. 19:30; Mark 10:31" tabindex="0"><span class="qtip ed" role="tooltip"><span class="qtip-acc acc-2">No direct access — common source (lost)</span><span class="qtip-src">cf. Matt. 19:30; Mark 10:31</span><span class="qtip-links"><a href="https://www.churchofjesuschrist.org/study/scriptures/nt/matt/19?lang=eng&amp;id=p30#p30" target="_blank" rel="noopener">Matt 19:30 ↗</a> · <a href="https://www.churchofjesuschrist.org/study/scriptures/nt/mark/10?lang=eng&amp;id=p31#p31" target="_blank" rel="noopener">Mark 10:31 ↗</a></span></span>there are they who were <span class="nobr">first,</span> who shall be <span class="nobr">last;</span> and there are they who were <span class="nobr">last,</span> who shall be <span class="nobr">first.</span></span> </p>
+<p class="ic"><span class="intro"><sup class="vn ed" id="ether-13-8">8</sup><span class="nobr">Wherefore,</span></span> the remnant of the house of Joseph shall be built upon this <span class="nobr">land;</span> and it shall be a land of their <span class="nobr">inheritance;</span> and they shall build up a holy city unto the <span class="nobr">Lord,</span> like unto the Jerusalem of <span class="nobr">old;</span> and they shall no more be <span class="nobr">confounded,</span> until the end come when the earth shall pass <span class="nobr">away.</span> <sup class="vn ed" id="ether-13-9">9</sup>And there shall be a new heaven and a new <span class="nobr">earth;</span> and they shall be like unto the old save the old have passed <span class="nobr">away,</span> and all things have become <span class="nobr">new.</span> <sup class="vn ed" id="ether-13-10">10</sup>And then cometh the New <span class="nobr">Jerusalem;</span> and blessed are they who dwell <span class="nobr">therein,</span> for it is they whose garments are white through the blood of the <span class="nobr">Lamb;</span> and they are they who are numbered among the remnant of the seed of <span class="nobr">Joseph,</span> who were of the house of <span class="nobr">Israel.</span> <sup class="vn ed" id="ether-13-11">11</sup>And then also cometh the Jerusalem of <span class="nobr">old;</span> and the inhabitants <span class="nobr">thereof,</span> blessed are <span class="nobr">they,</span> for they have been washed in the blood of the <span class="nobr">Lamb;</span> and they are they who were scattered and gathered in from the four quarters of the <span class="nobr">earth,</span> and from the north <span class="nobr">countries,</span> and are partakers of the fulfilling of the covenant which God made with their <span class="nobr">father,</span> <span class="nobr">Abraham.</span> <sup class="vn ed" id="ether-13-12">12</sup>And when these things <span class="nobr">come,</span> bringeth to pass the scripture which <span class="nobr">saith,</span> <span class="sp sp-q sp-q-inline ed acc-2">the scripture</span><span class="cite-mh ed"><span class="cite ed acc-2" data-acc="2" data-tag="cf. Matt. 19:30; Mark 10:31" tabindex="0"><span class="cite-who">the scripture</span><span class="cite-src">cf. Matt. 19:30; Mark 10:31</span><span class="cite-cat">shared source</span><span class="qtip ed" role="tooltip"><span class="qtip-acc acc-2">No direct access — common source (lost)</span><span class="qtip-src">cf. Matt. 19:30; Mark 10:31</span><span class="qtip-links"><a href="https://www.churchofjesuschrist.org/study/scriptures/nt/matt/19?lang=eng&amp;id=p30#p30" target="_blank" rel="noopener">Matt 19:30 ↗</a> · <a href="https://www.churchofjesuschrist.org/study/scriptures/nt/mark/10?lang=eng&amp;id=p31#p31" target="_blank" rel="noopener">Mark 10:31 ↗</a></span></span></span></span><span class="q q-b acc-2" data-acc="2" data-tag="cf. Matt. 19:30; Mark 10:31" tabindex="0"><span class="qtip ed" role="tooltip"><span class="qtip-acc acc-2">No direct access — common source (lost)</span><span class="qtip-src">cf. Matt. 19:30; Mark 10:31</span><span class="qtip-links"><a href="https://www.churchofjesuschrist.org/study/scriptures/nt/matt/19?lang=eng&amp;id=p30#p30" target="_blank" rel="noopener">Matt 19:30 ↗</a> · <a href="https://www.churchofjesuschrist.org/study/scriptures/nt/mark/10?lang=eng&amp;id=p31#p31" target="_blank" rel="noopener">Mark 10:31 ↗</a></span></span>there are they who were <span class="nobr">first,</span> who shall be <span class="nobr">last;</span> and there are they who were <span class="nobr">last,</span> who shall be <span class="nobr">first.</span></span> </p>
 <p class="ic"><sup class="vn ed" id="ether-13-13">13</sup>And I was about to write <span class="nobr">more,</span> but I am <span class="nobr">forbidden;</span> but great and marvelous were the prophecies of <span class="nobr">Ether;</span> but they esteemed him as <span class="nobr">naught,</span> and cast him <span class="nobr">out;</span> and he hid himself in the cavity of a rock by <span class="nobr">day,</span> and by night he went forth viewing the things which should come upon the <span class="nobr">people.</span></p>
 </div>
 <p class="narr ic"><sup class="vn ed" id="ether-13-14">14</sup>And as he dwelt in the cavity of a rock he made the remainder of this <span class="nobr">record,</span> viewing the destructions which came upon the <span class="nobr">people,</span> by <span class="nobr">night.</span> <br class="ib ed"><span class="intro"><sup class="vn ed" id="ether-13-15">15</sup>And it came to pass that</span> in that same year in which he was cast out from among the people there began to be a great war among the <span class="nobr">people,</span> for there were many who rose <span class="nobr">up,</span> who were mighty <span class="nobr">men,</span> and sought to destroy Coriantumr by their secret plans of <span class="nobr">wickedness,</span> of which hath been <span class="nobr">spoken.</span> </p>
@@ -1976,6 +2001,78 @@ window.BOM_PAGE='https://javert2004.github.io/book-of-mormon-readers-edition/eth
 document.querySelectorAll('[data-pid="'+id+'"]').forEach(function(x){x.classList.toggle('pon',v);});}
 document.addEventListener('mouseover',function(e){on(e,true);});document.addEventListener('mouseout',function(e){on(e,false);});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.paren,.paren-ref');document.querySelectorAll('.pon').forEach(function(x){x.classList.remove('pon');});if(t)on(e,true);});})();
+
+/* left-margin speaker alignment & collision-free stacking (feedback #22) */
+(function () {
+  var timer = null;
+  function layoutLeftMargin() {
+    var els = document.querySelectorAll('#text h3.outline, #text p.sub, #text .sp');
+    if (!els.length) return;
+    if (window.innerWidth <= 860) {
+      for (var i = 0; i < els.length; i++) {
+        els[i].style.marginTop = '';
+        if (els[i].classList.contains('sp')) els[i].style.right = '';
+      }
+      return;
+    }
+    var rootStyle = getComputedStyle(document.documentElement);
+    var gap = parseFloat(rootStyle.getPropertyValue('--gap')) || 12;
+    var items = [];
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      el.style.marginTop = '';
+      if (el.classList.contains('sp')) el.style.right = '';
+    }
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var unit = el.closest('section.unit');
+      if (unit && el.classList.contains('sp')) {
+        var ur = unit.getBoundingClientRect();
+        var er = el.getBoundingClientRect();
+        var targetRight = ur.left - gap;
+        var dx = er.right - targetRight;
+        if (Math.abs(dx) > 0.5) {
+          var curRight = parseFloat(cs.right) || 0;
+          el.style.right = (curRight + dx) + 'px';
+        }
+      }
+      var r = el.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) continue;
+      items.push({ el: el, top: r.top + window.scrollY, h: r.height });
+    }
+    items.sort(function (a, b) { return a.top - b.top; });
+    var prevBottom = -1e9;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var needed = prevBottom + 4;
+      if (it.top < needed) {
+        var shift = needed - it.top;
+        it.el.style.marginTop = shift + 'px';
+        it.top += shift;
+      }
+      prevBottom = it.top + it.h;
+    }
+  }
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(layoutLeftMargin, 40);
+  }
+  layoutLeftMargin();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', layoutLeftMargin);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(layoutLeftMargin);
+  }
+  window.addEventListener('resize', schedule);
+  window.addEventListener('beforeprint', layoutLeftMargin);
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(layoutLeftMargin).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+  window.BOM_layoutLeftMargin = layoutLeftMargin;
+})();
 </script>
 </body>
 </html>

@@ -676,6 +676,31 @@ body.hide-intro p.ic > br.ib { display:none; }
 }
 body.pf p.ic > .intro { color:#333; }
 @media print { p.ic > .intro { color:#333; } }
+
+/* left-margin speaker labels, including quote speaker names (feedback #22) */
+.sp {
+  position:absolute; right:calc(100% + var(--gap) + var(--barw)); width:var(--lw);
+  margin:0; padding:0 6px 0 0; border-right:2px solid #c9b991;
+  text-align:right; line-height:1.25; overflow-wrap:break-word; hyphens:auto;
+  font-family:var(--sans); font-size:var(--lab); font-weight:600; color:#5d574d;
+  text-indent:0; font-style:normal; font-variant:normal; white-space:normal;
+  break-after:avoid;
+}
+.sp.sp-q { color:var(--warm-ink); border-right-color:#c4a88a; }
+.sp.sp-q.acc-2 { color:var(--cool-ink); border-right-color:var(--cool-edge); }
+.sp.sp-q.acc-p { color:#6b6b6b; border-right-color:#9a9a9a; }
+table.blk.scrip thead .cite > .cite-who { display:none !important; }
+.cite-mh .cite-who { display:none; }
+body.pf .sp { border-right-color:#9a9a9a !important; }
+@media print { .sp { border-right-color:#9a9a9a !important; } }
+@media (max-width:860px) {
+  .sp {
+    position:static; right:auto !important; width:auto; margin:0 0 2pt !important;
+    padding:0; border-right:none; text-align:left;
+  }
+  .sp.sp-q-inline { display:none; }
+  .cite-mh .cite-who { display:inline; }
+}
 </style>
 </head>
 <body class="opt-B">
@@ -1551,6 +1576,78 @@ window.BOM_PAGE='https://javert2004.github.io/book-of-mormon-readers-edition/wor
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
 
+
+/* left-margin speaker alignment & collision-free stacking (feedback #22) */
+(function () {
+  var timer = null;
+  function layoutLeftMargin() {
+    var els = document.querySelectorAll('#text h3.outline, #text p.sub, #text .sp');
+    if (!els.length) return;
+    if (window.innerWidth <= 860) {
+      for (var i = 0; i < els.length; i++) {
+        els[i].style.marginTop = '';
+        if (els[i].classList.contains('sp')) els[i].style.right = '';
+      }
+      return;
+    }
+    var rootStyle = getComputedStyle(document.documentElement);
+    var gap = parseFloat(rootStyle.getPropertyValue('--gap')) || 12;
+    var items = [];
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      el.style.marginTop = '';
+      if (el.classList.contains('sp')) el.style.right = '';
+    }
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var unit = el.closest('section.unit');
+      if (unit && el.classList.contains('sp')) {
+        var ur = unit.getBoundingClientRect();
+        var er = el.getBoundingClientRect();
+        var targetRight = ur.left - gap;
+        var dx = er.right - targetRight;
+        if (Math.abs(dx) > 0.5) {
+          var curRight = parseFloat(cs.right) || 0;
+          el.style.right = (curRight + dx) + 'px';
+        }
+      }
+      var r = el.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) continue;
+      items.push({ el: el, top: r.top + window.scrollY, h: r.height });
+    }
+    items.sort(function (a, b) { return a.top - b.top; });
+    var prevBottom = -1e9;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var needed = prevBottom + 4;
+      if (it.top < needed) {
+        var shift = needed - it.top;
+        it.el.style.marginTop = shift + 'px';
+        it.top += shift;
+      }
+      prevBottom = it.top + it.h;
+    }
+  }
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(layoutLeftMargin, 40);
+  }
+  layoutLeftMargin();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', layoutLeftMargin);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(layoutLeftMargin);
+  }
+  window.addEventListener('resize', schedule);
+  window.addEventListener('beforeprint', layoutLeftMargin);
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(layoutLeftMargin).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+  window.BOM_layoutLeftMargin = layoutLeftMargin;
+})();
 </script>
 </body>
 </html>

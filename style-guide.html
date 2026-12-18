@@ -859,7 +859,7 @@ body.pf .paren { background:none; color:#333; }
 
 </div>
 <h2 id="speech">5. Speaker labels, including nesting</h2>
-<p>Speech is lighter and indented, with a small name above it. Nested speakers use a chain such as “the Lord › Nephi.” Indent is capped at three levels. A “?” means the speaker is uncertain. Speeches are set by hand; do not invent a speaker.</p>
+<p>Speech is lighter and indented. On desktop (&gt; 860px), speaker labels (<code>.sp.ed</code>) sit in the <strong>left margin</strong> with a subtle right rule beside the opening line of the speech, stacking cleanly with section headings so nothing overlaps; on narrow screens (≤ 860px), they return inline above the block (feedback issue #22). <strong>Quote speaker names</strong> (<code>.sp.sp-q.ed</code>, for both quotation panels and inline quotes) use this same left-margin speaker element, tinted to match the quotation’s source class while the panel header or right-margin citation keeps the source reference. Nested speakers use a chain such as “the Lord › Nephi.” Indent is capped at three levels. A “?” means the speaker is uncertain. Speeches are set by hand; do not invent a speaker.</p>
 <div class="sg-ex"><div class="sg-ex-lab ed">Speech with a speaker label</div>
 
 <div class="blk speech">
