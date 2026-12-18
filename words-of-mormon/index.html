@@ -701,6 +701,23 @@ body.pf .sp { border-right-color:#9a9a9a !important; }
   .sp.sp-q-inline { display:none; }
   .cite-mh .cite-who { display:inline; }
 }
+
+/* keep lists clear of the introductory-phrase column, even when nested/overlapping (feedback #23) */
+.slist { --icw:8em; margin-left:var(--icw); }
+.slist.nest-in { margin-left:calc(var(--icw) + var(--nstep, 12px)); }
+.lit:has(> .slist), .lit-ce:has(.slist) { --icw:8em; margin-left:var(--icw); }
+.lit:has(> .slist) > .slist.nest-in, .lit-ce:has(.slist) .slist.nest-in { margin-left:var(--nstep, 12px); }
+body.hide-lit:not(.hide-intro) .qa > .slist.nest-in { margin-left:var(--icw, 8em); }
+body.hide-lit:not(.hide-intro) .lit:has(> .slist) > .slist.nest-in,
+body.hide-lit:not(.hide-intro) .lit-ce:has(.slist) .slist.nest-in { margin-left:0; }
+body.hide-intro .slist, body.hide-intro .lit:has(> .slist), body.hide-intro .lit-ce:has(.slist) { margin-left:0; }
+body.hide-intro .slist.nest-in { margin-left:var(--nstep, 12px); }
+body.hide-intro.hide-lit .slist.nest-in { margin-left:0; }
+@media (max-width:600px) {
+  .slist, .lit:has(> .slist), .lit-ce:has(.slist) { margin-left:0 !important; }
+  .slist.nest-in { margin-left:var(--nstep, 8px) !important; }
+  body.hide-lit .slist.nest-in { margin-left:0 !important; }
+}
 </style>
 </head>
 <body class="opt-B">
