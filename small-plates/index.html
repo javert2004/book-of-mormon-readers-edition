@@ -282,6 +282,26 @@ p.chhead { font-style:italic; font-size:.93em; color:#5d574d; margin:4pt 0 6pt; 
 .cite.acc-p { color:#6b6b6b; border-left:2px dashed #9a9a9a; }
 .cite.acc-p .cite-cat { font-style:italic; }
 
+/* ===== feedback #15 (1): chiasm pairs color-coded (A/A′ share a color on rule and letter) ===== */
+.chi[data-pair="A"] { --pair:#8a3b2a; } .chi[data-pair="B"] { --pair:#6a4a2a; } .chi[data-pair="C"] { --pair:#3d5a4c; }
+.chi[data-pair="D"] { --pair:#2f5d8a; } .chi[data-pair="E"] { --pair:#7a4f8a; } .chi[data-pair="F"] { --pair:#8a6d1f; }
+.chi[data-pair="G"] { --pair:#2e7a72; } .chi[data-pair="H"] { --pair:#a04a6a; } .chi[data-pair="I"] { --pair:#4f6a2a; }
+.chi[data-pair="J"] { --pair:#5a5aa0; } .chi[data-pair="K"] { --pair:#9a5a2a; } .chi[data-pair="L"] { --pair:#2a6a8a; }
+.chi[data-pair="M"] { --pair:#7a2a4a; } .chi[data-pair="N"] { --pair:#4a7a4a; } .chi[data-pair="O"] { --pair:#8a4a8a; }
+.chi[data-pair="P"] { --pair:#6a6a2a; } .chi[data-pair="Q"] { --pair:#6a4a16; }
+.chi-center .chi-lab { color:var(--pair); }
+/* ===== feedback #15 (2): topic caption on each chiasm element (Alma 36: Welch 1991 Level 1 outline) ===== */
+.chi-topic { display:block; font-family:var(--sans); font-size:var(--lab); font-weight:600; font-style:normal; line-height:1.3; color:var(--pair); letter-spacing:.01em; margin:0 0 1px; }
+.chi-center .chi-topic { font-weight:700; }
+body.hide-lit .chi-topic { display:none !important; }
+body.pf .chi-topic { color:#555 !important; font-weight:600; }
+@media print { .chi-topic { color:#555 !important; } }
+/* ===== feedback #15 (3): topic words highlighted in the pair's color (this edition's tentative choice) ===== */
+.chi-kw { background:color-mix(in srgb, var(--pair) 14%, transparent); text-decoration:underline; text-decoration-color:var(--pair); text-decoration-thickness:1.5px; text-underline-offset:3px; text-decoration-skip-ink:none; border-radius:2px; }
+body.hide-lit .chi-kw { background:none; text-decoration:none; }
+body.pf .chi-kw { background:none !important; text-decoration-color:#888 !important; }
+@media print { .chi-kw { background:none !important; text-decoration-color:#888 !important; } }
+
 :root { --paper:#faf7f1; --ui:#3f3a34; --fs:18px; --lab:12.5px; --gut:178px; --rgut:190px; --lw:156px; --rw:172px; --gap:12px; --pad:14px; --rpad:16px; --ind:22px; --chi-step:14px; --strut-u:0px; --strut-s:0px; }
 html { scroll-behavior:smooth; }
 html, body { background:var(--paper); }
@@ -500,6 +520,42 @@ body.pf #btn-guide { display:none !important; }
   .ln .qtip { position:fixed; left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:55vh; overflow:auto; z-index:70; }
 }
 
+/* ===== feedback #5: later-reference markers set like citations, in the right margin ===== */
+#text .xr { float:right; clear:right; display:block; width:var(--rw); margin:1pt calc(-1 * (var(--rw) + var(--gap) + var(--rin, 0pt))) 3pt 0; padding:0 0 0 5px; border-left:2px solid #9fbcaa; font-family:var(--sans); font-size:var(--lab); font-weight:500; line-height:1.25; color:#2f5a45; text-align:left; text-indent:0; white-space:normal; font-style:normal; font-variant:normal; break-inside:avoid; }
+#text .xr-out { color:#6a5530; border-left-color:#c4a88a; }
+#text .xr::before { content:"Referred to later"; font-weight:700; }
+#text .xr-out::before { content:"Refers back"; }
+#text .xr-ic { margin:0 0 0 4px; vertical-align:0; font-size:11.5px; }
+#text .xr-pr { display:block; font:inherit; color:inherit; margin:0; font-style:normal; }
+#text .xr-pr a.xref { color:inherit; }
+#text table.blk.scrip td .xr { margin-right:calc(-1 * (var(--rw) + var(--gap) + var(--pad) + 1px + var(--rin, 0pt))); }
+#text .xr .qtip { left:auto; right:0; }
+@media (max-width:860px) {
+  #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; }
+  #text .xr::after { content:""; }
+  #text .xr-pr { display:inline; }
+  #text .xr-pr::before { content:" · "; font-weight:400; }
+  #text table.blk.scrip td .xr { margin-right:6px; }
+}
+body.pf #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; font-size:12px; }
+body.pf #text .xr-pr { display:inline; font-size:12px; color:inherit !important; margin:0; font-style:normal; }
+body.pf #text .xr-pr::before { content:" · "; font-weight:400; }
+body.pf #text table.blk.scrip td .xr { margin-right:6px; }
+@media print {
+  #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; }
+  #text .xr-pr { display:inline; color:inherit !important; margin:0; font-style:normal; }
+  #text .xr-pr::before { content:" · "; font-weight:400; }
+}
+
+/* ===== feedback #9: request and response (a Q&A-style pair) ===== */
+.qa.qa-req { margin:5pt 0 0; padding-bottom:1pt; break-after:avoid; }
+.qa.qa-resp { margin:0 0 7pt; padding-top:1pt; }
+.qa.qa-req > p, .qa.qa-req p { font-weight:600; }
+.blk .qa.qa-resp > p, .blk .qa.qa-resp p { font-weight:inherit; }
+.qa.qa-req::before, .qa.qa-resp::before { content:"Request"; display:block; font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#8a7a5c; margin:0 0 1pt; }
+.qa.qa-resp::before { content:"Response"; }
+body.hide-lit .qa.qa-req::before, body.hide-lit .qa.qa-resp::before { content:none; }
+
 /* ===== print-friendly view (screen) ===== */
 body.pf { --gut:150px; --rgut:158px; --lw:128px; --rw:140px; --gap:10px; --lab:12px; }
 body.pf { --gut:0px; --rgut:0px; --lw:auto; --rw:auto; --gap:0px; --rpad:0px; --chi-step:9px; --lab:12.5px; --ind:12px; }
@@ -589,87 +645,6 @@ header.super p.stitle { break-after:avoid; page-break-after:avoid; }
 }
 
 
-/* ===== site navigation: Works menu ===== */
-.works { position:relative; font-family:var(--sans); }
-.works > summary { list-style:none; cursor:pointer; font:inherit; color:inherit; background:#fff; border:1px solid var(--rule); border-radius:4px; padding:.3rem .6rem; white-space:nowrap; }
-.works > summary::-webkit-details-marker { display:none; }
-.works > summary::after { content:" ▾"; font-size:.75em; }
-.works[open] > summary { background:var(--warm); border-color:#c9b89a; }
-.works-panel { position:absolute; z-index:70; top:calc(100% + 4px); left:0; width:min(22rem, calc(100vw - 16px)); max-height:min(70vh, 32rem); overflow:auto; background:#fffef9; border:1px solid #c9b89a; border-radius:6px; box-shadow:0 8px 24px rgba(40,30,10,.16); padding:.55rem .7rem .7rem; font-size:13.5px; line-height:1.35; }
-.works-panel ul { list-style:none; margin:0 0 .35rem; padding:0; }
-.works-panel li { margin:.1rem 0; }
-.works-panel a { color:#3d2a16; text-decoration:none; display:block; padding:.22rem .3rem; border-radius:4px; }
-.works-panel a:hover, .works-panel a:focus { background:var(--warm); }
-.works-panel a[aria-current="page"] { font-weight:650; }
-.works-h { margin:.45rem 0 .15rem; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:#6b655b; font-weight:650; }
-.works-soon { display:block; padding:.22rem .3rem; color:#6b655b; }
-.soon-tag { font-size:11px; letter-spacing:.03em; text-transform:uppercase; color:#8a8174; border:1px solid #e0d6c4; border-radius:3px; padding:0 .28rem; margin-left:.2rem; white-space:nowrap; }
-.works-guide { margin:.4rem 0 0; border-top:1px solid #e2d9c8; padding-top:.35rem; }
-
-@media (max-width:700px) {
-  .works { position:static; }
-  .works-panel { left:8px; right:8px; width:auto; }
-}
-
-
-.source-banner { font-family:var(--sans); font-size:14.5px; line-height:1.45; color:#3f3a34; background:#fffef9; border:1px solid #e2d9c8; border-left:3px solid #8a3b2a; border-radius:4px; padding:.65rem .85rem; margin:0 var(--rgut) 1.2rem var(--gut); }
-.source-banner a { color:#3d5a4c; }
-@media (max-width:860px) { .source-banner { margin-left:0; margin-right:0; } }
-
-/* ===== 34a site organization ===== */
-.works-panel .works-top { margin:.55rem 0 .2rem; padding-bottom:.15rem; border-bottom:1px solid #e2d9c8; font-size:12.5px; letter-spacing:.08em; color:#3d2a16; }
-.works-panel .works-four { margin:.25rem 0 .1rem .2rem; font-size:12px; font-style:italic; color:#6b655b; }
-.works-panel .works-work { margin:.4rem 0 .05rem .6rem; font-size:12.5px; letter-spacing:.02em; text-transform:none; color:#3d2a16; }
-.works-panel .works-work a { display:inline; padding:0; color:inherit; font-weight:650; }
-.works-panel ul.works-nest { margin:0 0 .2rem 1.1rem; padding-left:.45rem; border-left:2px solid #eadfca; }
-.works-panel ul.works-flat { margin:0 0 .2rem .6rem; }
-
-
-/* ===== feedback #5: later-reference markers set like citations, in the right margin ===== */
-#text .xr { float:right; clear:right; display:block; width:var(--rw); margin:1pt calc(-1 * (var(--rw) + var(--gap) + var(--rin, 0pt))) 3pt 0; padding:0 0 0 5px; border-left:2px solid #9fbcaa; font-family:var(--sans); font-size:var(--lab); font-weight:500; line-height:1.25; color:#2f5a45; text-align:left; text-indent:0; white-space:normal; font-style:normal; font-variant:normal; break-inside:avoid; }
-#text .xr-out { color:#6a5530; border-left-color:#c4a88a; }
-#text .xr::before { content:"Referred to later"; font-weight:700; }
-#text .xr-out::before { content:"Refers back"; }
-#text .xr-ic { margin:0 0 0 4px; vertical-align:0; font-size:11.5px; }
-#text .xr-pr { display:block; font:inherit; color:inherit; margin:0; font-style:normal; }
-#text .xr-pr a.xref { color:inherit; }
-#text table.blk.scrip td .xr { margin-right:calc(-1 * (var(--rw) + var(--gap) + var(--pad) + 1px + var(--rin, 0pt))); }
-#text .xr .qtip { left:auto; right:0; }
-@media (max-width:860px) {
-  #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; }
-  #text .xr::after { content:""; }
-  #text .xr-pr { display:inline; }
-  #text .xr-pr::before { content:" · "; font-weight:400; }
-  #text table.blk.scrip td .xr { margin-right:6px; }
-}
-body.pf #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; font-size:12px; }
-body.pf #text .xr-pr { display:inline; font-size:12px; color:inherit !important; margin:0; font-style:normal; }
-body.pf #text .xr-pr::before { content:" · "; font-weight:400; }
-body.pf #text table.blk.scrip td .xr { margin-right:6px; }
-@media print {
-  #text .xr { float:none; display:inline-block; width:auto; max-width:100%; margin:2px 6px 2px 0; padding:1px 6px; vertical-align:baseline; }
-  #text .xr-pr { display:inline; color:inherit !important; margin:0; font-style:normal; }
-  #text .xr-pr::before { content:" · "; font-weight:400; }
-}
-
-/* ===== feedback #9: request and response (a Q&A-style pair) ===== */
-.qa.qa-req { margin:5pt 0 0; padding-bottom:1pt; break-after:avoid; }
-.qa.qa-resp { margin:0 0 7pt; padding-top:1pt; }
-.qa.qa-req > p, .qa.qa-req p { font-weight:600; }
-.blk .qa.qa-resp > p, .blk .qa.qa-resp p { font-weight:inherit; }
-.qa.qa-req::before, .qa.qa-resp::before { content:"Request"; display:block; font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#8a7a5c; margin:0 0 1pt; }
-.qa.qa-resp::before { content:"Response"; }
-body.hide-lit .qa.qa-req::before, body.hide-lit .qa.qa-resp::before { content:none; }
-
-/* ===== feedback #15 (1): chiasm pairs color-coded (A/A′ share a color on rule and letter) ===== */
-.chi[data-pair="A"] { --pair:#8a3b2a; } .chi[data-pair="B"] { --pair:#6a4a2a; } .chi[data-pair="C"] { --pair:#3d5a4c; }
-.chi[data-pair="D"] { --pair:#2f5d8a; } .chi[data-pair="E"] { --pair:#7a4f8a; } .chi[data-pair="F"] { --pair:#8a6d1f; }
-.chi[data-pair="G"] { --pair:#2e7a72; } .chi[data-pair="H"] { --pair:#a04a6a; } .chi[data-pair="I"] { --pair:#4f6a2a; }
-.chi[data-pair="J"] { --pair:#5a5aa0; } .chi[data-pair="K"] { --pair:#9a5a2a; } .chi[data-pair="L"] { --pair:#2a6a8a; }
-.chi[data-pair="M"] { --pair:#7a2a4a; } .chi[data-pair="N"] { --pair:#4a7a4a; } .chi[data-pair="O"] { --pair:#8a4a8a; }
-.chi[data-pair="P"] { --pair:#6a6a2a; } .chi[data-pair="Q"] { --pair:#6a4a16; }
-.chi-center .chi-lab { color:var(--pair); }
-
 /* introductory-phrase column (feedback #19) */
 p.ic { --icw:8em; padding-left:var(--icw); display:flow-root; }
 p.ic > .intro > sup.vn, p.ic > .intro > .cn { font-size:calc(var(--fs, 18px) * .7); }
@@ -685,6 +660,22 @@ body.hide-intro p.ic > br.ib { display:none; }
 }
 body.pf p.ic > .intro { color:#333; }
 @media print { p.ic > .intro { color:#333; } }
+/* keep lists clear of the introductory-phrase column, even when nested/overlapping (feedback #23) */
+.slist { --icw:8em; margin-left:var(--icw); }
+.slist.nest-in { margin-left:calc(var(--icw) + var(--nstep, 12px)); }
+.lit:has(> .slist), .lit-ce:has(.slist) { --icw:8em; margin-left:var(--icw); }
+.lit:has(> .slist) > .slist.nest-in, .lit-ce:has(.slist) .slist.nest-in { margin-left:var(--nstep, 12px); }
+body.hide-lit:not(.hide-intro) .qa > .slist.nest-in { margin-left:var(--icw, 8em); }
+body.hide-lit:not(.hide-intro) .lit:has(> .slist) > .slist.nest-in,
+body.hide-lit:not(.hide-intro) .lit-ce:has(.slist) .slist.nest-in { margin-left:0; }
+body.hide-intro .slist, body.hide-intro .lit:has(> .slist), body.hide-intro .lit-ce:has(.slist) { margin-left:0; }
+body.hide-intro .slist.nest-in { margin-left:var(--nstep, 12px); }
+body.hide-intro.hide-lit .slist.nest-in { margin-left:0; }
+@media (max-width:600px) {
+  .slist, .lit:has(> .slist), .lit-ce:has(.slist) { margin-left:0 !important; }
+  .slist.nest-in { margin-left:var(--nstep, 8px) !important; }
+  body.hide-lit .slist.nest-in { margin-left:0 !important; }
+}
 
 /* inline parenthetical thought and what it refers to (feedback #20) */
 #text .paren { color:#5f533f; background:rgba(154,138,112,.13); border-radius:3px; padding:0 .08em; box-decoration-break:clone; -webkit-box-decoration-break:clone; cursor:help; }
@@ -720,22 +711,33 @@ body.pf .sp { border-right-color:#9a9a9a !important; }
   .cite-mh .cite-who { display:inline; }
 }
 
-/* keep lists clear of the introductory-phrase column, even when nested/overlapping (feedback #23) */
-.slist { --icw:8em; margin-left:var(--icw); }
-.slist.nest-in { margin-left:calc(var(--icw) + var(--nstep, 12px)); }
-.lit:has(> .slist), .lit-ce:has(.slist) { --icw:8em; margin-left:var(--icw); }
-.lit:has(> .slist) > .slist.nest-in, .lit-ce:has(.slist) .slist.nest-in { margin-left:var(--nstep, 12px); }
-body.hide-lit:not(.hide-intro) .qa > .slist.nest-in { margin-left:var(--icw, 8em); }
-body.hide-lit:not(.hide-intro) .lit:has(> .slist) > .slist.nest-in,
-body.hide-lit:not(.hide-intro) .lit-ce:has(.slist) .slist.nest-in { margin-left:0; }
-body.hide-intro .slist, body.hide-intro .lit:has(> .slist), body.hide-intro .lit-ce:has(.slist) { margin-left:0; }
-body.hide-intro .slist.nest-in { margin-left:var(--nstep, 12px); }
-body.hide-intro.hide-lit .slist.nest-in { margin-left:0; }
-@media (max-width:600px) {
-  .slist, .lit:has(> .slist), .lit-ce:has(.slist) { margin-left:0 !important; }
-  .slist.nest-in { margin-left:var(--nstep, 8px) !important; }
-  body.hide-lit .slist.nest-in { margin-left:0 !important; }
+/* ===== site navigation: Works menu ===== */
+.works { position:relative; font-family:var(--sans); }
+.works > summary { list-style:none; cursor:pointer; font:inherit; color:inherit; background:#fff; border:1px solid var(--rule); border-radius:4px; padding:.3rem .6rem; white-space:nowrap; }
+.works > summary::-webkit-details-marker { display:none; }
+.works > summary::after { content:" ▾"; font-size:.75em; }
+.works[open] > summary { background:var(--warm); border-color:#c9b89a; }
+.works-panel { position:absolute; z-index:70; top:calc(100% + 4px); left:0; width:min(22rem, calc(100vw - 16px)); max-height:min(70vh, 32rem); overflow:auto; background:#fffef9; border:1px solid #c9b89a; border-radius:6px; box-shadow:0 8px 24px rgba(40,30,10,.16); padding:.55rem .7rem .7rem; font-size:13.5px; line-height:1.35; }
+.works-panel ul { list-style:none; margin:0 0 .35rem; padding:0; }
+.works-panel li { margin:.1rem 0; }
+.works-panel a { color:#3d2a16; text-decoration:none; display:block; padding:.22rem .3rem; border-radius:4px; }
+.works-panel a:hover, .works-panel a:focus { background:var(--warm); }
+.works-panel a[aria-current="page"] { font-weight:650; }
+.works-h { margin:.45rem 0 .15rem; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:#6b655b; font-weight:650; }
+.works-soon { display:block; padding:.22rem .3rem; color:#6b655b; }
+.soon-tag { font-size:11px; letter-spacing:.03em; text-transform:uppercase; color:#8a8174; border:1px solid #e0d6c4; border-radius:3px; padding:0 .28rem; margin-left:.2rem; white-space:nowrap; }
+.works-guide { margin:.4rem 0 0; border-top:1px solid #e2d9c8; padding-top:.35rem; }
+
+@media (max-width:700px) {
+  .works { position:static; }
+  .works-panel { left:8px; right:8px; width:auto; }
 }
+
+
+.source-banner { font-family:var(--sans); font-size:14.5px; line-height:1.45; color:#3f3a34; background:#fffef9; border:1px solid #e2d9c8; border-left:3px solid #8a3b2a; border-radius:4px; padding:.65rem .85rem; margin:0 var(--rgut) 1.2rem var(--gut); }
+.source-banner a { color:#3d5a4c; }
+@media (max-width:860px) { .source-banner { margin-left:0; margin-right:0; } }
+
 </style>
 </head>
 <body class="opt-B">
@@ -951,7 +953,7 @@ body.hide-intro.hide-lit .slist.nest-in { margin-left:0; }
 <p class="ic">inasmuch as thou shalt keep my <span class="nobr">commandments,</span></p>
 </div>
 <div class="ce-half ce-effect">
-<p class="ic">thou shalt be made a ruler and a teacher over thy <span class="nobr">brethren.</span> </p>
+<p class="ic">thou shalt be made a ruler and a teacher over thy <span class="nobr">brethren.</span></p>
 </div>
 </div>
 <p class="ic"><span class="intro"><sup class="vn ed" id="1ne-2-23">23</sup>For <span class="nobr">behold,</span></span> in that day that they shall rebel against <span class="nobr">me,</span> I will curse them even with a <span class="ln" tabindex="0">sore curse<sup class="ln-mark ed" aria-hidden="true">◦</sup><span class="qtip ed ln-tip" role="tooltip"><span class="ln-kind">Possible underlying-language feature <span class="ln-tent">tentative</span></span><span class="ln-word">sore curse</span><span class="ln-sense">Possible cognate accusative, an underlying-language pattern (tentative): “curse” and “curse/cursing” repeat the same idea, as Hebrew can pair a verb with a noun from the same root. The Book of Mormon is claimed to be a translation of a text in reformed Egyptian based on Hebrew. The Jews from whom the Nephites and Lamanites descend also spoke Aramaic, so Aramaic and related languages may also have influenced it. This note does not claim a proven source.</span><span class="ln-src">Strong’s Hebrew Dictionary, H7043 קָלַל (qalal), “curse,” and H7045 קְלָלָה (qelalah), “curse, cursing.”</span></span></span>, and they shall have no power over thy seed except they shall rebel against me <span class="nobr">also.</span> <sup class="vn ed" id="1ne-2-24">24</sup>And if it so be that they rebel against <span class="nobr">me,</span> they shall be a scourge unto thy <span class="nobr">seed,</span> to stir them up in the ways of <span class="nobr">remembrance.</span></p>
@@ -1414,7 +1416,12 @@ body.hide-intro.hide-lit .slist.nest-in { margin-left:0; }
 <p class="ic"><span class="intro"><span class="nobr">Behold,</span></span> saith the Lamb of <span class="nobr">God,</span> </p>
 <div class="blk rev">
 <p class="sp ed"><span class="sp-chain">the angel › </span>the Lamb of God</p>
-<p class="ic">after I have visited the remnant of the house of Israel—and this remnant of whom I speak is the seed of thy <span class="nobr">father—wherefore,</span> after I have visited them in <span class="nobr">judgment,</span> and smitten them by the hand of the <span class="nobr">Gentiles,</span> and after the Gentiles do stumble <span class="nobr">exceedingly,</span> because of the most plain and precious parts of the gospel of the Lamb which have been kept back by that abominable <span class="nobr">church,</span> which is the mother of <span class="nobr">harlots,</span> saith the Lamb—I will be merciful unto the Gentiles in that <span class="nobr">day,</span> insomuch that I will bring forth unto <span class="nobr">them,</span> in mine own <span class="nobr">power,</span> much of my <span class="nobr">gospel,</span> which shall be plain and <span class="nobr">precious,</span> saith the <span class="nobr">Lamb.</span> <sup class="vn ed" id="1ne-13-35">35</sup><span class="nobr">For,</span> <span class="nobr">behold,</span> saith the <span class="nobr">Lamb:</span> I will manifest myself unto thy <span class="nobr">seed,</span> that they shall write many things which I shall minister unto <span class="nobr">them,</span> which shall be plain and <span class="nobr">precious;</span> and after thy seed shall be <span class="nobr">destroyed,</span> and dwindle in <span class="nobr">unbelief,</span> and also the seed of thy <span class="nobr">brethren,</span> <span class="nobr">behold,</span> these things shall be hid <span class="nobr">up,</span> to come forth unto the <span class="nobr">Gentiles,</span> by the gift and power of the <span class="nobr">Lamb.</span> <sup class="vn ed" id="1ne-13-36">36</sup>And in them shall be written my <span class="nobr">gospel,</span> saith the <span class="nobr">Lamb,</span> and my rock and my <span class="nobr">salvation.</span> <sup class="vn ed" id="1ne-13-37">37</sup>And blessed are they who shall seek to bring forth my Zion at that <span class="nobr">day,</span> for they shall have the gift and the power of the Holy <span class="nobr">Ghost;</span> and if they endure unto the end they shall be lifted up at the last <span class="nobr">day,</span> and shall be saved in the everlasting kingdom of the <span class="nobr">Lamb;</span> and whoso shall publish <span class="nobr">peace,</span> <span class="nobr">yea,</span> tidings of great <span class="nobr">joy,</span> <span class="cite-mh ed"><span class="cite ed acc-1" data-acc="1" data-tag="cf. Isa. 52:7 (brass plates)" tabindex="0"><span class="cite-src">cf. Isa. 52:7 (brass plates)</span><span class="qtip ed" role="tooltip"><span class="qtip-acc acc-1">Direct access</span><span class="qtip-src">cf. Isa. 52:7 (brass plates)</span><span class="qtip-links"><a href="https://www.churchofjesuschrist.org/study/scriptures/ot/isa/52?lang=eng&amp;id=p7#p7" target="_blank" rel="noopener">Isa 52:7 ↗</a></span></span></span></span><span class="q q-e acc-1" data-acc="1" data-tag="cf. Isa. 52:7 (brass plates)" tabindex="0"><span class="qtip ed" role="tooltip"><span class="qtip-acc acc-1">Direct access</span><span class="qtip-src">cf. Isa. 52:7 (brass plates)</span><span class="qtip-links"><a href="https://www.churchofjesuschrist.org/study/scriptures/ot/isa/52?lang=eng&amp;id=p7#p7" target="_blank" rel="noopener">Isa 52:7 ↗</a></span></span>how beautiful upon the mountains shall they be</span>.</p>
+<p class="ic">after I have visited the remnant of the house of Israel—and this remnant of whom I speak is the seed of thy <span class="nobr">father—wherefore,</span> after I have visited them in <span class="nobr">judgment,</span> and smitten them by the hand of the <span class="nobr">Gentiles,</span> and after the Gentiles do stumble <span class="nobr">exceedingly,</span> because of the most plain and precious parts of the gospel of the Lamb which have been kept back by that abominable <span class="nobr">church,</span> which is the mother of <span class="nobr">harlots,</span> saith the Lamb—I will be merciful unto the Gentiles in that <span class="nobr">day,</span> insomuch that I will bring forth unto <span class="nobr">them,</span> in mine own <span class="nobr">power,</span> much of my <span class="nobr">gospel,</span> which shall be plain and <span class="nobr">precious,</span></p>
+</div>
+<p class="ic">saith the <span class="nobr">Lamb.</span> <sup class="vn ed" id="1ne-13-35">35</sup><span class="nobr">For,</span> <span class="nobr">behold,</span> saith the <span class="nobr">Lamb:</span> </p>
+<div class="blk rev">
+<p class="sp ed"><span class="sp-chain">the angel › </span>the Lamb of God</p>
+<p class="ic">I will manifest myself unto thy <span class="nobr">seed,</span> that they shall write many things which I shall minister unto <span class="nobr">them,</span> which shall be plain and <span class="nobr">precious;</span> and after thy seed shall be <span class="nobr">destroyed,</span> and dwindle in <span class="nobr">unbelief,</span> and also the seed of thy <span class="nobr">brethren,</span> <span class="nobr">behold,</span> these things shall be hid <span class="nobr">up,</span> to come forth unto the <span class="nobr">Gentiles,</span> by the gift and power of the <span class="nobr">Lamb.</span> <sup class="vn ed" id="1ne-13-36">36</sup>And in them shall be written my <span class="nobr">gospel,</span> saith the <span class="nobr">Lamb,</span> and my rock and my <span class="nobr">salvation.</span> <sup class="vn ed" id="1ne-13-37">37</sup>And blessed are they who shall seek to bring forth my Zion at that <span class="nobr">day,</span> for they shall have the gift and the power of the Holy <span class="nobr">Ghost;</span> and if they endure unto the end they shall be lifted up at the last <span class="nobr">day,</span> and shall be saved in the everlasting kingdom of the <span class="nobr">Lamb;</span> and whoso shall publish <span class="nobr">peace,</span> <span class="nobr">yea,</span> tidings of great <span class="nobr">joy,</span> <span class="cite-mh ed"><span class="cite ed acc-1" data-acc="1" data-tag="cf. Isa. 52:7 (brass plates)" tabindex="0"><span class="cite-src">cf. Isa. 52:7 (brass plates)</span><span class="qtip ed" role="tooltip"><span class="qtip-acc acc-1">Direct access</span><span class="qtip-src">cf. Isa. 52:7 (brass plates)</span><span class="qtip-links"><a href="https://www.churchofjesuschrist.org/study/scriptures/ot/isa/52?lang=eng&amp;id=p7#p7" target="_blank" rel="noopener">Isa 52:7 ↗</a></span></span></span></span><span class="q q-e acc-1" data-acc="1" data-tag="cf. Isa. 52:7 (brass plates)" tabindex="0"><span class="qtip ed" role="tooltip"><span class="qtip-acc acc-1">Direct access</span><span class="qtip-src">cf. Isa. 52:7 (brass plates)</span><span class="qtip-links"><a href="https://www.churchofjesuschrist.org/study/scriptures/ot/isa/52?lang=eng&amp;id=p7#p7" target="_blank" rel="noopener">Isa 52:7 ↗</a></span></span>how beautiful upon the mountains shall they be</span>.</p>
 </div>
 </div>
 <p class="narr ic"><span class="intro"><sup class="vn ed" id="1ne-13-38">38</sup>And it came to pass that</span> I beheld the remnant of the seed of my <span class="nobr">brethren,</span> and also the book of the Lamb of <span class="nobr">God,</span> which had proceeded forth from the mouth of the <span class="nobr">Jew,</span> that it came forth from the Gentiles unto the remnant of the seed of my <span class="nobr">brethren.</span> <sup class="vn ed" id="1ne-13-39">39</sup>And after it had come forth unto them I beheld other <span class="nobr">books,</span> which came forth by the power of the <span class="nobr">Lamb,</span> from the Gentiles unto <span class="nobr">them,</span> unto the convincing of the Gentiles and the remnant of the seed of my <span class="nobr">brethren,</span> and also the Jews who were scattered upon all the face of the <span class="nobr">earth,</span> that the records of the prophets and of the twelve apostles of the Lamb are <span class="nobr">true.</span> <sup class="vn ed" id="1ne-13-40">40</sup>And the angel spake unto <span class="nobr">me,</span> <span class="nobr">saying:</span></p>
@@ -3226,8 +3233,8 @@ body.hide-intro.hide-lit .slist.nest-in { margin-left:0; }
 <div class="chi" data-pair="D" style="--lvl:3"><span class="chi-lab ed">D</span><span class="chi-text">and dig about the <span class="nobr">trees,</span> </span></div>
 <div class="chi chi-center" data-pair="C" style="--lvl:3"><span class="chi-lab ed">Center</span><span class="chi-text">both old and <span class="nobr">young,</span> </span></div>
 <div class="chi" data-pair="B" style="--lvl:2"><span class="chi-lab ed">B′</span><span class="chi-text">the first and the <span class="nobr">last;</span> </span></div>
-<div class="chi" data-pair="A" style="--lvl:1"><span class="chi-lab ed">A′</span><span class="chi-text">and the last and the <span class="nobr">first,</span></span></div>
-<div class="chi" data-pair="D" style="--lvl:3"><span class="chi-lab ed">D′</span><span class="chi-text">that all may be nourished once again for the last <span class="nobr">time.</span> </span></div>
+<div class="chi" data-pair="A" style="--lvl:1"><span class="chi-lab ed">A′</span><span class="chi-text">and the last and the <span class="nobr">first,</span> </span></div>
+<div class="chi" data-pair="D" style="--lvl:3"><span class="chi-lab ed">D′</span><span class="chi-text">that all may be nourished once again for the last <span class="nobr">time.</span></span></div>
 </div>
 </div>
 <p class="ic"><span class="intro"><sup class="vn ed" id="jacob-5-64">64</sup><span class="nobr">Wherefore,</span></span> dig about <span class="nobr">them,</span> and prune <span class="nobr">them,</span> and dung them once <span class="nobr">more,</span> for the last <span class="nobr">time,</span> for the end draweth <span class="nobr">nigh.</span> </p>
@@ -3706,9 +3713,8 @@ body.hide-intro.hide-lit .slist.nest-in { margin-left:0; }
 })();
 
 window.BOM_ELSEWHERE='../book-of-mormon/index.html';
-window.BOM_BOOKS={"gen": "../old-testament/gen/index.html", "ex": "../old-testament/ex/index.html", "lev": "../old-testament/lev/index.html", "matt": "../new-testament/matt/index.html", "mark": "../new-testament/mark/index.html", "luke": "../new-testament/luke/index.html", "john": "../new-testament/john/index.html", "acts": "../new-testament/acts/index.html", "rom": "../new-testament/rom/index.html", "1cor": "../new-testament/1cor/index.html", "2cor": "../new-testament/2cor/index.html", "gal": "../new-testament/gal/index.html", "eph": "../new-testament/eph/index.html", "phil": "../new-testament/phil/index.html", "col": "../new-testament/col/index.html", "1thes": "../new-testament/1thes/index.html", "2thes": "../new-testament/2thes/index.html", "1tim": "../new-testament/1tim/index.html", "2tim": "../new-testament/2tim/index.html", "titus": "../new-testament/titus/index.html", "philem": "../new-testament/philem/index.html", "heb": "../new-testament/heb/index.html", "james": "../new-testament/james/index.html", "1pet": "../new-testament/1pet/index.html", "2pet": "../new-testament/2pet/index.html", "1jn": "../new-testament/1jn/index.html", "2jn": "../new-testament/2jn/index.html", "3jn": "../new-testament/3jn/index.html", "jude": "../new-testament/jude/index.html", "rev": "../new-testament/rev/index.html"};
-window.BOM_NAV=[{"n":"1 Nephi","s":"1ne","a":"1 Ne","c":[20,24,31,38,22,6,22,38,6,22,36,23,42,30,36,39,55,25,24,22,26,31]},{"n":"2 Nephi","s":"2ne","a":"2 Ne","c":[32,30,25,35,34,18,11,25,54,25,8,22,26,6,30,13,25,22,21,34,16,6,22,32,30,33,35,32,14,18,21,9,15]},{"n":"Jacob","s":"jacob","a":"Jacob","c":[19,35,14,18,77,13,27]},{"n":"Enos","s":"enos","a":"Enos","c":[27]},{"n":"Jarom","s":"jarom","a":"Jarom","c":[15]},{"n":"Omni","s":"omni","a":"Omni","c":[30]},{"n":"Words of Mormon","s":"wofm","a":"W of M","c":[18]},{"n":"Mosiah","s":"mosiah","a":"Mosiah","c":[18,41,27,30,15,7,33,21,19,22,29,37,35,12,31,15,20,35,29,26,36,16,39,25,24,39,37,20,47]},{"n":"Alma","s":"alma","a":"Alma","c":[33,38,27,20,62,8,27,32,34,32,46,37,31,29,19,21,39,43,36,30,23,35,18,30,17,37,30,14,17,60,38,43,23,41,16,30,47,15,19,26,15,31,54,24,24,41,36,25,30,40,37,40,23,24,35,57,36,41,13,36,21,52,17]},{"n":"Helaman","s":"hel","a":"Hel","c":[34,14,37,26,52,41,29,28,41,19,38,26,39,31,17,25]},{"n":"3 Nephi","s":"3ne","a":"3 Ne","c":[30,19,26,33,26,30,26,25,22,19,41,48,34,27,24,20,25,39,36,46,29,17,14,18,6,21,33,40,9,2]},{"n":"4 Nephi","s":"4ne","a":"4 Ne","c":[49]},{"n":"Mormon","s":"morm","a":"Morm","c":[19,29,22,23,24,22,10,41,37]},{"n":"Ether","s":"ether","a":"Ether","c":[43,25,28,19,6,30,27,26,35,34,23,41,31,31,34]},{"n":"Moroni","s":"moro","a":"Moro","c":[4,3,4,3,2,9,48,30,26,34]},{"n":"Matthew","s":"matt","a":"Matt.","c":[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20]},{"n":"Mark","s":"mark","a":"Mark","c":[45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20]},{"n":"Luke","s":"luke","a":"Luke","c":[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53]},{"n":"John","s":"john","a":"John","c":[51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25]},{"n":"Acts","s":"acts","a":"Acts","c":[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31]},{"n":"Romans","s":"rom","a":"Rom.","c":[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27]},{"n":"1 Corinthians","s":"1cor","a":"1 Cor.","c":[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24]},{"n":"2 Corinthians","s":"2cor","a":"2 Cor.","c":[24,17,18,18,21,18,16,24,15,18,33,21,14]},{"n":"Galatians","s":"gal","a":"Gal.","c":[24,21,29,31,26,18]},{"n":"Ephesians","s":"eph","a":"Eph.","c":[23,22,21,32,33,24]},{"n":"Philippians","s":"phil","a":"Phil.","c":[30,30,21,23]},{"n":"Colossians","s":"col","a":"Col.","c":[29,23,25,18]},{"n":"1 Thessalonians","s":"1thes","a":"1 Thes.","c":[10,20,13,18,28]},{"n":"2 Thessalonians","s":"2thes","a":"2 Thes.","c":[12,17,18]},{"n":"1 Timothy","s":"1tim","a":"1 Tim.","c":[20,15,16,16,25,21]},{"n":"2 Timothy","s":"2tim","a":"2 Tim.","c":[18,26,17,22]},{"n":"Titus","s":"titus","a":"Titus","c":[16,15,15]},{"n":"Philemon","s":"philem","a":"Philem.","c":[25]},{"n":"Hebrews","s":"heb","a":"Heb.","c":[14,18,19,16,14,20,28,13,28,39,40,29,25]},{"n":"James","s":"james","a":"James","c":[27,26,18,17,20]},{"n":"1 Peter","s":"1pet","a":"1 Pet.","c":[25,25,22,19,14]},{"n":"2 Peter","s":"2pet","a":"2 Pet.","c":[21,22,18]},{"n":"Jude","s":"jude","a":"Jude","c":[25]},{"n":"1 John","s":"1jn","a":"1 Jn.","c":[10,29,24,21,21]},{"n":"2 John","s":"2jn","a":"2 Jn.","c":[13]},{"n":"3 John","s":"3jn","a":"3 Jn.","c":[14]},{"n":"Revelation","s":"rev","a":"Rev.","c":[20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21]},{"n":"Genesis","s":"gen","a":"Gen.","c":[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26]},{"n":"Exodus","s":"ex","a":"Ex.","c":[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38]},{"n":"Leviticus","s":"lev","a":"Lev.","c":[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34]}];
-window.BOM_BUILD='v10-20261203-1646';
+window.BOM_NAV=[{"n":"1 Nephi","s":"1ne","a":"1 Ne","c":[20,24,31,38,22,6,22,38,6,22,36,23,42,30,36,39,55,25,24,22,26,31]},{"n":"2 Nephi","s":"2ne","a":"2 Ne","c":[32,30,25,35,34,18,11,25,54,25,8,22,26,6,30,13,25,22,21,34,16,6,22,32,30,33,35,32,14,18,21,9,15]},{"n":"Jacob","s":"jacob","a":"Jacob","c":[19,35,14,18,77,13,27]},{"n":"Enos","s":"enos","a":"Enos","c":[27]},{"n":"Jarom","s":"jarom","a":"Jarom","c":[15]},{"n":"Omni","s":"omni","a":"Omni","c":[30]},{"n":"Words of Mormon","s":"wofm","a":"W of M","c":[18]},{"n":"Mosiah","s":"mosiah","a":"Mosiah","c":[18,41,27,30,15,7,33,21,19,22,29,37,35,12,31,15,20,35,29,26,36,16,39,25,24,39,37,20,47]},{"n":"Alma","s":"alma","a":"Alma","c":[33,38,27,20,62,8,27,32,34,32,46,37,31,29,19,21,39,43,36,30,23,35,18,30,17,37,30,14,17,60,38,43,23,41,16,30,47,15,19,26,15,31,54,24,24,41,36,25,30,40,37,40,23,24,35,57,36,41,13,36,21,52,17]},{"n":"Helaman","s":"hel","a":"Hel","c":[34,14,37,26,52,41,29,28,41,19,38,26,39,31,17,25]},{"n":"3 Nephi","s":"3ne","a":"3 Ne","c":[30,19,26,33,26,30,26,25,22,19,41,48,34,27,24,20,25,39,36,46,29,17,14,18,6,21,33,40,9,2]},{"n":"4 Nephi","s":"4ne","a":"4 Ne","c":[49]},{"n":"Mormon","s":"morm","a":"Morm","c":[19,29,22,23,24,22,10,41,37]},{"n":"Ether","s":"ether","a":"Ether","c":[43,25,28,19,6,30,27,26,35,34,23,41,31,31,34]},{"n":"Moroni","s":"moro","a":"Moro","c":[4,3,4,3,2,9,48,30,26,34]}];
+window.BOM_BUILD='v10-20261219-0924';
 window.BOM_PAGE='https://javert2004.github.io/book-of-mormon-readers-edition/small-plates/index.html';
 /* Book of Mormon reader v10: in-page reference links, target highlight + back chip, later-reference popovers,
    Go-to navigator (book/chapter/verse + typed reference), print-friendly view. Data: window.BOM_NAV. */
@@ -3843,16 +3849,11 @@ window.BOM_PAGE='https://javert2004.github.io/book-of-mormon-readers-edition/sma
       var p = parseId(id); if (p && BYSLUG[p.s]) setNav(p.s, p.c, p.v);
     });
   }
-
-  // Bible books published as their own pages. Go to a verse on that book page.
-  var BOOKPAGES = window.BOM_BOOKS || {};
-  function bookTarget(s) { return BOOKPAGES[s] || null; }
   function jump(s, c, v) {
     var id = s + '-' + c + '-' + (v || 1);
     origin = { y: window.scrollY, label: current ? label(current) : 'where you were' };
     pendingEnd = null;
     if (!document.getElementById(resolve(id))) {
-      var bu = bookTarget(s); if (bu) { location.href = bu + '#' + id; return true; }
       var elsewhere = window.BOM_ELSEWHERE;
       if (elsewhere) { location.href = elsewhere + '#' + id; return true; }
       return false;
