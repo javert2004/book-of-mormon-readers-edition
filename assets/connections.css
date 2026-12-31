@@ -183,3 +183,190 @@ body.pf .cite.uc-cite .uc-item + .uc-item {
   .uc-span { text-decoration-color: #555; background: none !important; }
   .cite.uc-cite .uc-pending-tag { display: none !important; }
 }
+
+/* --- Piece B: Selection chip, mobile bar button, pending banner, and Connect dialog --- */
+.uc-chip {
+  position: fixed;
+  z-index: 66;
+  font: 600 13px/1.2 var(--sans);
+  color: #fff;
+  background: #3d6b7a;
+  border: 1px solid #2e5562;
+  border-radius: 16px;
+  padding: 0.36rem 0.72rem;
+  box-shadow: 0 3px 12px rgba(20, 40, 48, 0.22);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.uc-chip:hover { background: #2e5562; }
+.uc-chip[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  .uc-chip { display: none !important; }
+}
+
+.fb-bar .uc-bar-btn {
+  flex: 0 0 auto;
+  font: 600 13px/1.2 var(--sans);
+  color: #fff;
+  background: #3d6b7a;
+  border: 1px solid #2e5562;
+  border-radius: 6px;
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+  margin-left: 6px;
+}
+
+.uc-pending-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 64;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: calc(100vw - 24px);
+  padding: 0.5rem 0.85rem;
+  background: #223c46;
+  color: #f4f8f9;
+  font: 500 13.5px/1.35 var(--sans);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+.uc-pending-bar[hidden] { display: none !important; }
+.uc-pending-bar strong { color: #d8eef4; font-weight: 600; }
+.uc-pending-bar button {
+  font: 600 12.5px/1.2 var(--sans);
+  border-radius: 6px;
+  padding: 0.32rem 0.62rem;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.uc-pending-bar button.uc-pb-primary {
+  background: #4e899c;
+  border-color: #69a6ba;
+}
+.uc-pending-bar button:hover { filter: brightness(1.1); }
+
+/* Connect dialog */
+.uc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(24, 22, 18, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.uc-overlay[hidden] { display: none !important; }
+.uc-dlg {
+  width: min(32rem, calc(100vw - 24px));
+  max-height: min(88vh, 44rem);
+  overflow: auto;
+  background: #fffef9;
+  color: #2b2823;
+  border: 1px solid #d5cab5;
+  border-radius: 10px;
+  box-shadow: 0 12px 36px rgba(20, 18, 12, 0.25);
+  padding: 1.1rem 1.2rem 1.15rem;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.uc-dlg h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.12rem;
+  color: #223c46;
+}
+.uc-field {
+  margin: 0 0 0.7rem;
+}
+.uc-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4a453c;
+  margin-bottom: 0.22rem;
+}
+.uc-field input[type="text"],
+.uc-field input[type="number"],
+.uc-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: 400 14px/1.4 var(--sans);
+  padding: 0.42rem 0.55rem;
+  border: 1px solid #cfc4ae;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+}
+.uc-field textarea {
+  min-height: 3.4rem;
+  resize: vertical;
+}
+.uc-end-box {
+  background: #f5f9fa;
+  border: 1px solid #cfe0e5;
+  border-radius: 7px;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.uc-end-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.uc-end-row > div { flex: 1 1 auto; min-width: 0; }
+.uc-end-row > div.uc-occ-wrap { flex: 0 0 4.8rem; }
+.uc-hint {
+  margin: 0.25rem 0 0.65rem;
+  font-size: 12.5px;
+  color: #5c564c;
+}
+.uc-err {
+  min-height: 1.2em;
+  color: #9e2a2b;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.uc-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 0.5rem;
+}
+.uc-actions button {
+  font: 600 13.5px/1.2 var(--sans);
+  border-radius: 6px;
+  padding: 0.48rem 0.9rem;
+  cursor: pointer;
+}
+.uc-btn-cancel {
+  background: #fff;
+  color: #3f3a34;
+  border: 1px solid #cfc4ae;
+}
+.uc-btn-save {
+  background: #3d6b7a;
+  color: #fff;
+  border: 1px solid #2e5562;
+}
+.uc-btn-save:hover { background: #2e5562; }
+
+@media (max-width: 700px) {
+  .uc-overlay { align-items: flex-end; padding: 8px; }
+  .uc-dlg { width: calc(100vw - 16px); border-radius: 10px 10px 6px 6px; padding: 0.95rem 0.9rem 1rem; }
+  .uc-pending-bar { bottom: 58px; }
+}
+
+body.pf .uc-chip,
+body.pf .uc-bar-btn,
+body.pf .uc-pending-bar,
+body.pf .uc-overlay {
+  display: none !important;
+}
