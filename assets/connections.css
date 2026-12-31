@@ -370,3 +370,56 @@ body.pf .uc-pending-bar,
 body.pf .uc-overlay {
   display: none !important;
 }
+
+/* --- Piece C: Margin Edit / Remove actions & inline confirm --- */
+.cite.uc-cite .uc-item-actions {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--lab, 12px);
+}
+.cite.uc-cite .uc-act-btn {
+  display: inline;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0 7px 0 0;
+  font-family: var(--sans);
+  font-size: var(--lab, 12px);
+  font-weight: 600;
+  color: #3d6b7a;
+  text-decoration: underline;
+  text-decoration-color: rgba(61, 107, 122, 0.4);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.cite.uc-cite .uc-act-btn:hover { color: #1b3d49; text-decoration-color: currentColor; }
+.cite.uc-cite .uc-act-remove { color: #8a3b2a; text-decoration-color: rgba(138, 59, 42, 0.4); }
+.cite.uc-cite .uc-act-remove:hover { color: #631e10; }
+.cite.uc-cite .uc-confirm {
+  display: inline;
+  font-size: var(--lab, 12px);
+  color: #8a3b2a;
+  font-weight: 600;
+}
+.cite.uc-cite .uc-confirm button {
+  background: none;
+  border: 1px solid #c4a49a;
+  border-radius: 3px;
+  padding: 0 4px;
+  margin-left: 4px;
+  font-family: var(--sans);
+  font-size: var(--lab, 12px);
+  font-weight: 600;
+  color: #3f3a34;
+  cursor: pointer;
+}
+.cite.uc-cite .uc-confirm button.uc-cf-yes {
+  background: #8a3b2a;
+  border-color: #8a3b2a;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .cite.uc-cite .uc-item-actions { display: inline; margin-left: 6px; }
+}
+body.pf .cite.uc-cite .uc-item-actions { display: none !important; }
+@media print { .cite.uc-cite .uc-item-actions { display: none !important; } }

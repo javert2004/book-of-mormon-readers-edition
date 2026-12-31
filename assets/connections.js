@@ -21,6 +21,7 @@
   var FENCE = BT + BT + BT;
 
   var EXTRA_BOOKS = [{"n":"Doctrine and Covenants","s":"dc","a":"D&C","c":[39,3,20,7,35,37,8,12,14,70,30,9,1,11,6,6,9,47,41,84,12,4,7,19,16,2,18,16,50,11,13,5,18,12,27,8,4,42,24,3,12,93,35,6,75,33,4,6,28,46,20,44,7,10,6,20,16,65,24,17,39,9,66,43,6,13,14,35,8,18,11,26,6,7,36,119,15,22,4,5,7,24,6,120,12,11,8,141,21,37,6,2,53,17,17,9,28,48,8,17,101,34,40,86,41,8,100,8,80,16,11,34,10,2,19,1,16,6,7,1,46,9,17,145,4,3,12,25,9,23,8,66,74,12,7,42,10,60]},{"n":"Joseph Smith—History","s":"jsh","a":"JS—H","c":[75]},{"n":"Joseph Smith—Matthew","s":"jsm","a":"JS—M","c":[55]},{"n":"Moses","s":"moses","a":"Moses","c":[42,31,25,32,59,68,69,30]},{"n":"Abraham","s":"abr","a":"Abr.","c":[31,25,28,31,21]},{"n":"Articles of Faith","s":"aof","a":"A of F","c":[13]},{"n":"Official Declaration","s":"od","a":"OD","c":[15,15]}];
+
   var PGP_PAGES = {
     moses: 'moses/index.html',
     abr: 'abraham/index.html',
@@ -484,6 +485,19 @@
     return { title: title, body: body, url: url, payload: payload };
   }
 
+  function removeConnection(conn) {
+    if (!conn || !conn.id) return;
+    var now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    var copy = Object.assign({}, conn, { updated: now });
+    var overlay = readOverlay();
+    overlay[conn.id] = { action: 'remove', id: conn.id, updated: now };
+    writeOverlay(overlay);
+    render();
+    var issue = buildConnectionIssue('remove', copy);
+    window.RE_CONNECTIONS.lastIssue = issue;
+    try { window.open(issue.url, '_blank', 'noopener'); } catch (e) {}
+  }
+
   function clearRendered() {
     var cites = textRoot.querySelectorAll('.uc-cite');
     for (var i = 0; i < cites.length; i++) {
@@ -594,3 +608,541 @@
   function setActiveConn(connId) {
     var prev = textRoot.querySelectorAll('.uc-active');
     for (var i = 0; i < prev.length; i++) prev[i].classList.remove('uc-active');
+    if (!connId) return;
+    var spans = textRoot.querySelectorAll('.uc-span[data-uc-ids]');
+    for (var j = 0; j < spans.length; j++) {
+      var list = (spans[j].getAttribute('data-uc-ids') || '').split(/\s+/);
+      if (list.indexOf(connId) >= 0) spans[j].classList.add('uc-active');
+    }
+    var items = textRoot.querySelectorAll('.uc-item[data-uc-id="' + connId + '"]');
+    for (var k = 0; k < items.length; k++) items[k].classList.add('uc-active');
+  }
+
+  function render() {
+    clearRendered();
+    var all = mergeConnections(sharedConnections);
+    if (!all.length) return;
+
+    var byAnchor = {};
+    all.forEach(function (conn) {
+      if (!conn || !conn.from || !conn.to) return;
+      if (VI[conn.from.anchor] != null) {
+        if (!byAnchor[conn.from.anchor]) byAnchor[conn.from.anchor] = [];
+        byAnchor[conn.from.anchor].push({ conn: conn, side: 'from', here: conn.from, there: conn.to });
+      }
+      if (VI[conn.to.anchor] != null && !(conn.to.anchor === conn.from.anchor && conn.to.text === conn.from.text && conn.to.occ === conn.from.occ)) {
+        if (!byAnchor[conn.to.anchor]) byAnchor[conn.to.anchor] = [];
+        byAnchor[conn.to.anchor].push({ conn: conn, side: 'to', here: conn.to, there: conn.from });
+      }
+    });
+
+    Object.keys(byAnchor).forEach(function (anchor) {
+      var entries = byAnchor[anchor];
+      var vmap = getVerseTextMap(anchor);
+      if (!vmap) return;
+
+      var intervals = [];
+      entries.forEach(function (entry) {
+        var found = findOccurrence(vmap.text, entry.here.text, entry.here.occ);
+        if (found) {
+          intervals.push({ start: found.start, end: found.end, connId: entry.conn.id });
+        }
+      });
+      wrapVerseIntervals(vmap, intervals);
+
+      var card = document.createElement('span');
+      card.className = 'cite uc-cite ed';
+      card.setAttribute('data-uc-anchor', anchor);
+
+      var head = document.createElement('span');
+      head.className = 'uc-head';
+      head.textContent = entries.length > 1 ? 'Connections' : 'Connection';
+      card.appendChild(head);
+
+      entries.forEach(function (entry) {
+        var item = document.createElement('span');
+        item.className = 'uc-item';
+        item.setAttribute('data-uc-id', entry.conn.id);
+        item.setAttribute('data-uc-side', entry.side);
+
+        var fromEl = document.createElement('span');
+        fromEl.className = 'uc-from';
+        fromEl.textContent = '“' + trunc(entry.here.text, 34) + '”';
+        fromEl.title = entry.here.text;
+        item.appendChild(fromEl);
+
+        var link = document.createElement('a');
+        link.className = 'uc-link xref';
+        link.href = anchorToUrl(entry.there.anchor);
+        link.textContent = anchorToRef(entry.there.anchor);
+        link.setAttribute('data-uc-target', entry.conn.id);
+        link.addEventListener('click', function () {
+          try { sessionStorage.setItem(FOCUS_KEY, entry.conn.id); } catch (e) {}
+        });
+        item.appendChild(link);
+
+        if (entry.conn._pending) {
+          var pend = document.createElement('span');
+          pend.className = 'uc-pending-tag';
+          pend.textContent = '(local)';
+          pend.title = 'Saved on this device; will become shared once the GitHub connection issue is applied.';
+          item.appendChild(pend);
+        }
+
+        if (entry.there.text) {
+          var toPh = document.createElement('span');
+          toPh.className = 'uc-to-phrase';
+          toPh.textContent = trunc(entry.there.text, 40);
+          toPh.title = entry.there.text;
+          item.appendChild(toPh);
+        }
+
+        if (entry.conn.note) {
+          var noteEl = document.createElement('span');
+          noteEl.className = 'uc-note';
+          noteEl.textContent = entry.conn.note;
+          item.appendChild(noteEl);
+        }
+
+        // Piece C: Edit and Remove actions on each connection
+        var acts = document.createElement('span');
+        acts.className = 'uc-item-actions';
+
+        var editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'uc-act-btn uc-act-edit';
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openConnectDialog({
+            mode: 'edit',
+            conn: entry.conn,
+            fromRef: anchorToRef(entry.conn.from.anchor),
+            fromText: entry.conn.from.text,
+            fromOcc: entry.conn.from.occ || 0,
+            toRef: anchorToRef(entry.conn.to.anchor),
+            toText: entry.conn.to.text,
+            toOcc: entry.conn.to.occ || 0,
+            note: entry.conn.note || ''
+          });
+        });
+
+        var remBtn = document.createElement('button');
+        remBtn.type = 'button';
+        remBtn.className = 'uc-act-btn uc-act-remove';
+        remBtn.textContent = 'Remove';
+        remBtn.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          acts.innerHTML = '';
+          var cf = document.createElement('span');
+          cf.className = 'uc-confirm';
+          cf.textContent = 'Remove?';
+          var yes = document.createElement('button');
+          yes.type = 'button';
+          yes.className = 'uc-cf-yes';
+          yes.textContent = 'Yes';
+          yes.addEventListener('click', function (e2) {
+            e2.preventDefault();
+            e2.stopPropagation();
+            removeConnection(entry.conn);
+          });
+          var no = document.createElement('button');
+          no.type = 'button';
+          no.className = 'uc-cf-no';
+          no.textContent = 'No';
+          no.addEventListener('click', function (e2) {
+            e2.preventDefault();
+            e2.stopPropagation();
+            render();
+          });
+          cf.appendChild(yes);
+          cf.appendChild(no);
+          acts.appendChild(cf);
+        });
+
+        acts.appendChild(editBtn);
+        acts.appendChild(remBtn);
+        item.appendChild(acts);
+
+        card.appendChild(item);
+      });
+
+      insertMarginCard(vmap.startEl, card);
+    });
+
+    try {
+      var focusId = sessionStorage.getItem(FOCUS_KEY);
+      if (focusId) {
+        sessionStorage.removeItem(FOCUS_KEY);
+        setActiveConn(focusId);
+      }
+    } catch (e) {}
+  }
+
+  var ucChip = document.createElement('button');
+  ucChip.type = 'button';
+  ucChip.className = 'uc-chip';
+  ucChip.id = 'uc-chip';
+  ucChip.hidden = true;
+  ucChip.textContent = 'Connect';
+  document.body.appendChild(ucChip);
+
+  var ucBarBtn = null;
+  function ensureMobileBarBtn() {
+    if (ucBarBtn) return ucBarBtn;
+    var fbBar = document.getElementById('fb-bar');
+    if (!fbBar) return null;
+    ucBarBtn = document.createElement('button');
+    ucBarBtn.type = 'button';
+    ucBarBtn.className = 'uc-bar-btn';
+    ucBarBtn.id = 'uc-bar-btn';
+    ucBarBtn.textContent = 'Connect';
+    fbBar.appendChild(ucBarBtn);
+    ['mousedown', 'pointerdown', 'touchstart'].forEach(function (t) {
+      ucBarBtn.addEventListener(t, function (ev) { ev.preventDefault(); ev.stopPropagation(); });
+    });
+    ucBarBtn.addEventListener('click', onConnectClick);
+    return ucBarBtn;
+  }
+
+  var pendingBar = document.createElement('div');
+  pendingBar.className = 'uc-pending-bar';
+  pendingBar.id = 'uc-pending-bar';
+  pendingBar.hidden = true;
+  pendingBar.innerHTML = '<span id="uc-pb-text"></span>'
+    + '<button type="button" class="uc-pb-primary" id="uc-pb-type">Type target</button>'
+    + '<button type="button" id="uc-pb-cancel">Cancel</button>';
+  document.body.appendChild(pendingBar);
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function updatePendingBar() {
+    var p = readPending();
+    if (!p || document.body.classList.contains('pf')) {
+      pendingBar.hidden = true;
+      ucChip.textContent = 'Connect';
+      if (ucBarBtn) ucBarBtn.textContent = 'Connect';
+      return;
+    }
+    var txt = document.getElementById('uc-pb-text');
+    if (txt) {
+      txt.innerHTML = 'Connecting <strong>“' + escHtml(trunc(p.text, 34)) + '”</strong> (' + escHtml(anchorToRef(p.anchor)) + ') — highlight target phrase anywhere, or:';
+    }
+    pendingBar.hidden = false;
+    ucChip.textContent = 'Connect to ' + anchorToRef(p.anchor);
+    if (ucBarBtn) ucBarBtn.textContent = 'Connect';
+  }
+
+  var dlgHtml = ''
+    + '<div class="uc-overlay" id="uc-overlay" hidden>'
+    + '<div class="uc-dlg" id="uc-dlg" role="dialog" aria-modal="true" aria-labelledby="uc-dlg-title" tabindex="-1">'
+    + '<h2 id="uc-dlg-title">Connect phrases</h2>'
+    + '<div class="uc-end-box">'
+    + '<div class="uc-end-row">'
+    + '<div class="uc-field"><label for="uc-from-ref">From verse</label><input type="text" id="uc-from-ref" placeholder="e.g. 1 Ne 1:1"></div>'
+    + '<div class="uc-field uc-occ-wrap"><label for="uc-from-occ">Occ #</label><input type="number" id="uc-from-occ" min="0" value="0"></div>'
+    + '</div>'
+    + '<div class="uc-field" style="margin-bottom:0"><label for="uc-from-text">From phrase (verbatim)</label><input type="text" id="uc-from-text" placeholder="Exact word or phrase in verse"></div>'
+    + '</div>'
+    + '<div class="uc-end-box">'
+    + '<div class="uc-end-row">'
+    + '<div class="uc-field"><label for="uc-to-ref">To verse</label><input type="text" id="uc-to-ref" placeholder="e.g. Alma 32:21 or Josh 1:6"></div>'
+    + '<div class="uc-field uc-occ-wrap"><label for="uc-to-occ">Occ #</label><input type="number" id="uc-to-occ" min="0" value="0"></div>'
+    + '</div>'
+    + '<div class="uc-field" style="margin-bottom:0"><label for="uc-to-text">To phrase (verbatim)</label><input type="text" id="uc-to-text" placeholder="Exact word or phrase in target verse"></div>'
+    + '</div>'
+    + '<div class="uc-field"><label for="uc-note">Note (optional)</label><textarea id="uc-note" placeholder="Short note about this connection"></textarea></div>'
+    + '<p class="uc-hint">Saves immediately on this device and opens a pre-filled GitHub issue (labeled <code>connection</code>) so it can be merged into the shared file.</p>'
+    + '<div class="uc-err" id="uc-err" role="status" aria-live="polite"></div>'
+    + '<div class="uc-actions">'
+    + '<button type="button" class="uc-btn-cancel" id="uc-cancel">Cancel</button>'
+    + '<button type="button" class="uc-btn-save" id="uc-save">Save &amp; open GitHub issue</button>'
+    + '</div></div></div>';
+  document.body.insertAdjacentHTML('beforeend', dlgHtml);
+
+  var ucOverlay = document.getElementById('uc-overlay');
+  var ucDlg = document.getElementById('uc-dlg');
+  var lastSnap = null;
+  var dlgMode = 'add';
+  var editingConn = null;
+
+  function openConnectDialog(opts) {
+    if (document.body.classList.contains('pf')) return;
+    dlgMode = (opts && opts.mode) || 'add';
+    editingConn = (opts && opts.conn) || null;
+    document.getElementById('uc-dlg-title').textContent = dlgMode === 'edit' ? 'Edit phrase connection' : 'Connect phrases';
+    document.getElementById('uc-from-ref').value = (opts && opts.fromRef) || '';
+    document.getElementById('uc-from-text').value = (opts && opts.fromText) || '';
+    document.getElementById('uc-from-occ').value = String((opts && opts.fromOcc) || 0);
+    document.getElementById('uc-to-ref').value = (opts && opts.toRef) || '';
+    document.getElementById('uc-to-text').value = (opts && opts.toText) || '';
+    document.getElementById('uc-to-occ').value = String((opts && opts.toOcc) || 0);
+    document.getElementById('uc-note').value = (opts && opts.note) || '';
+    document.getElementById('uc-err').textContent = '';
+    ucOverlay.hidden = false;
+    ucChip.hidden = true;
+    ucDlg.focus();
+    setTimeout(function () {
+      if (!document.getElementById('uc-to-ref').value) document.getElementById('uc-to-ref').focus();
+      else if (!document.getElementById('uc-to-text').value) document.getElementById('uc-to-text').focus();
+      else document.getElementById('uc-note').focus();
+    }, 0);
+  }
+
+  function closeConnectDialog() {
+    ucOverlay.hidden = true;
+    editingConn = null;
+  }
+
+  document.getElementById('uc-cancel').addEventListener('click', closeConnectDialog);
+  ucOverlay.addEventListener('click', function (ev) { if (ev.target === ucOverlay) closeConnectDialog(); });
+  document.addEventListener('keydown', function (ev) {
+    if (!ucOverlay.hidden && ev.key === 'Escape') { ev.preventDefault(); closeConnectDialog(); }
+  });
+
+  document.getElementById('uc-pb-cancel').addEventListener('click', function () {
+    writePending(null);
+  });
+  document.getElementById('uc-pb-type').addEventListener('click', function () {
+    var p = readPending();
+    if (!p) return;
+    openConnectDialog({
+      mode: 'add',
+      fromRef: anchorToRef(p.anchor),
+      fromText: p.text,
+      fromOcc: p.occ || 0
+    });
+  });
+
+  document.getElementById('uc-save').addEventListener('click', function () {
+    var errEl = document.getElementById('uc-err');
+    errEl.textContent = '';
+
+    var fromParsed = parseRef(document.getElementById('uc-from-ref').value);
+    if (fromParsed.error) { errEl.textContent = 'From verse: ' + fromParsed.error; return; }
+    var toParsed = parseRef(document.getElementById('uc-to-ref').value);
+    if (toParsed.error) { errEl.textContent = 'To verse: ' + toParsed.error; return; }
+
+    var fromText = normSpaces(document.getElementById('uc-from-text').value);
+    var toText = normSpaces(document.getElementById('uc-to-text').value);
+    var fromOcc = Math.max(0, parseInt(document.getElementById('uc-from-occ').value, 10) || 0);
+    var toOcc = Math.max(0, parseInt(document.getElementById('uc-to-occ').value, 10) || 0);
+    var note = normSpaces(document.getElementById('uc-note').value);
+
+    if (!fromText) { errEl.textContent = 'Enter the verbatim phrase for the From verse.'; return; }
+    if (!toText) { errEl.textContent = 'Enter the verbatim phrase for the To verse.'; return; }
+
+    if (VI[fromParsed.anchor] != null) {
+      var vm1 = getVerseTextMap(fromParsed.anchor);
+      if (!vm1 || !findOccurrence(vm1.text, fromText, fromOcc)) {
+        errEl.textContent = 'From phrase not found verbatim in ' + fromParsed.ref + ' (occurrence #' + fromOcc + ').';
+        return;
+      }
+    }
+    if (VI[toParsed.anchor] != null) {
+      var vm2 = getVerseTextMap(toParsed.anchor);
+      if (!vm2 || !findOccurrence(vm2.text, toText, toOcc)) {
+        errEl.textContent = 'To phrase not found verbatim in ' + toParsed.ref + ' (occurrence #' + toOcc + ').';
+        return;
+      }
+    }
+
+    var now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    var action = dlgMode === 'edit' ? 'edit' : 'add';
+    var conn = {
+      id: (editingConn && editingConn.id) || genId(),
+      from: { anchor: fromParsed.anchor, text: fromText, occ: fromOcc },
+      to: { anchor: toParsed.anchor, text: toText, occ: toOcc },
+      note: note,
+      created: (editingConn && editingConn.created) || now,
+      updated: now
+    };
+
+    var overlay = readOverlay();
+    overlay[conn.id] = { action: action, connection: conn };
+    writeOverlay(overlay);
+    writePending(null);
+    render();
+    setActiveConn(conn.id);
+
+    var issue = buildConnectionIssue(action, conn);
+    window.RE_CONNECTIONS.lastIssue = issue;
+    closeConnectDialog();
+    try { window.open(issue.url, '_blank', 'noopener'); } catch (e) {}
+  });
+
+  function positionChip() {
+    if (document.body.classList.contains('pf') || !ucOverlay.hidden || window.innerWidth <= 700) {
+      ucChip.hidden = true;
+      return;
+    }
+    var fbChip = document.getElementById('fb-chip');
+    var s = readSelectionPhrase();
+    if (!s || (fbChip && fbChip.hidden)) {
+      ucChip.hidden = true;
+      return;
+    }
+    lastSnap = s;
+    updatePendingBar();
+    ucChip.hidden = false;
+    if (fbChip && !fbChip.hidden) {
+      var fr = fbChip.getBoundingClientRect();
+      var w = ucChip.offsetWidth;
+      var left = fr.right + 6;
+      var top = fr.top;
+      if (left + w > window.innerWidth - 8) {
+        left = Math.max(8, fr.left - w - 6);
+      }
+      ucChip.style.left = Math.round(left) + 'px';
+      ucChip.style.top = Math.round(top) + 'px';
+    } else if (s.rects && s.rects.length) {
+      var r = s.rects[s.rects.length - 1];
+      ucChip.style.left = Math.round(Math.max(8, Math.min(window.innerWidth - ucChip.offsetWidth - 8, r.right + 6))) + 'px';
+      ucChip.style.top = Math.round(Math.max(8, r.bottom + 6)) + 'px';
+    }
+  }
+
+  function onConnectClick(ev) {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    var s = readSelectionPhrase() || lastSnap;
+    ucChip.hidden = true;
+    if (!s) return;
+    if (s.crossVerse) {
+      openConnectDialog({
+        mode: 'add',
+        fromRef: anchorToRef(s.startAnchor),
+        fromText: '',
+        fromOcc: 0
+      });
+      document.getElementById('uc-err').textContent = 'Highlight a word or phrase inside a single verse (selection crossed from ' + anchorToRef(s.startAnchor) + ' to ' + anchorToRef(s.endAnchor) + ').';
+      return;
+    }
+    var pending = readPending();
+    if (!pending) {
+      writePending({ anchor: s.anchor, text: s.text, occ: s.occ || 0 });
+    } else {
+      openConnectDialog({
+        mode: 'add',
+        fromRef: anchorToRef(pending.anchor),
+        fromText: pending.text,
+        fromOcc: pending.occ || 0,
+        toRef: anchorToRef(s.anchor),
+        toText: s.text,
+        toOcc: s.occ || 0
+      });
+    }
+  }
+
+  ['mousedown', 'pointerdown', 'touchstart'].forEach(function (t) {
+    ucChip.addEventListener(t, function (ev) { ev.preventDefault(); ev.stopPropagation(); });
+  });
+  ucChip.addEventListener('click', onConnectClick);
+
+  var selTimer = null;
+  function scheduleChip() {
+    clearTimeout(selTimer);
+    selTimer = setTimeout(function () {
+      ensureMobileBarBtn();
+      positionChip();
+    }, 100);
+  }
+  document.addEventListener('selectionchange', scheduleChip);
+  document.addEventListener('mouseup', scheduleChip);
+  document.addEventListener('touchend', scheduleChip, { passive: true });
+  document.addEventListener('scroll', function () {
+    if (!ucChip.hidden) positionChip();
+  }, true);
+
+  textRoot.addEventListener('click', function (ev) {
+    var sp = ev.target.closest && ev.target.closest('.uc-span');
+    if (sp) {
+      var ids = (sp.getAttribute('data-uc-ids') || '').trim().split(/\s+/).filter(Boolean);
+      if (ids.length) {
+        setActiveConn(ids[0]);
+        var marginItem = textRoot.querySelector('.uc-item[data-uc-id="' + ids[0] + '"]');
+        if (marginItem && marginItem.scrollIntoView) {
+          var r = marginItem.getBoundingClientRect();
+          if (r.top < 80 || r.bottom > window.innerHeight - 40) {
+            marginItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
+        }
+      }
+      return;
+    }
+    var item = ev.target.closest && ev.target.closest('.uc-item');
+    if (item && !(ev.target.closest && ev.target.closest('a, button'))) {
+      setActiveConn(item.getAttribute('data-uc-id'));
+    }
+  });
+
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.closest || (!ev.target.closest('.uc-span') && !ev.target.closest('.uc-item'))) {
+      setActiveConn(null);
+    }
+  });
+
+  new MutationObserver(function () {
+    if (document.body.classList.contains('pf')) {
+      ucChip.hidden = true;
+      closeConnectDialog();
+    }
+    updatePendingBar();
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  window.RE_CONNECTIONS = {
+    getAll: function () { return mergeConnections(sharedConnections); },
+    getShared: function () { return sharedConnections.slice(); },
+    render: render,
+    parseRef: parseRef,
+    anchorToRef: anchorToRef,
+    anchorToUrl: anchorToUrl,
+    parseAnchor: parseAnchor,
+    getVerseTextMap: getVerseTextMap,
+    findOccurrence: findOccurrence,
+    readOverlay: readOverlay,
+    writeOverlay: writeOverlay,
+    readPending: readPending,
+    writePending: writePending,
+    openConnectDialog: openConnectDialog,
+    buildConnectionIssue: buildConnectionIssue,
+    removeConnection: removeConnection,
+    setActiveConn: setActiveConn,
+    lastIssue: null,
+    ROOT: ROOT
+  };
+
+  function init() {
+    ensureMobileBarBtn();
+    updatePendingBar();
+    if (window.RE_CONNECTIONS_DATA && Array.isArray(window.RE_CONNECTIONS_DATA.connections)) {
+      sharedConnections = window.RE_CONNECTIONS_DATA.connections;
+      render();
+      return;
+    }
+    if (typeof fetch === 'function' && location.protocol !== 'file:') {
+      fetch(ROOT + 'data/connections.json', { cache: 'no-cache' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (data && Array.isArray(data.connections)) {
+            sharedConnections = data.connections;
+          }
+          render();
+        })
+        .catch(function () {
+          render();
+        });
+    } else {
+      render();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
