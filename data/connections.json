@@ -1,21 +1,4 @@
 {
   "version": 1,
-  "connections": [
-    {
-      "id": "conn-test-1ne-josh",
-      "from": {
-        "anchor": "1ne-1-1",
-        "text": "highly favored of the Lord",
-        "occ": 0
-      },
-      "to": {
-        "anchor": "josh-1-6",
-        "text": "Be strong and of a good courage",
-        "occ": 0
-      },
-      "note": "Temporary verification connection (removed before final release)",
-      "created": "2026-12-31T17:25:00Z",
-      "updated": "2026-12-31T17:25:00Z"
-    }
-  ]
+  "connections": []
 }
