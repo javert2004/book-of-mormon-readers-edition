@@ -729,6 +729,15 @@ body.pf p.ic > .intro { color:#333; }
 body.hide-lit .paren, body.hide-lit .paren-ref { color:inherit; background:none; border:none; padding:0; cursor:auto; }
 body.pf .paren { background:none; color:#333; }
 @media print { .paren { background:none; color:#333; } .paren-ref { border-bottom:1px dashed #777; } }
+
+/* phrase connections (§24) */
+.uc-span { text-decoration:underline; text-decoration-style:dotted; text-decoration-color:#3d6b7a; text-decoration-thickness:1.5px; text-underline-offset:3px; border-radius:2px; }
+.cite.uc-cite { border-left:2px solid #3d6b7a; color:#2c4a55; }
+.cite.uc-cite .uc-head { display:block; font-weight:700; }
+.cite.uc-cite .uc-from { display:block; font-style:italic; color:#3f555e; }
+.cite.uc-cite .uc-link { font-weight:600; color:#234957; text-decoration:underline; }
+.cite.uc-cite .uc-to-phrase { display:block; color:#4b5c63; font-weight:400; }
+.cite.uc-cite .uc-note { display:block; color:#546166; font-style:italic; font-weight:400; }
 </style>
 </head>
 <body class="opt-B sg">
@@ -809,6 +818,7 @@ body.pf .paren { background:none; color:#333; }
 <li><a href="#feedback">Format feedback</a></li>
 <li><a href="#language">Language notes</a></li>
 <li><a href="#intro">Introductory-phrase column</a></li>
+<li><a href="#connections">24. Phrase connections (margin)</a></li>
 <li><a href="#planned">Planned elements</a></li>
 </ol>
 <h2 id="verbatim">1. Verbatim principle</h2>
@@ -1141,6 +1151,19 @@ body.pf .paren { background:none; color:#333; }
 <p class="narr ic"><span class="intro"><sup class="vn ed">5</sup>Wherefore it came to pass that</span> my <span class="nobr">father,</span> <span class="nobr">Lehi,</span> as he went forth prayed unto the <span class="nobr">Lord,</span> <span class="nobr">yea,</span> even with all his <span class="nobr">heart,</span> in behalf of his <span class="nobr">people.</span> <br class="ib ed"><span class="intro"><sup class="vn ed">6</sup>And it came to pass</span> as he prayed unto the <span class="nobr">Lord,</span> there came a pillar of fire and dwelt upon a rock before <span class="nobr">him;</span> and he saw and heard <span class="nobr">much;</span> and because of the things which he saw and heard he did quake and tremble <span class="nobr">exceedingly.</span></p>
 </div>
 <p class="sg-note ed">1 Nephi 1:1–2 and 1:5–6. The “yea,” in verse 1 starts a row because it follows a semicolon. Each “therefore” in verse 1 starts a row because it opens the main clause after a comma (feedback issue #21). Added at the reader’s request (feedback issue #19). The column is used in every book of the Book of Mormon, on the combined reader and each source page.</p>
+
+
+<h2 id="connections">24. Phrase connections (margin)</h2>
+<p>Readers can connect any <strong>word or phrase</strong> inside a verse to another word or phrase anywhere across the published scripture works (stored in <code>data/connections.json</code> by verse anchor, exact text, and occurrence index). Any phrase can hold multiple connections, and overlapping phrases are supported.</p>
+<ul>
+<li><strong>In the text:</strong> connected phrases carry a subtle, display-only slate-teal dotted underline (<code>.uc-span</code>). No scripture words are added, removed, or reordered.</li>
+<li><strong>In the right margin:</strong> each connected verse displays a slate-teal <strong>Connection</strong> card (<code>.cite.uc-cite</code>) alongside existing cross-reference links, showing the phrase on this verse, a link to the target verse and phrase, and any note. Clicking either side highlights the pair.</li>
+<li><strong>Narrow screens &amp; print:</strong> at 860px and below, and in print-friendly view, margin connection cards collapse inline just like existing citations, and editing controls are hidden in print.</li>
+</ul>
+<div class="sg-ex"><div class="sg-ex-lab ed">Connected phrase in text and right margin</div>
+<p><span class="cite uc-cite ed"><span class="uc-head">Connection</span><span class="uc-from">“highly favored of the Lord”</span><a class="uc-link xref" href="old-testament/josh/index.html#josh-1-6">Josh. 1:6</a><span class="uc-to-phrase">Be strong and of a good courage</span></span><sup class="vn ed">1</sup>…nevertheless, having been <span class="uc-span">highly favored of the Lord</span> in all my days…</p>
+</div>
+<p class="sg-note ed">Display-only apparatus; scripture wording is never altered. Highlighting any phrase offers a Connect action, and each margin entry provides Edit and Remove actions that save immediately on your device and open a pre-filled GitHub issue labeled <code>connection</code>.</p>
 
 <h2 id="planned">20. Planned elements</h2>
 <ul><li><strong>Possible-source pages</strong> (apocrypha and other verified ancient texts), clearly labeled as not part of the canon, with a distinct look and two-way links. See PLAN-standard-works.md.</li></ul>

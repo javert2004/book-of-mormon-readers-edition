@@ -1,0 +1,185 @@
+/* Reader phrase connections (Style Guide §24) */
+
+/* Inline phrase marker: subtle dotted slate-teal underline, display-only, never shifts layout */
+.uc-span {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #3d6b7a;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: auto;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color 0.15s ease;
+}
+.uc-span:hover,
+.uc-span:focus-visible,
+.uc-span.uc-active {
+  background-color: rgba(61, 107, 122, 0.15);
+  text-decoration-style: solid;
+  outline: none;
+}
+
+/* Right-margin connection card: inherits .cite float/width/margin rules, visibly distinct */
+.cite.uc-cite {
+  border-left: 2px solid #3d6b7a;
+  color: #2c4a55;
+  background: transparent;
+}
+.cite.uc-cite .uc-head {
+  display: block;
+  font-weight: 700;
+  font-size: var(--lab, 12px);
+  letter-spacing: 0.01em;
+  color: #2c4a55;
+  margin-bottom: 2px;
+}
+.cite.uc-cite .uc-item {
+  display: block;
+  margin: 0 0 4px;
+  padding: 2px 3px 2px 0;
+  border-radius: 3px;
+  font-size: var(--lab, 12px);
+  line-height: 1.28;
+  cursor: pointer;
+}
+.cite.uc-cite .uc-item:last-child {
+  margin-bottom: 0;
+}
+.cite.uc-cite .uc-item + .uc-item {
+  border-top: 1px dotted rgba(61, 107, 122, 0.3);
+  padding-top: 4px;
+}
+.cite.uc-cite .uc-item:hover,
+.cite.uc-cite .uc-item.uc-active {
+  background: rgba(61, 107, 122, 0.12);
+}
+.cite.uc-cite .uc-from {
+  display: block;
+  font-style: italic;
+  color: #3f555e;
+  font-size: var(--lab, 12px);
+}
+.cite.uc-cite .uc-link {
+  display: inline;
+  font-weight: 600;
+  color: #234957;
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 73, 87, 0.45);
+  text-underline-offset: 2px;
+  font-size: var(--lab, 12px);
+}
+.cite.uc-cite .uc-link:hover {
+  color: #16333e;
+  text-decoration-color: currentColor;
+}
+.cite.uc-cite .uc-to-phrase {
+  display: block;
+  color: #4b5c63;
+  font-weight: 400;
+  font-size: var(--lab, 12px);
+}
+.cite.uc-cite .uc-note {
+  display: block;
+  color: #546166;
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--lab, 12px);
+  margin-top: 1px;
+}
+.cite.uc-cite .uc-pending-tag {
+  display: inline-block;
+  font-weight: 600;
+  font-size: var(--lab, 12px);
+  color: #7a5a2b;
+  margin-left: 3px;
+}
+
+/* Narrow screens (<=860px): follow existing .cite inline collapse */
+@media (max-width: 860px) {
+  .cite.uc-cite {
+    position: static;
+    float: none;
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    margin: 2px 6px 2px 0;
+    padding: 2px 7px;
+    background: #f3f7f8;
+    border-radius: 3px;
+    vertical-align: baseline;
+  }
+  .cite.uc-cite .uc-head,
+  .cite.uc-cite .uc-item,
+  .cite.uc-cite .uc-from,
+  .cite.uc-cite .uc-to-phrase,
+  .cite.uc-cite .uc-note {
+    display: inline;
+  }
+  .cite.uc-cite .uc-head::after {
+    content: ": ";
+  }
+  .cite.uc-cite .uc-from::after {
+    content: " → ";
+    font-style: normal;
+  }
+  .cite.uc-cite .uc-to-phrase::before {
+    content: " “";
+  }
+  .cite.uc-cite .uc-to-phrase::after {
+    content: "”";
+  }
+  .cite.uc-cite .uc-note::before {
+    content: " — ";
+  }
+  .cite.uc-cite .uc-item + .uc-item {
+    border-top: none;
+    padding-top: 0;
+    margin-left: 6px;
+    padding-left: 6px;
+    border-left: 1px dotted rgba(61, 107, 122, 0.45);
+  }
+}
+
+/* Print-friendly mode & printing */
+body.pf .uc-span {
+  text-decoration-color: #555;
+  background: none !important;
+}
+body.pf .cite.uc-cite {
+  position: static;
+  float: none;
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  margin: 2px 6px 2px 0;
+  padding: 1px 6px;
+  border-left: 2px solid #555;
+  color: #333;
+  background: none;
+  vertical-align: baseline;
+}
+body.pf .cite.uc-cite .uc-head,
+body.pf .cite.uc-cite .uc-item,
+body.pf .cite.uc-cite .uc-from,
+body.pf .cite.uc-cite .uc-to-phrase,
+body.pf .cite.uc-cite .uc-note {
+  display: inline;
+  color: #333;
+}
+body.pf .cite.uc-cite .uc-head::after { content: ": "; }
+body.pf .cite.uc-cite .uc-from::after { content: " → "; font-style: normal; }
+body.pf .cite.uc-cite .uc-to-phrase::before { content: " “"; }
+body.pf .cite.uc-cite .uc-to-phrase::after { content: "”"; }
+body.pf .cite.uc-cite .uc-note::before { content: " — "; }
+body.pf .cite.uc-cite .uc-item + .uc-item {
+  border-top: none;
+  padding-top: 0;
+  margin-left: 6px;
+  padding-left: 6px;
+  border-left: 1px dotted #777;
+}
+@media print {
+  .uc-span { text-decoration-color: #555; background: none !important; }
+  .cite.uc-cite .uc-pending-tag { display: none !important; }
+}
